@@ -1,0 +1,182 @@
+{
+  "protocol": "trader_replay_v1_verification",
+  "status": "PASS",
+  "completed_utc": "2026-11-05T21:13:12.885404+00:00",
+  "counts": {
+    "actions": 52,
+    "causal_initial_poison_cases": 13,
+    "control_actions": 4,
+    "control_native_target_equivalences": 4,
+    "control_scenes": 1,
+    "control_unknown_targets": 4,
+    "economic_pending_at_300": 6,
+    "historical_actions": 48,
+    "historical_loss_checked": 48,
+    "historical_native_target_equivalences": 48,
+    "historical_scenes": 12,
+    "loss_checked": 48,
+    "max_gradient_error": 3.282045815677925e-11,
+    "native_target_equivalences": 52,
+    "scenes": 13,
+    "unknown_targets": 4
+  },
+  "diagnostic": {
+    "after_step_loss": 1.1153119809719854,
+    "edge_gradient_change_l2": {
+      "STOP": [
+        0.7327780221061247,
+        0.717759338719334,
+        1.1990174409505332
+      ],
+      "TAKE": [
+        0.729476094348152,
+        0.7190636068499017,
+        1.2068183698332733
+      ]
+    },
+    "loss": 1.2991010764024402,
+    "representative_action": "continuation_1r",
+    "representative_scene": "scene_01",
+    "selection": "Predeclared first catalog scene and first action; not chosen by outcome",
+    "target_index": 1
+  },
+  "runtime": {
+    "packages": {
+      "matplotlib": "3.11.1",
+      "numba": "0.64.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "pyarrow": "20.0.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.14"
+  },
+  "source_hashes": {
+    "experiments/opening_potential_v1/__init__.py": "bc19749e391b4702735a743214ad1b2d3bdbc1f5d59b3f66819753fb754f3728",
+    "experiments/opening_potential_v1/analogues.py": "686ceacbc6ff1d01c188aa8e0413ea3835e7c0194030e4732fde1f6c4612fe91",
+    "experiments/opening_potential_v1/clean_probe.py": "5a62dc84ae4df0bb42a5010fd71e4c3e3ed3011ab9b1b8a3fa47516c2d241b5e",
+    "experiments/opening_potential_v1/machine.py": "4b8d086543a8e14fea7a669827c291372c95166d7793fc2c52401037418f957e",
+    "experiments/opening_potential_v1/model.py": "e4168af849bb4378121dc2e9c1fb791b172608befcaa94a67c8cfd0ce5ed8c7d",
+    "experiments/opening_potential_v1/place.py": "ad2f54436fe4a34b6353339a1fdafb8b46e9d838792e35b6fdc74c7392080103",
+    "experiments/opening_potential_v1/prepare.py": "37fc6c8f848f82f3fb626c70485d2feabe1227daf20989a2c287d984feaa3163",
+    "experiments/opening_potential_v1/report.py": "48074569192c35c308992304dd2bda4d4aaa6e713aa02b5d96f5b2fd9743975a",
+    "experiments/opening_potential_v1/run.py": "4c8c0b4c0ef97358c1630d79636c26a220a254f2f7f8307a73a9e76e69536db0",
+    "experiments/opening_potential_v1/scenes.py": "cf0b61969c41885b0de60656a9e0c8bf1b368eec13c7cfd208dc2fa221726587",
+    "experiments/opening_potential_v1/semantic_audit.py": "4319032afc5db80ce18f0235a32a0a66aec1bdd0e61a63e14e1f32bf7f7f7874",
+    "experiments/opening_potential_v1/targets.py": "f06165dae1d3d2c5edf1d1fc149545e55ddf0886abab3c07abf09966d8422a3c",
+    "experiments/opening_potential_v1/verify.py": "dcbac2c40730fd490b5ace1d591b7d119fee22cade0f38e72980066b14a98fa7",
+    "experiments/trader_replay_v1/__init__.py": "e3fc2b6a30e8ff373ee2acb1128c31293df40392c0d2b00e1994126bfff94ea7",
+    "experiments/trader_replay_v1/challenge.py": "f1bc15df7a375914fa6407f238d566eb085386a507b7e4dfdfd18e47ee363d13",
+    "experiments/trader_replay_v1/game.py": "90b874d72f13955a56eff8bb06e33e3791cc71509287bfa00fda14e02ad59ceb",
+    "experiments/trader_replay_v1/loss_lab.py": "60c1f9497739aa1ea76c9e7cd43706c259f17c7f05c835060d80ccd45c9d75cd",
+    "experiments/trader_replay_v1/server.py": "61c3b056455d344c8fc0eba7090c8fa854525d9d76accce7bfa1467d7e319472",
+    "experiments/trader_replay_v1/static/app.css": "77ee80ae43551fdf62febe37b1b51968be7df64112aec07b781b32ae9b6fbb9a",
+    "experiments/trader_replay_v1/static/app.js": "51be9dd1441be5a9deab4881ef5f92b8be8b034fde8d05bc3a7c1c56c04fa84b",
+    "experiments/trader_replay_v1/static/index.html": "91fa4ce681898ac586e66bca6a7c989a312e9b906d90dd5cb8815ee7c2106242",
+    "experiments/trader_replay_v1/verify.py": "32220c5131aec40136a63cf8ef0e7a5f54a6fe5f489f09c1017ee75e4fdbdc2c",
+    "tests/test_trader_replay_game.py": "1790de2c62c967246734c2e112ee9d9ac8b5208c499741dfa4c6051a47f41c13",
+    "tests/test_trader_replay_loss.py": "99e0e6b205f18a85805d902d04512e27c612100a615e84ce86655bd4c0f6e929"
+  },
+  "input_hashes": {
+    "catalog.json": "c2c43b2e47da6d1bc9ccbc2551cf86d7c503b4e21cdacd54f60077b38a1c18f6",
+    "challenge_gap.json": "983971bd4987c5aac7a733661e2478b99a7b02667b6b469dc6f09d45488b69fd",
+    "challenge_gap.parquet": "50d6757d6888bc1d1df2a9f859ece7279a8cc304db470eb34db089f8e89b9e98",
+    "manifest.json": "1a3066dc7ffd4d2086ff0aa6490da40b48e314ef8a915d9d3802a74ece8d9f6c",
+    "scene_01.json": "7d5084d0946d626d9396549c6f00ca8b581f096226db6d5b57f7128cb001afee",
+    "scene_01.parquet": "34bf9262f762755368b4bad4576fb2689c99a778869fb04d9afc93170b08b210",
+    "scene_02.json": "6726bea3bdf8085290e38be5e5919051c54383e3a7270f852b04234b30f19426",
+    "scene_02.parquet": "1022b190fe0dfcb750047583ed5ec42c56d1ef7eb1ff023c646759c39d7b0cec",
+    "scene_03.json": "e4de7caa320698f5a4a6e8bcebcf6e9455facd4d99087858f632cbfd7d8a5624",
+    "scene_03.parquet": "e58d4ff0a93d8cd3f95cd51758ab43ebd41d33c43faba674f3df9ea00b16535c",
+    "scene_04.json": "71e40e91c95276efd2de227c449e01921ecc9eeb91a17cee6a0b4f214578ccaa",
+    "scene_04.parquet": "13ac5d176da51df5096aff63e44fb4dfcdb87d4781ce43db837f206cdf521360",
+    "scene_05.json": "152712815ae3cd8866998bdc02a7a17c06f3075c25f59cbf0cc6495c09bd7ce2",
+    "scene_05.parquet": "192d371ef017692bd9617e79a5bf88f213299368d0c84357472f93715ce5d0e0",
+    "scene_06.json": "2de58f02d369f024db5a071da091f64c4827ebe0b894605985ea9e231738c442",
+    "scene_06.parquet": "64669d877e47c2c51e152b1eca7db0bcce13e93049b8a8fb44b06e19e31d5a6e",
+    "scene_07.json": "c1a00a8bf40aeb3bfb67ce09324664597b7c15519bc65348202fcb70f30eb25e",
+    "scene_07.parquet": "8a05bf32e8b3d058528ff8b4cb6d3f8474290a33e23c8b45d3f80727f3cf8902",
+    "scene_08.json": "7569bd36afb2de650756edfa7db3c6c6c3d4748bdc65981994eaac450005eee6",
+    "scene_08.parquet": "ee2d835f6861c96f58e6451f268b74f5b026fc993c0b434082c19f33c406b598",
+    "scene_09.json": "cded5a307239f71b32596210bc91017234888751df5db9f6d7bc86acb4f84f5e",
+    "scene_09.parquet": "7d0fd29f65f2309eedb12256b9b78fefdf5bbc2b96ff2fa37413ed14b5db9174",
+    "scene_10.json": "0d60e2ac4223cd76d141fd8afc2fb0b6a1316590deda21f9becf40d73c9ab35d",
+    "scene_10.parquet": "5e3bfd3b77a83a59beb994fb7624f402ad1de55a1199738e3b710a2c9f51c767",
+    "scene_11.json": "d96ca0bf818021207a18dfbf49f62b4ca9b2359c57249127372f61c89063d587",
+    "scene_11.parquet": "d582771913d54c4396bb1e5d201142354d51382bc73928ec8e10f4566ba1ce7f",
+    "scene_12.json": "21b8023921949d60611e72c9a7daf63cc1fc36f9c2d46a917337277ba3259e8a",
+    "scene_12.parquet": "1e7fa9544d0a6b07f73ca36e3f1f153de0f317264293e40aa3ac90ba926f309e"
+  },
+  "artifacts": {
+    "audit_attempts_20261105T211255433546Z.jsonl": "17e67305562c4a144f56dc14548c3000b08a9113990da6d67da09360e5de13d3",
+    "loss_logit_diagnostic.png": "66cb14b97491eb1f471a2a2d474b3fde04de1c7596235ed58570d4d41b333fcc",
+    "loss_logit_diagnostic.svg": "fb52fb1d83dadcf18578a63356540fd38cd76c421c8c89041563e1569714c750",
+    "representative_diagnostic.json": "61d9473ea001223d2794923adf7cfb130f0086f059cf2036fa5fe62151fa9b6a",
+    "time_boundary_diagnostic.png": "61367c4bd47d40e39e07ff7af6c1c9597c874b84cb870c695076c5f99c17ec3c",
+    "time_boundary_diagnostic.svg": "a6d13bd1f2ef907e67496bd61bd2ebf63c08f4143594ad6cd0da23d5a6823f2a"
+  },
+  "limits": [
+    "Previously researched, selected scenes; this is not a new blind trading test.",
+    "Synthetic control scenes, when present, are counted separately from historical scenes and are not new market observations.",
+    "This command checks the engine and loss geometry, not browser rendering or trader skill.",
+    "The diagnostic logit step changes only an illustrative forecast; no stored model is trained.",
+    "Hard time-bin changes are not gradients through market price or event time.",
+    "Fixed one-oz BID research outcomes and separate execution assumptions are not a broker account."
+  ],
+  "base_commit": "5cf5b48",
+  "verification_receipt_sha256": "097964d94b15550f1e760a2f98559fad48b132486a0ffa838175f9bb85f19728",
+  "tests": {
+    "passed": 144,
+    "new": 77,
+    "prior_opening_potential": 67
+  },
+  "browser_review": {
+    "status": "PASS",
+    "browser": "ChatGPT in-app browser",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "console_errors_observed": 0,
+    "console_warnings_observed": 0,
+    "cases": [
+      "past_POI_before_decision",
+      "semantic_vs_direct",
+      "early_STOP_0.440085668",
+      "target_before_E_0.05",
+      "down_leg_mapping",
+      "WAIT",
+      "TIMEOUT_nonzero",
+      "synthetic_UNKNOWN_after_early_TAKE",
+      "play_pause_repeat",
+      "logit_edit_restore_slice_gradient_step",
+      "journal_export",
+      "responsive_width"
+    ],
+    "artifacts": {
+      "research_results/trader_replay_v1/visual_review/01_before_action.jpg": "76c5f2e28148b60b12647e1e59fbaae99f127e47e3fa1d177a5ac7577e3675d0",
+      "research_results/trader_replay_v1/visual_review/02_loss_and_gradient.jpg": "bcd71240d43e082bc0db8d901c3f4cdb8f8cfd78207954467ecf2138d3d95a29",
+      "research_results/trader_replay_v1/visual_review/03_early_event.jpg": "212848fe135c5238eecad3994fd170329fdfe6a38edeb2cc07d97105103cd69a",
+      "research_results/trader_replay_v1/visual_review/04_target_before_extreme.jpg": "494cc0682c699579fd323c56ea18646a5df4c3f9db6e000798686f9e22efc7a5",
+      "research_results/trader_replay_v1/visual_review/05_unknown_full_target.jpg": "561f20ffa60ff1c8ca383c4cc37825802180bc75d98a75421c2cb03efc68e6c0",
+      "research_results/trader_replay_v1/visual_review/06_mobile.jpg": "5e337d28e6760f704474e3084cbd50bff5b7a9b0a2cb4e98ea0b96a5ee5913d6",
+      "research_results/trader_replay_v1/visual_review/07_final_loss_step.jpg": "563bb793e1e4899868e53b9ebf67e79db627a4540ac4f2358e1e45cb7d1ef66b",
+      "research_results/trader_replay_v1/visual_review/08_early_stop_detail.jpg": "c4f5dd58f2317a15cc46522ef54458f154a78fd80c5cdb9bb85b00766aa3ae44",
+      "research_results/trader_replay_v1/visual_review/09_target_distance.jpg": "8e23f9219bed1dfef2481d9820e003007d2ace481a9ce7b0628e3cf1fa3a8e2d",
+      "research_results/trader_replay_v1/visual_review/10_final_workspace.jpg": "47d5e9492aa76fc6af3b5fd5ebdd82a3fc0882a16616e5887a756244b81a818b",
+      "research_results/trader_replay_v1/visual_review/direct_long_with_loss_steps.json": "edf5934c5e5abc8f72996df79d007199e79d37660bbf57240179a93d76dd5aa5"
+    },
+    "independent_image_review": [
+      "05_unknown_full_target.jpg",
+      "08_early_stop_detail.jpg",
+      "09_target_distance.jpg"
+    ]
+  }
+}
