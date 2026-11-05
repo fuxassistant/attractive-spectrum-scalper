@@ -1,0 +1,18 @@
+{
+  "version": "opening_potential_v1",
+  "input": "research_results/relative_episode_v1/input_v3",
+  "scale": "local",
+  "horizon_seconds": 300,
+  "risk": "ceil_to_tick(max(1 USD/oz, 0.5 * known_leg_amplitude))",
+  "actions": ["continuation_1r", "continuation_2r", "counter_1r", "counter_2r"],
+  "place": "1 USD/oz absolute band containing the known extreme; completed macro approaches; current+previous date and current+previous four dates",
+  "economic_scenario": {"latency_ms": 100, "roundtrip_fee_usd_oz": 0.3, "size_oz": 1},
+  "policy": {"minimum_predicted_economic_R": 0.05, "decision_spacing_seconds": 331},
+  "split": {"initial_days": 15, "validation_days": 7},
+  "excluded_dates": ["2026-07-03"],
+  "model": {"coefficient_l2": 0.03, "intercept_l2": 0.0001, "max_iter": 220},
+  "adaptation": {"prior_episodes": 80, "minimum_episodes": 20},
+  "primary_variant": "sequence",
+  "variants": ["frequency", "geometry", "profile", "sequence", "mbo", "sequence_recent2", "sequence_static_cal"],
+  "scope": "47 previously researched dates, fixed local-leg questions. No fresh holdout, no news, no market impact or queue, no capital-growth admission. Place area is a frozen grid address, not an inferred supply/demand level. MBO remains global route context."
+}
