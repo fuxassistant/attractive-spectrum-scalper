@@ -20,7 +20,7 @@ PCOLS=['episode_id','zone_low_nano','epoch','arrival_ns','end_ns','arrival_ordin
 
 
 @njit(cache=True)
-def _ledger(qt,bid,ask,valid,epoch,ordinal,base,n,width,pad,confirm,gap,end):
+def _ledger(qt,bid,ask,price,valid,epoch,ordinal,base,n,width,pad,confirm,gap,end,symmetric_departure):
     ev=[]
     ep=[]
     active=np.zeros(n,np.bool_);ids=np.zeros(n,np.int64);beg=np.zeros(n,np.int64)
@@ -63,7 +63,7 @@ def _ledger(qt,bid,ask,valid,epoch,ordinal,base,n,width,pad,confirm,gap,end):
             i+=1
         if terminal:break
         if good:
-            mid=(bid[k]+ask[k])//2;current=mid//width-base
+            mid=price[k];current=mid//width-base
             if continuous:
                 globalpath+=abs(mid-previous_mid)
                 old=previous_mid//width-base
@@ -84,7 +84,7 @@ def _ledger(qt,bid,ask,valid,epoch,ordinal,base,n,width,pad,confirm,gap,end):
                     edge[b]=-1;edge_peak[b]=0
                 elif not inside:edge_peak[b]=max(edge_peak[b],distance)
                 in_core[b]=inside
-                far=(mid>=hi+pad) or (mid<lo-pad)
+                far=(mid>=hi+pad) or (mid<=lo-pad if symmetric_departure else mid<lo-pad)
                 if far:
                     if pending[b]<0 or pending_side[b]!=side:
                         if pending[b]>=0:ev.append((t,6,lo,ids[b],pending_side[b],mid,t-pending[b],edge_peak[b],ordinal[k]))
@@ -111,7 +111,33 @@ def _ledger(qt,bid,ask,valid,epoch,ordinal,base,n,width,pad,confirm,gap,end):
     return ev,ep
 
 
-def build_episodes(quotes,*,end_ns=None,bin_ticks=10,departure_ticks=10,confirmation_seconds=3,max_quote_age_seconds=30):
+def quote_price_nano(quotes,*,price_basis='mid'):
+    """Select one explicit observation price; BID still requires valid BBO support.
+
+    This helper does not filter, reorder, or drop same-clock publications. An
+    event-origin prefix must end at its arrival_index/source_ordinal, not at the
+    last publication sharing its available_ns.
+    """
+    if price_basis not in ('mid','bid'):
+        raise ValueError("price_basis must be 'mid' or 'bid'")
+    bid=quotes.bid_nano.to_numpy(np.int64)
+    return bid if price_basis=='bid' else (bid+quotes.ask_nano.to_numpy(np.int64))//2
+
+
+def build_episodes(quotes,*,end_ns=None,bin_ticks=10,departure_ticks=10,confirmation_seconds=3,max_quote_age_seconds=30,price_basis='mid',symmetric_departure=False):
+    """Build causal contacts using MID (legacy default) or clean BID geometry.
+
+    MID preserves the existing schema. BID replaces mid_nano with price_nano
+    in events, and replaces arrival/end/previous_departure_mid_nano with their
+    *_price_nano equivalents in episodes. It never presents BID as midpoint.
+    All path/dwell/approach quantities use the same selected price basis.
+    symmetric_departure=True includes equality at both far gates; the legacy
+    default retains its strict lower gate. This choice is independent of basis.
+    """
+    if price_basis not in ('mid','bid'):
+        raise ValueError("price_basis must be 'mid' or 'bid'")
+    if not isinstance(symmetric_departure,(bool,np.bool_)):
+        raise ValueError('symmetric_departure must be boolean')
     required=['available_ns','bid_nano','ask_nano','epoch','source_ordinal']
     if any(c not in quotes or quotes[c].dtype.kind not in 'iu' for c in required):raise ValueError('Integer native clocks/prices/epochs/ordinals required')
     if quotes.empty or np.any(np.diff(quotes.available_ns.to_numpy())<0):raise ValueError('Nonempty sorted quote tape required')
@@ -123,8 +149,8 @@ def build_episodes(quotes,*,end_ns=None,bin_ticks=10,departure_ticks=10,confirma
     valid=q.valid.to_numpy(bool);epoch=q.epoch.to_numpy(np.int64);ordinal=q.source_ordinal.to_numpy(np.int64)
     good=valid&(bid>0)&(ask>bid)&(epoch>=0)
     if not good.any():raise ValueError('No supported quotes')
-    width=int(bin_ticks*TICK);mid=(bid+ask)//2;base=int(mid[good].min()//width);n=int(mid[good].max()//width)-base+1
-    events,episodes=_ledger(qt,bid,ask,valid,epoch,ordinal,base,n,width,int(departure_ticks*TICK),int(confirmation_seconds*NS),int(max_quote_age_seconds*NS),end)
+    width=int(bin_ticks*TICK);mid=quote_price_nano(q,price_basis=price_basis);base=int(mid[good].min()//width);n=int(mid[good].max()//width)-base+1
+    events,episodes=_ledger(qt,bid,ask,mid,valid,epoch,ordinal,base,n,width,int(departure_ticks*TICK),int(confirmation_seconds*NS),int(max_quote_age_seconds*NS),end,bool(symmetric_departure))
     events=pd.DataFrame(events,columns=ECOLS,dtype='int64');episodes=pd.DataFrame(episodes,columns=PCOLS,dtype='int64')
     events['event_type']=events.event_code.map(EVENTS)
     episodes['outcome']=episodes.outcome_code.map(OUTCOMES)
@@ -145,6 +171,10 @@ def build_episodes(quotes,*,end_ns=None,bin_ticks=10,departure_ticks=10,confirma
     episodes['absence_peak_distance_ticks']=peaks
     events=events.sort_values(['available_ns','source_ordinal','event_code'],kind='stable').reset_index(drop=True)
     episodes=episodes.sort_values(['end_ns','episode_id'],kind='stable').reset_index(drop=True)
+    if price_basis=='bid':
+        events=events.rename(columns={'mid_nano':'price_nano'})
+        episodes=episodes.rename(columns={name:name.replace('_mid_nano','_price_nano')
+            for name in ('arrival_mid_nano','end_mid_nano','previous_departure_mid_nano')})
     return events,episodes
 
 

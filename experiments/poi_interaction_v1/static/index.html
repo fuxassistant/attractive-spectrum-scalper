@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POI · первый повторный контакт</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="brand">MARKET / POI LAB</span><h1>Первый повторный контакт</h1></div>
+    <div class="instrument"><strong id="symbol">GC</strong><span>нативный Bid · $/oz</span></div>
+    <div class="quote"><small>Раскрытая цена</small><strong id="quote">—</strong></div>
+    <div class="clock"><time id="clock">—</time><span id="connection">Локальное исследование</span></div>
+  </header>
+  <main>
+    <div class="intro"><span class="badge">ПРОВЕРКА ТАРГЕТА</span><p>Известное место → уход → первый повторный контакт. Выберите ожидаемое продолжение и откройте запись по шагам.</p><span class="no-model">Обученного прогноза здесь нет</span></div>
+    <nav class="toolbar" aria-label="Управление записью">
+      <label class="scene-label">Пример <select id="scene" aria-label="Пример повторного контакта"></select></label>
+      <button id="reset" class="quiet">↺ Сначала</button>
+      <div class="steps"><button data-step="0.1">+0,1 с</button><button data-step="1">+1 с</button><button data-step="10">+10 с</button><button data-step="60">+60 с</button><button id="finish" class="primary">Весь срок</button></div>
+      <label class="window-label">Прошлое <select id="window" aria-label="Окно прошлого"><option value="episode">Текущий эпизод</option><option value="300">5 минут</option><option value="900">15 минут</option><option value="all">Всё доступное</option></select></label>
+    </nav>
+    <div id="message" class="message error" role="alert" hidden></div>
+    <div id="repeated" class="message repeat" hidden>Повторный просмотр: будущее этого примера уже могло быть известно.</div>
+    <div id="control-note" class="message repeat" hidden></div>
+    <div class="workspace">
+      <section class="panel chart-panel" aria-label="Цена и область POI">
+        <div class="panel-head"><div><span class="eyebrow">ЧТО МОЖНО БЫЛО УВИДЕТЬ</span><h2 id="scene-title">Загружаем пример</h2></div><span id="approach" class="badge">—</span></div>
+        <div class="chart-wrap"><canvas id="price-chart" role="img" aria-label="Цена Bid, фиксированная область POI, первый визит, уход и повторный контакт"></canvas><div id="chart-hover" class="chart-hover" hidden></div><div id="chart-empty" class="chart-empty">Подготавливаем прошлое</div></div>
+        <div class="legend"><span><i class="swatch bid"></i>Bid</span><span><i class="swatch poi"></i>Адрес POI</span><span><i class="swatch reject"></i>Порог отказа</span><span><i class="swatch pass"></i>Порог прохода</span><span><i class="swatch visit"></i>Предыдущий визит</span></div>
+        <div class="progress"><div class="track"><i id="progress-fill"></i></div><div><span>t0 · повторный контакт</span><strong id="elapsed">0 / 300 с</strong></div></div>
+        <p id="visibility-note" class="chart-note">Справа от t0 будущее скрыто. Область и пороги уже зафиксированы.</p><p id="current-state" class="chart-note current-state">—</p>
+      </section>
+      <aside class="panel decision-panel">
+        <div class="panel-head"><div><span class="eyebrow">ДО РАСКРЫТИЯ</span><h2>Что произойдёт первым?</h2></div><span id="decision-state" class="badge">выбор</span></div>
+        <div class="semantic-choices">
+          <button data-mode="semantic" data-choice="REJECT" class="choice reject"><span><b>Отказ</b><small id="reject-direction">Возврат на сторону подхода</small></span><em>REJECT</em></button>
+          <button data-mode="semantic" data-choice="PASS" class="choice pass"><span><b>Проход</b><small id="pass-direction">Выход за дальний край</small></span><em>PASS</em></button>
+          <button data-mode="semantic" data-choice="ACCEPT_IN" class="choice accept"><span><b>Пребывание внутри</b><small>10 секунд непрерывно в POI</small></span><em>ACCEPT_IN</em></button>
+          <button data-mode="semantic" data-choice="NONE" class="choice none"><span><b>Ни одного события</b><small id="none-description">За весь заданный срок</small></span><em>NONE</em></button>
+        </div>
+        <div class="direct-choices"><span class="eyebrow">ИЛИ ПРОВЕРИТЬ ПРОСТО СТОРОНУ</span><div><button data-mode="direct" data-choice="SHORT" class="short">SHORT</button><button data-mode="direct" data-choice="LONG" class="long">LONG</button><button data-mode="direct" data-choice="WAIT" class="wait">WAIT</button></div><p>Отдельный вопрос: какая симметричная граница от Bid на t0 будет первой? Это диагностика движения, без модели исполнения.</p></div>
+        <div id="decision" class="decision" hidden></div>
+        <p class="choice-note">Один выбор фиксируется на t0. Дальше можно только раскрывать запись. Семантическая метка сама по себе не является сделкой.</p>
+      </aside>
+    </div>
+
+    <section class="context-row" aria-label="Прошлое, известное при решении">
+      <article class="context-card"><span class="eyebrow">01 / КОНКРЕТНЫЙ АДРЕС</span><h3 id="place-title">Область POI</h3><div id="place-facts" class="facts"></div><p>Это заранее известный ценовой адрес. Сетка сама по себе не доказывает поддержку или сопротивление.</p></article>
+      <article class="context-card"><span class="eyebrow">02 / ИСТОРИЯ ДО КОНТАКТА</span><h3>Визит → уход → возврат</h3><div id="past-facts" class="facts"></div><p id="past-note">Показаны только факты, доступные к повторному контакту.</p></article>
+      <article class="context-card"><span class="eyebrow">03 / ЧТО МЫ НАЗЫВАЕМ ИСХОДОМ</span><h3>Условия наблюдения</h3><div id="contract-facts" class="facts"></div><p>Пребывание внутри не обещает последующего удержания. После первого события история продолжается.</p></article>
+    </section>
+
+    <section class="panel outcome-panel" aria-label="Раскрытые исходы">
+      <div class="panel-head"><div><span class="eyebrow">ПО МЕРЕ РАСКРЫТИЯ</span><h2 id="outcome-title">Будущий путь ещё скрыт</h2></div><span id="maturity" class="badge">0 секунд раскрыто</span></div>
+      <div id="outcome-lock" class="locked"><span>◷</span><div><strong>Зафиксируйте предположение</strong><p>После выбора шагайте по записи. Раннее наблюдаемое событие и допуск полного таргета показаны отдельно.</p></div></div>
+      <div id="outcome-content" hidden>
+        <div class="outcome-grid">
+          <article><span class="eyebrow">ПЕРВОЕ НАБЛЮДАЕМОЕ СОБЫТИЕ</span><strong id="first-event">Пока не наступило</strong><p id="first-detail">—</p></article>
+          <article><span class="eyebrow">ТАРГЕТ ПОЛНОГО СРОКА</span><strong id="full-label">Ещё не созрел</strong><p id="full-detail">—</p></article>
+          <article><span class="eyebrow">НОВОЕ ДВИЖЕНИЕ ОТ t0</span><strong id="residual-label">Пока не разрешено</strong><p id="residual-detail">Симметричные границы от текущего Bid.</p></article>
+        </div>
+        <div id="verdict" class="verdict" hidden></div>
+        <div class="sequence-head"><h3>Последовательность после контакта</h3><span>Только уже раскрытые события</span></div>
+        <div id="events" class="events"><p>Ни одно условие ещё не выдержано.</p></div>
+        <p class="outcome-note">Первое событие фиксирует порядок. Последующие события показывают, удержался ли смысл метки. UNKNOWN означает недостаток наблюдений и не считается NONE.</p>
+      </div>
+    </section>
+
+    <section id="loss-panel" class="panel loss-panel" hidden>
+      <div class="panel-head"><div><span class="eyebrow">ПОСЛЕ ПОЛНОГО РАСКРЫТИЯ</span><h2>Как метка меняет вероятности</h2></div><span class="badge warning">ручной прогноз</span></div>
+      <p class="loss-intro">Задайте четыре логита. Это ручная демонстрация log loss для нового таргета, а не прогноз обученной модели. Градиент относится к логитам вероятностей, не к цене.</p>
+      <div id="loss-unavailable" class="loss-unavailable" hidden></div>
+      <div id="loss-content" class="loss-content" hidden>
+        <div><div class="loss-table-head"><span>Исход</span><span>Логит z</span><span>P</span><span>∂L/∂z</span></div><div id="loss-inputs"></div><div class="loss-actions"><button id="loss-step" class="primary">Шаг −0,5 × градиент</button><button id="loss-reset" class="quiet">Равные вероятности</button></div><div id="loss-values" class="loss-values"></div></div>
+        <div class="loss-curve"><label>Срез по логиту <select id="loss-focus" aria-label="Логит для кривой loss"><option value="0">Отказ</option><option value="1">Проход</option><option value="2">Пребывание внутри</option><option value="3">Ни одного события</option></select></label><canvas id="loss-chart" role="img" aria-label="Кривая log loss при изменении одного логита и касательная градиента"></canvas><p>Остальные логиты фиксированы. Изменение одного логита меняет все четыре вероятности через softmax.</p></div>
+      </div>
+    </section>
+
+    <details class="panel definition-panel"><summary>Как читать метки и где заканчивается этот опыт</summary><div class="definition-grid"><div><h3>Отказ / проход</h3><p>Отказ — уход обратно на сторону подхода; проход — движение за противоположный край POI. В этой постановке порог вынесен на 1 $/oz за край и должен выдерживаться 3 секунды непрерывно. Касания порога недостаточно.</p></div><div><h3>Пребывание внутри</h3><p>Метка ACCEPT_IN требует 10 секунд непрерывно внутри фиксированного POI. Это наблюдаемое условие, а не утверждение о намерениях участников. Позднейший выход не стирает прежнее пребывание.</p></div><div><h3>Предмет проверки</h3><p>Проверяем доступность прошлого и смысл будущих событий. Здесь нет обученной вероятности, MBO-признаков, расчёта комиссий, спреда или торгового преимущества. Примеры выбраны для разбора и уже не являются слепой выборкой.</p></div></div></details>
+
+    <section class="panel journal-panel"><div class="panel-head"><div><span class="eyebrow">ТЕКУЩИЙ РАУНД</span><h2>Решение и раскрытие</h2></div><button id="download" class="quiet">Скачать журнал</button></div><div id="journal" class="journal"></div></section>
+    <footer><span>Время UTC · цена $/oz · исследовательский replay</span><span>POI → наблюдение → будущий исход. MBO в этом опыте не используется.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
