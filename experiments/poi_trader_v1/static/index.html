@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Машина у POI · проверка открытия</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="brand">MARKET / TRADER AUDIT</span><h1>Машина у ценового адреса</h1></div>
+    <span class="instrument">GC · Bid · $/oz</span>
+    <div class="quote"><small>Последний раскрытый Bid</small><strong id="quote">—</strong></div>
+    <div class="clock"><time id="clock">—</time><span id="connection">Локальная запись</span></div>
+  </header>
+  <main>
+    <div class="intro"><span class="badge">МЕХАНИЧЕСКАЯ ТАКТИКА</span><p>Наблюдаем, когда машина начинает действовать: место → условия → реакция → заявка → исполнение.</p><span class="no-model">Без обученной модели</span></div>
+    <nav class="toolbar" aria-label="Просмотр примеров">
+      <label class="scene-label">Пример <select id="scene" aria-label="Пример работы алгоритма"></select></label>
+      <button id="reset" class="quiet">↺ Сначала</button>
+      <div class="steps"><button data-step="1">+1 с</button><button data-step="10">+10 с</button><button data-step="60">+60 с</button><button id="finish" class="primary">Весь срок</button></div>
+      <label>Прошлое <select id="window" aria-label="Окно прошлого"><option value="episode">Текущий эпизод</option><option value="300">5 минут</option><option value="900">15 минут</option><option value="all">Всё доступное</option></select></label>
+    </nav>
+    <div id="message" class="message error" role="alert" hidden></div>
+    <div id="repeated" class="message warning" hidden>Повторный просмотр: дальнейший путь этого примера уже мог быть известен.</div>
+
+    <div class="workspace">
+      <section class="panel chart-panel" aria-label="Раскрытый рынок и решения машины">
+        <div class="panel-head"><div><span class="eyebrow">ГЛАЗАМИ МАШИНЫ В ЭТОТ МОМЕНТ</span><h2 id="scene-title">Подготавливаем запись</h2></div><span id="approach" class="badge">—</span></div>
+        <div class="chart-wrap"><canvas id="price-chart" role="img" aria-label="Раскрытый Bid, область POI, момент решения, исполнение и закрытие"></canvas><div id="chart-hover" class="chart-hover" hidden></div><div id="chart-empty" class="chart-empty">Ожидание примера</div></div>
+        <div class="legend"><span><i class="swatch bid"></i>Bid</span><span><i class="swatch poi"></i>POI</span><span><i class="swatch signal"></i>Решение</span><span><i class="swatch fill"></i>Исполнение</span><span><i class="swatch exit"></i>Выход</span></div>
+        <div class="progress"><div class="track"><i id="progress-fill"></i></div><div><span>t0 · контакт с POI</span><strong id="elapsed">0 / 240 с</strong></div></div>
+        <p id="visibility-note" class="chart-note">Будущее скрыто. Продвигайте запись, чтобы увидеть решения по доступному прошлому.</p>
+      </section>
+
+      <aside class="panel machine-panel">
+        <div class="panel-head"><div><span class="eyebrow">ТЕКУЩЕЕ РЕШЕНИЕ</span><h2 id="machine-title">Наблюдение</h2></div><span id="machine-status" class="badge">WATCH</span></div>
+        <div class="machine-body"><p id="machine-reason" class="machine-reason">Загружаем условия алгоритма.</p><p id="machine-description" class="machine-description"></p><div id="machine-facts" class="facts"></div><p id="portfolio-description" class="machine-description" hidden></p></div>
+        <div class="priority"><span class="eyebrow">ПОРЯДОК ПРОВЕРКИ</span><ol><li>Допуск места по известной истории</li><li>Наблюдаемая реакция у POI</li><li>Свободна ли позиция и разрешён ли вход</li><li>Задержка заявки, цена исполнения</li></ol><p>Ожидание реакции, отказ от места и занятая позиция имеют разные причины.</p></div>
+        <div class="plan"><span class="eyebrow">ПЛАН ПОСЛЕ ИСПОЛНЕНИЯ</span><div><span>Стоп<strong>1 $/oz</strong></span><span>Цель<strong>1,5 $/oz</strong></span><span>Срок<strong>120 с</strong></span></div><p>Расстояния считаются от цены исполнения. Это фиксированное правило риска; стоп не назван структурным опровержением POI.</p></div>
+      </aside>
+    </div>
+
+    <section class="context-row" aria-label="История на контакте и раскрытые условия допуска">
+      <article class="panel context-card"><span class="eyebrow">ЗАФИКСИРОВАНО НА t0</span><h3 id="place-title">История места</h3><div id="past-facts" class="facts"></div><p>Ценовой адрес не означает доказанную поддержку или сопротивление. Последующие результаты не меняют эти входы.</p></article>
+      <article class="panel gates-panel"><div class="panel-head"><div><span class="eyebrow">УСЛОВИЯ ДОПУСКА</span><h3>От места к подтверждению</h3></div><span id="gate-count" class="badge">—</span></div><div id="gates" class="gates"></div><p class="small-note">Исторические условия фиксируются на t0. Проверки при подтверждении появляются по мере наблюдения. Пригодность порогов оценивается на всём прогоне.</p></article>
+    </section>
+
+    <section class="panel trace-panel">
+      <div class="panel-head"><div><span class="eyebrow">ПО МЕРЕ НАБЛЮДЕНИЯ</span><h2>Когда и почему началась активность</h2></div><span id="trace-status" class="muted">Только раскрытые решения</span></div>
+      <div id="trace" class="trace"><p>На этом шаге записей ещё нет.</p></div>
+    </section>
+
+    <section class="execution-section" aria-label="Раздельные модели исполнения">
+      <article id="bid-card" class="panel execution-card"><div class="panel-head"><div><span class="eyebrow">ДИАГНОСТИКА ДВИЖЕНИЯ</span><h2>Чистое исполнение на Bid</h2></div><span id="bid-state" class="badge">—</span></div><div id="bid-body" class="execution-body"></div><p class="execution-note">Вход и выход на Bid для обеих сторон. Комиссия и спред здесь не вычитаются.</p></article>
+      <article id="bbo-card" class="panel execution-card"><div class="panel-head"><div><span class="eyebrow">СТОИМОСТЬ ИСПОЛНЕНИЯ</span><h2>Bid / Ask и комиссия</h2></div><span id="bbo-state" class="badge">—</span></div><div id="bbo-body" class="execution-body"></div><p id="economic-note" class="execution-note">Стороны котировки, задержка и комиссия учитываются отдельно. Это модель исполнения без воздействия на рынок.</p></article>
+    </section>
+
+    <details id="aggregate" class="panel aggregate-panel">
+      <summary><span>Весь прогон: фильтры, сделки и результат</span><small>Открывает итог всего исследованного архива</small></summary>
+      <div class="aggregate-content"><p id="summary-scope" class="summary-scope">Ранее исследованные данные. Агрегат не является прогнозом текущего примера или доказательством преимущества.</p><div id="summary-counts" class="summary-counts"></div><div id="summary-metrics" class="summary-metrics"></div><div id="summary-extra"></div><p class="small-note">Примеры выбраны по состоянию алгоритма и тактике без отбора по прибыли. Для оценки используются все допущенные возможности, включая WAIT и отказы.</p></div>
+    </details>
+
+    <details class="panel explanation"><summary>Что именно проверяет этот просмотр</summary><div><p>Здесь видны известная история места, пороги допуска и последовательность решений механической тактики. Сигнал ещё не равен исполнению: заявка проходит через задержку, получает цену и только затем может иметь результат.</p><p>Чистый Bid отвечает на вопрос о выбранном движении. Расчёт Bid / Ask с комиссией отвечает на другой вопрос — что остаётся при заданных условиях исполнения. CENSORED означает, что данных для полного результата не хватает.</p><p>MBO-признаки и адаптация по последним дням в этой версии не используются. Это проверка воспроизводимости торгового смысла на ранее исследованном архиве; обученной модели здесь нет.</p></div></details>
+    <footer><span>UTC · $/oz · причинный просмотр записи</span><button id="download" class="quiet">Скачать раскрытый разбор</button></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
