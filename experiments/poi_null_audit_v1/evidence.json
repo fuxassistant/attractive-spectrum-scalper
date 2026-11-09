@@ -1,0 +1,1097 @@
+{
+  "version": "POI_NULL_AUDIT_EVIDENCE_V1",
+  "date": "2026-11-09",
+  "status": "BOUNDED_DIAGNOSTIC_VERIFIED",
+  "base_commit": "2670d57",
+  "config_sha256": "7532c0b5dd5dd178be09edf4386e0a1a1d4cecc28c7a4a8977ecb86b70927964",
+  "source_audit": {
+    "status": "BBO_RAW_RECONCILIATION_PASS",
+    "primary_trades": 924,
+    "book_comparisons": 4773,
+    "valid_nonpositive_spreads": 0,
+    "entries_over_three_ticks": 124,
+    "calendar": {
+      "version": "CANON_CALENDAR_V1",
+      "canon_name": "canon_v1",
+      "venue": "gc_globex",
+      "canon_fingerprint": "b17732fce7b10e6465ebd666237f8ee34adcbee42cf9d320f33793eb59d11c04",
+      "canon_implementation_sha256": "c7e8097896bd84fd952b3db9cddae338de9152f0762c16c3bd636d9c2d60e933",
+      "tzdata_version": "2026.3"
+    },
+    "days": [
+      {
+        "date": "2026-08-24",
+        "quotes": 7174998,
+        "source": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\derived\\full_mbo_v1\\market\\member_029\\capture_039000\\quotes.parquet",
+        "source_sha256": "ebe9c02c85b89c5a88efc21c3d478099ddbc54c1b50e3ad15bbf4880803c1528",
+        "raw_source": {
+          "archive": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\raw\\GLBX-20260902-AHVTK4GAWB-Aug-1-Sep-2_2026.zip",
+          "member": "glbx-mdp3-20260824.mbo.dbn.zst",
+          "sha256": "64efe31812f879a69d20cf78357066c027aae9abce6ae3d2a59b9960d308e57c",
+          "selected_records": 9386023
+        },
+        "independent_book_checks": 2259,
+        "raw_flag_checks": 2259,
+        "book_errors": [],
+        "unknown_cancels": 0,
+        "unknown_modifies": 0,
+        "invalid_quotes": 25,
+        "crossed_quotes": 0,
+        "locked_quotes": 25,
+        "valid_nonpositive_spreads": 0,
+        "valid_closed_publications": 119,
+        "active_spread_ticks": {
+          "n": 4427935,
+          "minimum": 1.0,
+          "maximum": 61.0,
+          "quantiles": {
+            "0.5": 4.0,
+            "0.9": 5.0,
+            "0.99": 6.0
+          },
+          "histogram": {
+            "1.0": 53720,
+            "2.0": 366579,
+            "3.0": 1579714,
+            "4.0": 1840895,
+            "5.0": 479155,
+            "6.0": 75111,
+            "7.0": 17747,
+            "8.0": 6963,
+            "9.0": 2877,
+            "10.0": 1804,
+            "11.0": 943,
+            "12.0": 561,
+            "13.0": 394,
+            "14.0": 431,
+            "15.0": 108,
+            "16.0": 209,
+            "17.0": 213,
+            "18.0": 174,
+            "19.0": 56,
+            "20.0": 84,
+            "21.0": 41,
+            "22.0": 28,
+            "23.0": 8,
+            "24.0": 12,
+            "25.0": 7,
+            "26.0": 10,
+            "27.0": 3,
+            "29.0": 14,
+            "30.0": 32,
+            "32.0": 4,
+            "33.0": 4,
+            "34.0": 3,
+            "36.0": 6,
+            "42.0": 5,
+            "46.0": 5,
+            "48.0": 4,
+            "50.0": 2,
+            "53.0": 1,
+            "54.0": 1,
+            "57.0": 6,
+            "61.0": 1
+          }
+        },
+        "bbo_entry_spread_ticks": {
+          "n": 214,
+          "minimum": 2.0,
+          "maximum": 5.0,
+          "quantiles": {
+            "0.5": 3.0,
+            "0.9": 4.0,
+            "0.99": 5.0
+          },
+          "histogram": {
+            "2": 31,
+            "3": 117,
+            "4": 62,
+            "5": 4
+          }
+        },
+        "bbo_decision_spread_ticks": {
+          "n": 214,
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "quantiles": {
+            "0.5": 3.0,
+            "0.9": 3.0,
+            "0.99": 3.0
+          },
+          "histogram": {
+            "1": 1,
+            "2": 18,
+            "3": 195
+          }
+        },
+        "entries_over_three_ticks": 66,
+        "fills_in_scheduled_break": 0,
+        "gross_per_oz": -43.5,
+        "fee_per_oz": 64.2,
+        "net_per_oz": -107.7
+      },
+      {
+        "date": "2026-08-25",
+        "quotes": 6239087,
+        "source": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\derived\\full_mbo_v1\\market\\member_030\\capture_040000\\quotes.parquet",
+        "source_sha256": "06b8c029938631cfd1e811bf0fef266e5fccf442259a946dd63012380cf3d395",
+        "raw_source": {
+          "archive": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\raw\\GLBX-20260902-AHVTK4GAWB-Aug-1-Sep-2_2026.zip",
+          "member": "glbx-mdp3-20260825.mbo.dbn.zst",
+          "sha256": "1943fbd2cc1fa68fb7dca0b91f152fcdd1b7b91e1b598ae7287e96228f4f1859",
+          "selected_records": 8010197
+        },
+        "independent_book_checks": 2514,
+        "raw_flag_checks": 2514,
+        "book_errors": [],
+        "unknown_cancels": 0,
+        "unknown_modifies": 0,
+        "invalid_quotes": 1,
+        "crossed_quotes": 0,
+        "locked_quotes": 1,
+        "valid_nonpositive_spreads": 0,
+        "valid_closed_publications": 147,
+        "active_spread_ticks": {
+          "n": 4057960,
+          "minimum": 1.0,
+          "maximum": 34.0,
+          "quantiles": {
+            "0.5": 3.0,
+            "0.9": 4.0,
+            "0.99": 6.0
+          },
+          "histogram": {
+            "1.0": 67604,
+            "2.0": 622074,
+            "3.0": 1866501,
+            "4.0": 1236947,
+            "5.0": 217895,
+            "6.0": 31883,
+            "7.0": 8107,
+            "8.0": 3117,
+            "9.0": 1397,
+            "10.0": 855,
+            "11.0": 437,
+            "12.0": 264,
+            "13.0": 126,
+            "14.0": 179,
+            "15.0": 102,
+            "16.0": 69,
+            "17.0": 44,
+            "18.0": 67,
+            "19.0": 57,
+            "20.0": 157,
+            "21.0": 20,
+            "23.0": 1,
+            "25.0": 8,
+            "26.0": 4,
+            "27.0": 7,
+            "28.0": 6,
+            "29.0": 10,
+            "30.0": 1,
+            "31.0": 15,
+            "32.0": 3,
+            "34.0": 3
+          }
+        },
+        "bbo_entry_spread_ticks": {
+          "n": 258,
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "quantiles": {
+            "0.5": 3.0,
+            "0.9": 4.0,
+            "0.99": 5.0
+          },
+          "histogram": {
+            "1": 6,
+            "2": 49,
+            "3": 145,
+            "4": 54,
+            "5": 4
+          }
+        },
+        "bbo_decision_spread_ticks": {
+          "n": 258,
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "quantiles": {
+            "0.5": 3.0,
+            "0.9": 3.0,
+            "0.99": 3.0
+          },
+          "histogram": {
+            "1": 4,
+            "2": 52,
+            "3": 202
+          }
+        },
+        "entries_over_three_ticks": 58,
+        "fills_in_scheduled_break": 0,
+        "gross_per_oz": -66.10000000000001,
+        "fee_per_oz": 77.39999999999999,
+        "net_per_oz": -143.5
+      }
+    ],
+    "limits": [
+      "Ordinary GC schedule on the two August weekdays; not a complete holiday audit.",
+      "The market order has no entry spread cap. A new spread/price-limited order requires a different causal execution contract."
+    ]
+  },
+  "market": {
+    "status": "COMPLETE_EXPOSED_NULL_PILOT",
+    "protocol": {
+      "config": {
+        "version": "POI_NULL_AUDIT_V1",
+        "status": "FROZEN_BEFORE_NEW_TARGETS",
+        "dates": [
+          "2026-08-24",
+          "2026-08-25"
+        ],
+        "route": [
+          1,
+          41271,
+          22
+        ],
+        "source_scope": "Previously researched dates. Diagnostic calibration and conditional memory pilot, no untouched holdout and no economic admission.",
+        "price_basis": "bid",
+        "bin_ticks": 10,
+        "departure_ticks": 10,
+        "symmetric_departure": true,
+        "confirmation_seconds": 3,
+        "max_quote_age_seconds": 30,
+        "decision_start_utc": "07:00",
+        "decision_end_utc": "20:20",
+        "race_ticks": [
+          10,
+          20,
+          40
+        ],
+        "primary_race_ticks": 20,
+        "horizon_seconds": 120,
+        "null_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "sampling": "Native publication order. Rebuild all visits, contacts, history, geometry and targets for every sign-randomized path. Preserve observed clock, spread and support for descriptive comparison; synthetic ask is not an MBO replay.",
+        "memory_comparison": "Causal foreign-place donor from earlier contacts at a different price area, same approach side; nearest frozen geometry/activity/hour. No future donor and no Y-based matching. Day 1 fits fixed logistic models; day 2 is exposed diagnostic evaluation, not fresh validation.",
+        "model_C": 1.0,
+        "scene_count": 8,
+        "sensitivity": {
+          "seeds": 100,
+          "delta_R": [
+            0,
+            0.03,
+            0.1,
+            0.3,
+            0.6
+          ],
+          "signs": [
+            -1,
+            1
+          ],
+          "horizon_seconds": 120,
+          "scope": "New POI organizer and race measurement chain: planted causal bias in a coherent synthetic BID/ASK tape, regenerate contacts and features. This is not certification of the separate full monetary edge_diagnostics_v1 contract.",
+          "minimum_power": 0.8,
+          "maximum_null_false_positives": 10,
+          "alpha": 0.05
+        },
+        "stopping_rule": "Report null rank, support and directional/scale effects separately. Two days cannot exclude an economically useful population effect. Do not select a winning threshold or activate adaptation."
+      },
+      "sha256": "7532c0b5dd5dd178be09edf4386e0a1a1d4cecc28c7a4a8977ecb86b70927964",
+      "base_commit": "2670d57",
+      "scope": "EXPOSED_DIAGNOSTIC",
+      "seed_rule": "SHA256(POI_NULL_V1:seed:date), first eight bytes little endian; independent daily streams",
+      "code_sha256": {
+        "audit.py": "de15e6000eed95218da764bd93aeb0e0c28de8b34f21ad737a3836e637d54157",
+        "race.py": "972d4eff23c018d17605b445ddc774acc9bbc633078bd22031c858b46fa8689b",
+        "sensitivity.py": "1e4edb3955a9fe1efb9f85462a1a9a9d007dbb8c882b5ed80b19da0a1fd44014",
+        "server.py": "426493b225d39df68b8fb2ec8e2fb3c4b8127f0b26b014df30c84a9aa9f7553a",
+        "study.py": "1ff87ba66fb83c40fbe88400beb77a46721376c96708b5a36c6ff9db658bd909",
+        "verify.py": "63eddf26124990f5a695df18cc478dd73d59a5cc725fd0b0a7f85eb9c4cc9876",
+        "__init__.py": "8ee80e7fcc7606e65611f7aa3c9a41e8ec8616186b3d946a432b5878e286d04f"
+      }
+    },
+    "real": {
+      "path": "real",
+      "seed": null,
+      "stats": {
+        "10": {
+          "contacts": 3424,
+          "labels": {
+            "UP_FIRST": 1704,
+            "DOWN_FIRST": 1679,
+            "TIMEOUT": 41
+          },
+          "upper_fraction_resolved": 0.5036949453148093,
+          "rejection_fraction_resolved": 0.4835944428022465,
+          "median_event_seconds": 9.329660776,
+          "horizon_known": 3424,
+          "mean_horizon_bid_delta": 0.2212032710280374
+        },
+        "20": {
+          "contacts": 3424,
+          "labels": {
+            "UP_FIRST": 1443,
+            "DOWN_FIRST": 1348,
+            "TIMEOUT": 633
+          },
+          "upper_fraction_resolved": 0.517018989609459,
+          "rejection_fraction_resolved": 0.4740236474381942,
+          "median_event_seconds": 31.429629,
+          "horizon_known": 3424,
+          "mean_horizon_bid_delta": 0.2212032710280374
+        },
+        "40": {
+          "contacts": 3424,
+          "labels": {
+            "TIMEOUT": 2101,
+            "UP_FIRST": 688,
+            "DOWN_FIRST": 635
+          },
+          "upper_fraction_resolved": 0.5200302343159486,
+          "rejection_fraction_resolved": 0.46409674981103555,
+          "median_event_seconds": 56.099837233,
+          "horizon_known": 3424,
+          "mean_horizon_bid_delta": 0.2212032710280374
+        }
+      },
+      "models": {
+        "frequency": {
+          "n_train": 1965,
+          "n_test": 1448,
+          "n_direction": 1107,
+          "nll": 1.1027145419064215,
+          "brier": 0.6642840009390696,
+          "direction_nll": 0.6935806185562835
+        },
+        "geometry": {
+          "n_train": 1965,
+          "n_test": 1448,
+          "n_direction": 1107,
+          "nll": 1.0257878418951163,
+          "brier": 0.6354535256568833,
+          "direction_nll": 0.7059192715759897
+        },
+        "own": {
+          "n_train": 1965,
+          "n_test": 1448,
+          "n_direction": 1107,
+          "nll": 1.0323179043915254,
+          "brier": 0.6390183006328969,
+          "direction_nll": 0.7080788637385667
+        },
+        "foreign": {
+          "n_train": 1965,
+          "n_test": 1448,
+          "n_direction": 1107,
+          "nll": 1.0264498977660634,
+          "brier": 0.635572611210885,
+          "direction_nll": 0.707043710364269
+        },
+        "contrasts": {
+          "own_minus_geometry": 0.006530062496409084,
+          "own_minus_foreign": 0.005868006625461941
+        },
+        "scope": "One exposed evaluation day. No confidence interval, model selection or fresh predictive admission."
+      },
+      "seconds": 26.899766799993813
+    },
+    "contrasts": {
+      "own_minus_geometry": {
+        "real": 0.006530062496409084,
+        "null_median": 0.001753895542538575,
+        "lower_rank": 0.85,
+        "interpretation": "Descriptive conditional surrogate rank, not a population p-value or trading admission."
+      },
+      "own_minus_foreign": {
+        "real": 0.005868006625461941,
+        "null_median": -0.000373164230137224,
+        "lower_rank": 0.9,
+        "interpretation": "Descriptive conditional surrogate rank, not a population p-value or trading admission."
+      }
+    },
+    "reachability": {
+      "10": {
+        "real": 0.9880257009345794,
+        "null_min": 0.9963952502120441,
+        "null_median": 0.9971867561133954,
+        "null_max": 0.9985419704228286
+      },
+      "20": {
+        "real": 0.8151285046728972,
+        "null_min": 0.8892902677433064,
+        "null_median": 0.8993959591751718,
+        "null_max": 0.9088991986503585
+      },
+      "40": {
+        "real": 0.38639018691588783,
+        "null_min": 0.45832467262523385,
+        "null_median": 0.48872820076563167,
+        "null_max": 0.5078026149304091
+      }
+    },
+    "null_paths": 19,
+    "native_sources": [
+      {
+        "date": "2026-08-24",
+        "path": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\derived\\full_mbo_v1\\market\\member_029\\capture_039000\\quotes.parquet",
+        "sha256": "ebe9c02c85b89c5a88efc21c3d478099ddbc54c1b50e3ad15bbf4880803c1528",
+        "quotes": 7174998
+      },
+      {
+        "date": "2026-08-25",
+        "path": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\derived\\full_mbo_v1\\market\\member_030\\capture_040000\\quotes.parquet",
+        "sha256": "06b8c029938631cfd1e811bf0fef266e5fccf442259a946dd63012380cf3d395",
+        "quotes": 6239087
+      }
+    ],
+    "limits": [
+      "Two exposed dates; only one evaluation day.",
+      "Null rebuilds its own opportunities; populations are not identical trades.",
+      "Foreign donor matches observed geometry; conditional exchangeability is not guaranteed.",
+      "Preserved spreads are descriptive metadata; synthetic price paths have no coherent MBO flow."
+    ],
+    "superseded": "study_v1 used the same sign RNG stream across dates; study_v2 reran every path with date-specific seeds. Definitions and model parameters unchanged."
+  },
+  "verification": {
+    "status": "VERIFIED_BOUNDED_NULL_PILOT",
+    "artifact_hashes": 59,
+    "scalar_races": 1920,
+    "checks": [
+      {
+        "date": "2026-08-24",
+        "path": "real",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_00",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_01",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_02",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_03",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_04",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_05",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_06",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_07",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_08",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_09",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_10",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_11",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_12",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_13",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_14",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_15",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_16",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_17",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-24",
+        "path": "null_18",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "real",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_00",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_01",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_02",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_03",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_04",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_05",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_06",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_07",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_08",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_09",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_10",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_11",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_12",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_13",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_14",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_15",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_16",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_17",
+        "scalar_races": 48
+      },
+      {
+        "date": "2026-08-25",
+        "path": "null_18",
+        "scalar_races": 48
+      }
+    ],
+    "native_prefixes": [
+      {
+        "date": "2026-08-24",
+        "origin_id": "2026-08-24:39001000001:4716000000000:1787579087687076832:6977450",
+        "source_ordinal": 6977450
+      },
+      {
+        "date": "2026-08-25",
+        "origin_id": "2026-08-25:40001000001:4675000000000:1787665126072118640:5660448",
+        "source_ordinal": 5660448
+      }
+    ],
+    "model_score_tables_verified": 20,
+    "code_sha256": {
+      "experiments/poi_null_audit_v1/audit.py": "de15e6000eed95218da764bd93aeb0e0c28de8b34f21ad737a3836e637d54157",
+      "experiments/poi_null_audit_v1/race.py": "972d4eff23c018d17605b445ddc774acc9bbc633078bd22031c858b46fa8689b",
+      "experiments/poi_null_audit_v1/render.py": "d9ff008c8631ac5359b1d7277978694ac6736945fc1762e2c86ce7cc256eaf4f",
+      "experiments/poi_null_audit_v1/sensitivity.py": "1e4edb3955a9fe1efb9f85462a1a9a9d007dbb8c882b5ed80b19da0a1fd44014",
+      "experiments/poi_null_audit_v1/server.py": "426493b225d39df68b8fb2ec8e2fb3c4b8127f0b26b014df30c84a9aa9f7553a",
+      "experiments/poi_null_audit_v1/study.py": "1ff87ba66fb83c40fbe88400beb77a46721376c96708b5a36c6ff9db658bd909",
+      "experiments/poi_null_audit_v1/verify.py": "63eddf26124990f5a695df18cc478dd73d59a5cc725fd0b0a7f85eb9c4cc9876",
+      "experiments/poi_null_audit_v1/verify_observer.py": "ca98d8b85892910aa54de8a0c8e1a2a2b10928346095c48e6fb05a8abcb92fdc",
+      "experiments/poi_null_audit_v1/__init__.py": "8ee80e7fcc7606e65611f7aa3c9a41e8ec8616186b3d946a432b5878e286d04f",
+      "spectrum/diagnostics/nulls.py": "024c9b6c98b6db46eb640a0babca675145fc298f357ba1ba0481deb2199ab0e3",
+      "experiments/poi_null_audit_v1/config.json": "7532c0b5dd5dd178be09edf4386e0a1a1d4cecc28c7a4a8977ecb86b70927964"
+    },
+    "limits": [
+      "Selected races independently rescanned; not every target.",
+      "Two native origin prefixes rebuilt.",
+      "Statistical validity is narrower than computational verification. No fresh holdout or full monetary sensitivity certification."
+    ]
+  },
+  "sensitivity": {
+    "status": "BOUNDED_CONTACT_SENSITIVITY_MEASURED",
+    "protocol": {
+      "config_sha256": "7532c0b5dd5dd178be09edf4386e0a1a1d4cecc28c7a4a8977ecb86b70927964",
+      "seeds": 100,
+      "train_paths": 2000,
+      "test_paths": 2000,
+      "tick_per_oz": 0.1,
+      "risk_per_oz": 2,
+      "horizon_seconds": 120,
+      "latency_ms": 100,
+      "spread_per_oz": 0.2,
+      "fee_per_oz": 0.3,
+      "total_cost_per_oz": 0.5,
+      "delta_R": [
+        0,
+        0.03,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "state": "Independent observable X1,X2 at origin; linear X1 or XOR X1*X2",
+      "law": "Independent +/- one tick each second, P(up)=(1+orientation*delta*R*state/(120*tick))/2. Same uniforms across effects.",
+      "scope": "Rebuild a causal repeated-POI prefix per seed; independently regenerate every coherent future tape. Prefix has no drift by construction. Not full market feature/execution/monetary certification.",
+      "independent_sampling": "Each generated trajectory is independent; train and test futures do not overlap.",
+      "decision": "One-sided paired score-gain z>1.64485. Null FPs <=10/100. Report power curve; no market inference."
+    },
+    "null_false_positives": 0,
+    "groups": [
+      {
+        "recipe": "linear",
+        "delta_R": 0.0,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 0,
+        "power": 0.0,
+        "power_wilson95": [
+          0.0,
+          0.03699480747600191
+        ],
+        "economic_detected": 0,
+        "mean_score_gain": -0.0012400385588374337,
+        "mean_side_matches_oracle": 0.48488499999999995,
+        "mean_net": -0.499957,
+        "oracle_expected_net": -0.5
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.03,
+        "orientation": -1,
+        "seeds": 100,
+        "detected": 4,
+        "power": 0.04,
+        "power_wilson95": [
+          0.015663050551848016,
+          0.09837217232607373
+        ],
+        "economic_detected": 0,
+        "mean_score_gain": -0.0006254846062691798,
+        "mean_side_matches_oracle": 0.80045,
+        "mean_net": -0.468752,
+        "oracle_expected_net": -0.44
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.03,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 3,
+        "power": 0.03,
+        "power_wilson95": [
+          0.010254338223414816,
+          0.08452078080402699
+        ],
+        "economic_detected": 0,
+        "mean_score_gain": -0.0003898391960197218,
+        "mean_side_matches_oracle": 0.8275399999999999,
+        "mean_net": -0.459495,
+        "oracle_expected_net": -0.44
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.1,
+        "orientation": -1,
+        "seeds": 100,
+        "detected": 68,
+        "power": 0.68,
+        "power_wilson95": [
+          0.5833719774632081,
+          0.7633098918454312
+        ],
+        "economic_detected": 0,
+        "mean_score_gain": 0.006226823406141486,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": -0.302336,
+        "oracle_expected_net": -0.3
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.1,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 75,
+        "power": 0.75,
+        "power_wilson95": [
+          0.6569535362992417,
+          0.8245490599627573
+        ],
+        "economic_detected": 0,
+        "mean_score_gain": 0.006398582285559609,
+        "mean_side_matches_oracle": 0.9975,
+        "mean_net": -0.298612,
+        "oracle_expected_net": -0.3
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.3,
+        "orientation": -1,
+        "seeds": 100,
+        "detected": 100,
+        "power": 1.0,
+        "power_wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "economic_detected": 100,
+        "mean_score_gain": 0.06030968766836921,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": 0.09732800000000001,
+        "oracle_expected_net": 0.09999999999999998
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.3,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 100,
+        "power": 1.0,
+        "power_wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "economic_detected": 100,
+        "mean_score_gain": 0.06158383222035799,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": 0.10204800000000003,
+        "oracle_expected_net": 0.09999999999999998
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.6,
+        "orientation": -1,
+        "seeds": 100,
+        "detected": 100,
+        "power": 1.0,
+        "power_wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "economic_detected": 100,
+        "mean_score_gain": 0.20161838133758367,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": 0.697646,
+        "oracle_expected_net": 0.7
+      },
+      {
+        "recipe": "linear",
+        "delta_R": 0.6,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 100,
+        "power": 1.0,
+        "power_wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "economic_detected": 100,
+        "mean_score_gain": 0.2030978569732776,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": 0.7017610000000001,
+        "oracle_expected_net": 0.7
+      },
+      {
+        "recipe": "xor_available",
+        "delta_R": 0.6,
+        "orientation": -1,
+        "seeds": 100,
+        "detected": 100,
+        "power": 1.0,
+        "power_wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "economic_detected": 100,
+        "mean_score_gain": 0.20091356983440495,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": 0.6982079999999999,
+        "oracle_expected_net": 0.7
+      },
+      {
+        "recipe": "xor_available",
+        "delta_R": 0.6,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 100,
+        "power": 1.0,
+        "power_wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "economic_detected": 100,
+        "mean_score_gain": 0.20262261692604638,
+        "mean_side_matches_oracle": 1.0,
+        "mean_net": 0.701199,
+        "oracle_expected_net": 0.7
+      },
+      {
+        "recipe": "xor_unavailable",
+        "delta_R": 0.6,
+        "orientation": -1,
+        "seeds": 100,
+        "detected": 1,
+        "power": 0.01,
+        "power_wilson95": [
+          0.0017673865655472645,
+          0.0544875247609346
+        ],
+        "economic_detected": 19,
+        "mean_score_gain": -0.0009948512221996492,
+        "mean_side_matches_oracle": 0.510495,
+        "mean_net": -0.472708,
+        "oracle_expected_net": 0.7
+      },
+      {
+        "recipe": "xor_unavailable",
+        "delta_R": 0.6,
+        "orientation": 1,
+        "seeds": 100,
+        "detected": 1,
+        "power": 0.01,
+        "power_wilson95": [
+          0.0017673865655472645,
+          0.0544875247609346
+        ],
+        "economic_detected": 15,
+        "mean_score_gain": -0.0008315625834498642,
+        "mean_side_matches_oracle": 0.49542,
+        "mean_net": -0.510031,
+        "oracle_expected_net": 0.7
+      }
+    ],
+    "original_contract": "PROPOSED_NOT_RUN: this narrower contact/race study does not fulfill its full ATR/zone/money/replay chain."
+  },
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "255",
+    "time": "153.760",
+    "timestamp": "2026-11-09T18:29:32.928447+01:00",
+    "hostname": "KOMPUTER",
+    "command": "pytest: four new diagnostic files, POI trader/interaction, ledger, zone episodes/candidates, relative schedule and canon; see tests.xml"
+  },
+  "visual": {
+    "http": {
+      "status": "VERIFIED_HTTP_PREFIX",
+      "scenes": 8,
+      "prefix_states": 71,
+      "rejected": {
+        "/study_v2/real.parquet": 404,
+        "/scenes/scene_01.json": 404,
+        "/api/state?scene=scene_01&seconds=nan": 400,
+        "/api/state?scene=scene_01&seconds=121": 400,
+        "/api/state?scene=missing": 400
+      },
+      "served_catalog_sha256": "638b372772960356084eaca65ecc0b524185bb9d292b10332a4077876405991c",
+      "bounds": "HTTP behavior and exact endpoint state; desktop/mobile visuals reviewed separately."
+    },
+    "manual": {
+      "date": "2026-11-09",
+      "url": "http://127.0.0.1:8777/",
+      "manualScenes": [
+        "scene_01",
+        "scene_03",
+        "scene_05",
+        "scene_08"
+      ],
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 1000
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "mobileLayout": {
+        "innerWidth": 390,
+        "scrollWidth": 375
+      },
+      "consoleWarningsAndErrors": [],
+      "checks": [
+        "blind origin contains no future event or horizon",
+        "training day does not display predictions fitted to that day",
+        "evaluation probabilities stay fixed while future is revealed",
+        "native TIMEOUT is distinct from negative terminal change",
+        "null UP_FIRST is compatible with negative terminal change",
+        "aggregate reports match saved experiment",
+        "mobile graph labels corrected and rechecked"
+      ],
+      "screenshotNotes": {
+        "06-mobile-origin.jpg": "superseded: initial small graph labels",
+        "07-mobile-origin-fixed.jpg": "final responsive labels",
+        "09-null-first-hit-terminal-final.jpg": "final desktop chart"
+      }
+    }
+  },
+  "source_sha256": {
+    "docs/research/poi_null_review_20261109.md": "a8b2f441d25a25dce354badd27b23cd28e3fad978af62cb678f2d3c08db5762a",
+    "experiments/poi_interaction_v1/game.py": "22ff2e7be19705d447804768e8384a068397d18eaa590d44ac50df7a485d3c8a",
+    "experiments/poi_interaction_v1/prepare.py": "372602427d4be9282d68ca1b49c047afa14eb6578d0e1cd77bddf50152915cbc",
+    "experiments/poi_null_audit_v1/__init__.py": "8ee80e7fcc7606e65611f7aa3c9a41e8ec8616186b3d946a432b5878e286d04f",
+    "experiments/poi_null_audit_v1/audit.py": "de15e6000eed95218da764bd93aeb0e0c28de8b34f21ad737a3836e637d54157",
+    "experiments/poi_null_audit_v1/config.json": "7532c0b5dd5dd178be09edf4386e0a1a1d4cecc28c7a4a8977ecb86b70927964",
+    "experiments/poi_null_audit_v1/freeze_evidence.py": "92a7e1377abf26257874dcd38616260e766baf1033c7a3ed0bd5f2cd6cd09b34",
+    "experiments/poi_null_audit_v1/race.py": "972d4eff23c018d17605b445ddc774acc9bbc633078bd22031c858b46fa8689b",
+    "experiments/poi_null_audit_v1/README.md": "9ce1db14ebe7aebb335bbfc389559a9cad300e510637614fa565dafe62cda274",
+    "experiments/poi_null_audit_v1/render.py": "d9ff008c8631ac5359b1d7277978694ac6736945fc1762e2c86ce7cc256eaf4f",
+    "experiments/poi_null_audit_v1/sensitivity.py": "1e4edb3955a9fe1efb9f85462a1a9a9d007dbb8c882b5ed80b19da0a1fd44014",
+    "experiments/poi_null_audit_v1/server.py": "426493b225d39df68b8fb2ec8e2fb3c4b8127f0b26b014df30c84a9aa9f7553a",
+    "experiments/poi_null_audit_v1/static/app.css": "e2cd575e001069372d486b96a840ef6a92c7e9e7d0c3ce54247d0e9bb6a67bfd",
+    "experiments/poi_null_audit_v1/static/app.js": "fa1613ff348a7bb03c1eeb08faea2eed4d234c16d96aa8b7ed5d96a9ed121ac3",
+    "experiments/poi_null_audit_v1/static/index.html": "b73d7dc1266aedffa9655452ce3b2cd21dc02637075443aa668f3454d458996f",
+    "experiments/poi_null_audit_v1/study.py": "1ff87ba66fb83c40fbe88400beb77a46721376c96708b5a36c6ff9db658bd909",
+    "experiments/poi_null_audit_v1/verify.py": "63eddf26124990f5a695df18cc478dd73d59a5cc725fd0b0a7f85eb9c4cc9876",
+    "experiments/poi_null_audit_v1/verify_observer.py": "ca98d8b85892910aa54de8a0c8e1a2a2b10928346095c48e6fb05a8abcb92fdc",
+    "experiments/zone_episode_lab/candidates.py": "0b5f8917d3d2a213ba9951d0b3c7491f90a8aac0f82e70d9641f3fa5f7019a5e",
+    "experiments/zone_episode_lab/episodes.py": "b2e5423b6158f7f258a4ae2089d52285207c2b9d08eadbf9a6c784e79a717e3c",
+    "spectrum/diagnostics/__init__.py": "38c4288a261e8c38aec34021c682132046b6dc4071f484881b693138a173dd07",
+    "spectrum/diagnostics/nulls.py": "024c9b6c98b6db46eb640a0babca675145fc298f357ba1ba0481deb2199ab0e3",
+    "spectrum/market/acceptance.py": "31ea4dc440249cfc4e6ba7509d31bd5490fe3357285a88284793290e1d4225a4",
+    "spectrum/market/calendar.py": "54b9a56468be90ddb0c02512b961d8e1e70fd9df1514430fc36cfff26bc93b78",
+    "spectrum/market/source.py": "cfdf094734d1403451732bd116f8edde790fbea7ea72b0a025ee6645210ba1c7",
+    "tests/test_market_nulls.py": "13ffc610a819679244911c72928c0a7d18096bdde3ca31dc2fa0f23f9acb25c3",
+    "tests/test_poi_null_audit.py": "30245d846fc03350ce02f8f6ddffdd9e4ffe3d8176c72d4ad32a8330a890f6f7",
+    "tests/test_poi_null_observer.py": "7febb6d96b5cdef4fa2cbe9bf9c1ad0d6f275f3dfea1c7aa5035bb298a4ba4f0",
+    "tests/test_poi_null_sensitivity.py": "bfbb1a0a269275731fbb2f55f4000888717a37baec77b5cc23f751dee4970ce0"
+  },
+  "artifact_sha256": {
+    "sensitivity_v1/protocol.json": "f40be15056965f749f3e65870ebdbbf32ad59326dacbf93c6f4362c83cd91634",
+    "sensitivity_v1/replicates.parquet": "6c2f254925fc06a2ab59b69b2aaccfe38b543af041c1f66ade44be1b334a6209",
+    "sensitivity_v1/summary.json": "e42c796f4989fdb56293cf85136365117e066bb564eb0d1b39f38b82f8058ac6",
+    "source_audit_v1/2026-08-24.json": "62312f3a4df9aefa9f6a2904f6c8a7c1d6adbbf01401cb7f70a4054cbf48c4da",
+    "source_audit_v1/2026-08-25.json": "7e92d302b5d5ab0f3ff6135ea87511c8826390e56ef395a7d9746c7859cf82fa",
+    "source_audit_v1/exposure_registry.json": "5d3a7f881436924df2687e7a18fdff996f78d3b2565326605ea810b099c495a9",
+    "source_audit_v1/receipt.json": "dfc1bf145dba236d94ebc5960792d940b4a0d989f66537fab3727c184aae8038",
+    "source_audit_v1/trades.json": "2667420d6e76996d60a5b01c79740263ab473e8219cf1e57d51edf893b7d4fb7",
+    "study_v2/manifest.json": "ab992ae38dbd5a99c6a0d16006ede52819235a344374d3c4735513464af80d2a",
+    "study_v2/protocol.json": "278cb643354c43704d2141ac7fa05b4091eca66f1e9bea87a0043af49a511ecd",
+    "study_v2/summary.json": "66fac51fc63a699818c943fc1cd12a3f4374f19bbc7d5c6aa705105b32e44b80",
+    "tests.log": "acd44c27330ef9e92a3396dbd775ba1641103330690efc0024294c7e2a4c1ca3",
+    "tests.xml": "d41085faf111a94ff978258580f5b3f02ccc203c42a8182b997b4b9419722024",
+    "verification/receipt.json": "94f7df5c581ebebb42d73d6154aa47d556494404f9c79fc813c0e5463339a2ac",
+    "visual_review/01-real-origin.jpg": "45d412b13f2bb0587cd6c4103c059cb6f27c16e71229f4ee6a26f2dceb573195",
+    "visual_review/02-real-horizon.jpg": "b985ebab8d79c5b296728b28294d6a97ed561038ee0de911afea7eba77e7087f",
+    "visual_review/03-real-evaluation-origin.jpg": "e849fe5937e8053c1042393116ab24e9071a0c2cb58ec2e1b3760e9d3a8568dd",
+    "visual_review/04-null-first-hit-terminal.jpg": "9b3f38746caae7741a83f838a38eacff4a75461c97bf7513d1462edb62339cba",
+    "visual_review/05-aggregate-desktop.jpg": "dd84889d79ee3f5b073c2862f3e9b2872314d23f55ca60bb5ce500c349ae79c2",
+    "visual_review/06-mobile-origin.jpg": "7d02499c78b0550583a0129fc30b98c5af46a465de570f09091f748f11760c81",
+    "visual_review/07-mobile-origin-fixed.jpg": "58b68a7451294bb8cf0e283f2422e01cea2dd430ee1a7a37d46384ed2539c35d",
+    "visual_review/08-null-training-horizon.jpg": "7f080d37f6cd2d5f5797024f656b45ec92f024648def46fb68bc530d5fc861bc",
+    "visual_review/09-null-first-hit-terminal-final.jpg": "bfcb9e5b704b00d5db2b811f88f6df60e59ad2c63c976fde2c368b063aca2c09",
+    "visual_review/calibration.png": "341d57fe7af740a6ccd363d1ef58d1cfa61edfa39eab3a33988de9fdabfd9df4",
+    "visual_review/http_receipt.json": "0d6d5b06ffe3b1b00bad7daa50910a6df047042594b0af4d08462d6da87f29e6",
+    "visual_review/manual_receipt.json": "154076eacb380a0dddaf03e5a5b821c369a8686ec7e8770c3fac74fefb73f434"
+  },
+  "admission": {
+    "fresh_holdout": false,
+    "directional_edge": false,
+    "economic_edge": false,
+    "full_monetary_delta_contract": false,
+    "adaptive_policy": false
+  }
+}
