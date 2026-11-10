@@ -1,0 +1,2237 @@
+{
+  "real": {
+    "manager": {
+      "trades": 627,
+      "net": -275.10000000000184,
+      "mean_per_trade": -0.43875598086124695,
+      "gross_mid": 202.64999999998827,
+      "active_days": 166,
+      "days": 234,
+      "positive_days": 57,
+      "negative_days": 109,
+      "worst_day": -47.70000000000145,
+      "best_day": 46.300000000000544,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 4,
+          "sum": -10.9
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 8,
+          "sum": -3.1
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 9,
+          "sum": -10.3
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 15,
+          "sum": 0.7
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 9,
+          "sum": -2.8
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1,
+          "sum": -4.4
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 41,
+          "sum": -88.0
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 37,
+          "sum": -22.3
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 6,
+          "sum": 43.1
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 42,
+          "sum": 28.8
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 10,
+          "sum": 3.2
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 1,
+          "sum": -4.2
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 11,
+          "sum": -26.0
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 45,
+          "sum": 20.7
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 8,
+          "sum": -32.4
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 52,
+          "sum": -114.6
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 80,
+          "sum": 154.5
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 68,
+          "sum": -30.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 9,
+          "sum": -18.1
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 8,
+          "sum": -51.8
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 163,
+          "sum": -107.0
+        }
+      ],
+      "kills": 264
+    },
+    "manager_no_kill": {
+      "trades": 456,
+      "net": -286.8000000000028,
+      "mean_per_trade": -0.6289473684210588,
+      "gross_mid": 77.59999999998581,
+      "active_days": 131,
+      "days": 234,
+      "positive_days": 46,
+      "negative_days": 85,
+      "worst_day": -81.60000000000055,
+      "best_day": 59.300000000000196,
+      "by_scenario": [
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 1,
+          "sum": -14.5
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 29,
+          "sum": -103.0
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 17,
+          "sum": -15.3
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 32,
+          "sum": 24.1
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 7,
+          "sum": -28.3
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 51,
+          "sum": 12.6
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 1,
+          "sum": -21.1
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 49,
+          "sum": -64.4
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 85,
+          "sum": 134.5
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 10,
+          "sum": -26.2
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 35,
+          "sum": -50.6
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 139,
+          "sum": -134.6
+        }
+      ],
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 14529,
+      "net": -10552.599999999908,
+      "mean_per_trade": -0.726312891458456,
+      "gross_mid": -116.99999999999454,
+      "active_days": 234,
+      "days": 234,
+      "positive_days": 31,
+      "negative_days": 203,
+      "worst_day": -157.09999999999965,
+      "best_day": 218.7999999999989,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 2548,
+          "sum": -2113.2
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 7,
+          "sum": 5.1
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2526,
+          "sum": -2509.1
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 298,
+          "sum": -27.4
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 1894,
+          "sum": -1401.3
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1717,
+          "sum": -1353.4
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 10,
+          "sum": -8.4
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2430,
+          "sum": -1555.4
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 43,
+          "sum": -56.1
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 82,
+          "sum": -117.9
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 98,
+          "sum": -61.7
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 59,
+          "sum": 83.1
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 144,
+          "sum": -149.4
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 88,
+          "sum": -105.6
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 3,
+          "sum": 2.8
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 138,
+          "sum": -86.6
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 379,
+          "sum": -452.7
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 425,
+          "sum": -538.2
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 100,
+          "sum": -47.7
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 446,
+          "sum": -66.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 389,
+          "sum": -137.3
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 3,
+          "sum": -11.1
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 696,
+          "sum": 143.1
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 6,
+          "sum": 12.0
+        }
+      ],
+      "kills": 264
+    },
+    "manager_slow": {
+      "trades": 204,
+      "net": -136.30000000000308,
+      "mean_per_trade": -0.6681372549019758,
+      "gross_mid": 2.7999999999933607,
+      "active_days": 84,
+      "days": 234,
+      "positive_days": 30,
+      "negative_days": 54,
+      "worst_day": -26.600000000000094,
+      "best_day": 25.299999999999635,
+      "by_scenario": [
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 27,
+          "sum": -22.6
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 56,
+          "sum": -19.2
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 19,
+          "sum": -29.6
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 62,
+          "sum": -62.8
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 15,
+          "sum": -10.5
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 25,
+          "sum": 8.4
+        }
+      ],
+      "kills": 0
+    }
+  },
+  "days": 234,
+  "excluded": [
+    {
+      "date": "2025-12-25",
+      "status": "LOW_SUPPORT",
+      "support": 0.0
+    },
+    {
+      "date": "2026-01-01",
+      "status": "LOW_SUPPORT",
+      "support": 0.0
+    }
+  ],
+  "sign_null_7": {
+    "manager": {
+      "trades": 262,
+      "net": -356.7000000000896,
+      "mean_per_trade": -1.3614503816797312,
+      "gross_mid": -177.10000000010132,
+      "active_days": 86,
+      "days": 234,
+      "positive_days": 26,
+      "negative_days": 60,
+      "worst_day": -151.39999999999492,
+      "best_day": 64.79999999995962,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 10,
+          "sum": -48.7
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 24,
+          "sum": -25.2
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 7,
+          "sum": -17.2
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 1,
+          "sum": -10.0
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 33,
+          "sum": -19.1
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 4,
+          "sum": -13.9
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 12,
+          "sum": -5.3
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 48,
+          "sum": -10.8
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 9,
+          "sum": -12.3
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 48,
+          "sum": 45.2
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 25,
+          "sum": -131.6
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 14,
+          "sum": -18.7
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 1,
+          "sum": -3.9
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 8,
+          "sum": -37.5
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 5,
+          "sum": -31.6
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 13,
+          "sum": -16.1
+        }
+      ],
+      "kills": 273
+    },
+    "manager_no_kill": {
+      "trades": 46,
+      "net": -157.9000000000509,
+      "mean_per_trade": -3.4326086956532804,
+      "gross_mid": -130.65000000005375,
+      "active_days": 29,
+      "days": 234,
+      "positive_days": 13,
+      "negative_days": 16,
+      "worst_day": -151.39999999999492,
+      "best_day": 20.500000000024738,
+      "by_scenario": [
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 7,
+          "sum": -17.2
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1,
+          "sum": -2.4
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 12,
+          "sum": -5.3
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 1,
+          "sum": -4.5
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 24,
+          "sum": -124.6
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 1,
+          "sum": -3.9
+        }
+      ],
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 14411,
+      "net": -11920.399999999885,
+      "mean_per_trade": -0.827173686767045,
+      "gross_mid": -1655.700000000867,
+      "active_days": 234,
+      "days": 234,
+      "positive_days": 19,
+      "negative_days": 215,
+      "worst_day": -268.4999999998698,
+      "best_day": 62.20000000001928,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 2409,
+          "sum": -1817.9
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 9,
+          "sum": -9.9
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2444,
+          "sum": -1802.8
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 317,
+          "sum": -354.8
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 2075,
+          "sum": -1820.0
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1645,
+          "sum": -1421.9
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 16,
+          "sum": -25.1
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2364,
+          "sum": -1797.2
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 52,
+          "sum": -82.6
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 94,
+          "sum": -194.3
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 115,
+          "sum": -152.9
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 63,
+          "sum": -57.8
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 143,
+          "sum": 28.9
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 55,
+          "sum": -27.8
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 143,
+          "sum": -176.8
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 395,
+          "sum": -369.9
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 412,
+          "sum": -412.8
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 144,
+          "sum": -338.4
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 442,
+          "sum": -352.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 448,
+          "sum": -293.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 19,
+          "sum": -10.7
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 595,
+          "sum": -408.0
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 12,
+          "sum": -22.3
+        }
+      ],
+      "kills": 273
+    },
+    "manager_slow": {
+      "trades": 19,
+      "net": -151.79999999999856,
+      "mean_per_trade": -7.98947368421045,
+      "gross_mid": -140.05000000000155,
+      "active_days": 16,
+      "days": 234,
+      "positive_days": 9,
+      "negative_days": 7,
+      "worst_day": -151.39999999999492,
+      "best_day": 11.599999999979627,
+      "by_scenario": [
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 2,
+          "sum": -2.8
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 17,
+          "sum": -149.0
+        }
+      ],
+      "kills": 0
+    }
+  },
+  "sign_null_11": {
+    "manager": {
+      "trades": 400,
+      "net": -566.5000000001405,
+      "mean_per_trade": -1.4162500000003513,
+      "gross_mid": -229.20000000014988,
+      "active_days": 105,
+      "days": 234,
+      "positive_days": 32,
+      "negative_days": 73,
+      "worst_day": -170.70000000027795,
+      "best_day": 33.69999999997853,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 32,
+          "sum": -43.3
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 31,
+          "sum": -35.6
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 68,
+          "sum": -27.2
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 10,
+          "sum": -9.7
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 3,
+          "sum": -6.1
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 5,
+          "sum": -5.2
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 37,
+          "sum": -105.8
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 4,
+          "sum": -21.6
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 5,
+          "sum": -10.0
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 2,
+          "sum": -125.7
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 6,
+          "sum": -21.6
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 12,
+          "sum": -0.8
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 2,
+          "sum": -18.4
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 36,
+          "sum": -39.4
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 8,
+          "sum": -12.0
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 72,
+          "sum": 15.7
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 31,
+          "sum": -63.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 20,
+          "sum": 1.2
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 11,
+          "sum": -6.5
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 5,
+          "sum": -31.3
+        }
+      ],
+      "kills": 222
+    },
+    "manager_no_kill": {
+      "trades": 223,
+      "net": -268.49999999987716,
+      "mean_per_trade": -1.204035874438911,
+      "gross_mid": -85.4999999999036,
+      "active_days": 78,
+      "days": 234,
+      "positive_days": 27,
+      "negative_days": 51,
+      "worst_day": -141.70000000000846,
+      "best_day": 33.69999999997853,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 21,
+          "sum": -10.6
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 9,
+          "sum": -10.4
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 28,
+          "sum": -21.8
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 9,
+          "sum": 0.3
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 3,
+          "sum": -6.0
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 2,
+          "sum": -125.7
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 2,
+          "sum": -18.4
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 37,
+          "sum": -46.0
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 2,
+          "sum": -13.2
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 72,
+          "sum": 15.7
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 9,
+          "sum": -9.6
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 20,
+          "sum": 1.2
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 7,
+          "sum": -13.6
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 2,
+          "sum": -10.4
+        }
+      ],
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 14711,
+      "net": -11112.299999998095,
+      "mean_per_trade": -0.7553735300114265,
+      "gross_mid": -531.4999999992247,
+      "active_days": 234,
+      "days": 234,
+      "positive_days": 30,
+      "negative_days": 204,
+      "worst_day": -274.29999999997,
+      "best_day": 145.49999999992465,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 2529,
+          "sum": -2054.6
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 6,
+          "sum": 6.5
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2427,
+          "sum": -1680.9
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 304,
+          "sum": -73.8
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 2073,
+          "sum": -1841.5
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1777,
+          "sum": -1586.6
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 11,
+          "sum": -6.4
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2412,
+          "sum": -1632.3
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 48,
+          "sum": -82.7
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 93,
+          "sum": -87.4
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 105,
+          "sum": -121.1
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 66,
+          "sum": 3.4
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 151,
+          "sum": -196.9
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 88,
+          "sum": -80.0
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 3,
+          "sum": -20.7
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 152,
+          "sum": -90.0
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 414,
+          "sum": -307.5
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 1,
+          "sum": -0.0
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 395,
+          "sum": -820.2
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 112,
+          "sum": 43.0
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 455,
+          "sum": -108.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 434,
+          "sum": -349.4
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 10,
+          "sum": -6.5
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 636,
+          "sum": -53.0
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 9,
+          "sum": 34.5
+        }
+      ],
+      "kills": 222
+    },
+    "manager_slow": {
+      "trades": 117,
+      "net": 6.2999999999810115,
+      "mean_per_trade": 0.05384615384599155,
+      "gross_mid": 77.79999999996926,
+      "active_days": 56,
+      "days": 234,
+      "positive_days": 27,
+      "negative_days": 29,
+      "worst_day": -56.499999999991445,
+      "best_day": 18.899999999996723,
+      "by_scenario": [
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 36,
+          "sum": -17.8
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 75,
+          "sum": 39.5
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 6,
+          "sum": -15.4
+        }
+      ],
+      "kills": 0
+    }
+  },
+  "sign_null_13": {
+    "manager": {
+      "trades": 566,
+      "net": -462.8000000001128,
+      "mean_per_trade": -0.8176678445231674,
+      "gross_mid": 37.5999999998553,
+      "active_days": 136,
+      "days": 234,
+      "positive_days": 48,
+      "negative_days": 88,
+      "worst_day": -65.69999999993107,
+      "best_day": 94.40000000002293,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 25,
+          "sum": -6.8
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 116,
+          "sum": 63.8
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 75,
+          "sum": -50.7
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 19,
+          "sum": -27.9
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 51,
+          "sum": -6.2
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 28,
+          "sum": -57.9
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 16,
+          "sum": -106.1
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 2,
+          "sum": -18.5
+        },
+        {
+          "scenario": "macro:breakout:trail",
+          "size": 18,
+          "sum": -46.1
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 10,
+          "sum": -67.9
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 19,
+          "sum": 7.4
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 21,
+          "sum": -16.4
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 38,
+          "sum": 18.7
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 3,
+          "sum": -22.7
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 1,
+          "sum": -15.8
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 41,
+          "sum": -33.3
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 15,
+          "sum": -60.6
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 17,
+          "sum": -20.7
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 40,
+          "sum": 23.6
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 5,
+          "sum": -12.8
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 6,
+          "sum": -5.9
+        }
+      ],
+      "kills": 222
+    },
+    "manager_no_kill": {
+      "trades": 376,
+      "net": -330.0999999999033,
+      "mean_per_trade": -0.8779255319146364,
+      "gross_mid": 39.30000000006248,
+      "active_days": 103,
+      "days": 234,
+      "positive_days": 37,
+      "negative_days": 66,
+      "worst_day": -59.39999999996671,
+      "best_day": 94.40000000002293,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 10,
+          "sum": 16.0
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 93,
+          "sum": 75.5
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 5,
+          "sum": -4.1
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 2,
+          "sum": -2.9
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 24,
+          "sum": -2.1
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 21,
+          "sum": -25.8
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 15,
+          "sum": -124.0
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 2,
+          "sum": -18.5
+        },
+        {
+          "scenario": "macro:breakout:trail",
+          "size": 11,
+          "sum": -47.7
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 6,
+          "sum": -53.2
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 20,
+          "sum": 7.3
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 21,
+          "sum": -16.4
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 20,
+          "sum": -11.1
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 10,
+          "sum": -13.3
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 3,
+          "sum": -22.7
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 1,
+          "sum": -15.8
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 41,
+          "sum": -33.3
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 4,
+          "sum": 2.1
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 15,
+          "sum": -33.9
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 41,
+          "sum": 12.5
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 5,
+          "sum": -12.8
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 6,
+          "sum": -5.9
+        }
+      ],
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 14312,
+      "net": -10147.599999998176,
+      "mean_per_trade": -0.7090273896030028,
+      "gross_mid": 101.95000000076288,
+      "active_days": 234,
+      "days": 234,
+      "positive_days": 26,
+      "negative_days": 208,
+      "worst_day": -180.99999999992798,
+      "best_day": 308.19999999998237,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 2401,
+          "sum": -1479.8
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 3,
+          "sum": -3.4
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2456,
+          "sum": -1957.4
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 316,
+          "sum": -330.3
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 1998,
+          "sum": -1580.5
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1667,
+          "sum": -1256.4
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 6,
+          "sum": -0.1
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2426,
+          "sum": -1483.2
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 43,
+          "sum": -28.9
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 75,
+          "sum": -174.5
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 114,
+          "sum": -131.6
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 50,
+          "sum": -121.4
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 156,
+          "sum": -82.0
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 51,
+          "sum": -7.5
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 3,
+          "sum": 14.3
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 132,
+          "sum": 137.1
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 1,
+          "sum": 0.2
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 383,
+          "sum": -458.5
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 431,
+          "sum": -338.5
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 129,
+          "sum": -183.7
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 436,
+          "sum": -153.9
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 376,
+          "sum": 161.0
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 5,
+          "sum": -12.3
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 648,
+          "sum": -666.8
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 6,
+          "sum": -9.5
+        }
+      ],
+      "kills": 222
+    },
+    "manager_slow": {
+      "trades": 93,
+      "net": -225.50000000009408,
+      "mean_per_trade": -2.4247311827967106,
+      "gross_mid": -141.65000000010514,
+      "active_days": 39,
+      "days": 234,
+      "positive_days": 13,
+      "negative_days": 26,
+      "worst_day": -37.99999999999436,
+      "best_day": 36.30000000000328,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 26,
+          "sum": -9.4
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 18,
+          "sum": -36.8
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 4,
+          "sum": -39.4
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 10,
+          "sum": -32.6
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 34,
+          "sum": -73.9
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 1,
+          "sum": -33.4
+        }
+      ],
+      "kills": 0
+    }
+  },
+  "sign_null_17": {
+    "manager": {
+      "trades": 477,
+      "net": -525.9000000000275,
+      "mean_per_trade": -1.1025157232704978,
+      "gross_mid": -164.85000000004175,
+      "active_days": 110,
+      "days": 234,
+      "positive_days": 34,
+      "negative_days": 76,
+      "worst_day": -45.20000000001601,
+      "best_day": 32.60000000004184,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 7,
+          "sum": -10.1
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 15,
+          "sum": -9.2
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 74,
+          "sum": 12.2
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 5,
+          "sum": 0.1
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 41,
+          "sum": -28.5
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 2,
+          "sum": -13.6
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 23,
+          "sum": -0.0
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 16,
+          "sum": -24.8
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 43,
+          "sum": -61.7
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 38,
+          "sum": 27.5
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 3,
+          "sum": -14.7
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 1,
+          "sum": -23.4
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 29,
+          "sum": -95.8
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 18,
+          "sum": -10.8
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 26,
+          "sum": -14.1
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 32,
+          "sum": -78.5
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 30,
+          "sum": -52.0
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 14,
+          "sum": -42.4
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 6,
+          "sum": -14.5
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 34,
+          "sum": -52.3
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 20,
+          "sum": -19.3
+        }
+      ],
+      "kills": 219
+    },
+    "manager_no_kill": {
+      "trades": 230,
+      "net": -257.39999999990863,
+      "mean_per_trade": -1.1191304347822115,
+      "gross_mid": -92.39999999992506,
+      "active_days": 75,
+      "days": 234,
+      "positive_days": 25,
+      "negative_days": 50,
+      "worst_day": -25.800000000000367,
+      "best_day": 27.600000000015278,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 15,
+          "sum": -9.2
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 14,
+          "sum": -10.5
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 12,
+          "sum": -12.9
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 1,
+          "sum": 3.6
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 22,
+          "sum": -13.6
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 39,
+          "sum": 17.9
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 1,
+          "sum": -23.4
+        },
+        {
+          "scenario": "macro:trend_pullback:trail",
+          "size": 7,
+          "sum": -11.1
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 18,
+          "sum": -10.8
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 26,
+          "sum": -14.1
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 14,
+          "sum": -24.1
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 2,
+          "sum": -16.6
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 7,
+          "sum": -21.7
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 34,
+          "sum": -52.3
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 18,
+          "sum": -58.6
+        }
+      ],
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 14599,
+      "net": -10317.499999998872,
+      "mean_per_trade": -0.7067264881155471,
+      "gross_mid": 103.95000000019536,
+      "active_days": 234,
+      "days": 234,
+      "positive_days": 25,
+      "negative_days": 209,
+      "worst_day": -260.8000000000173,
+      "best_day": 120.8000000000451,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 2450,
+          "sum": -1525.9
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 4,
+          "sum": -10.3
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2459,
+          "sum": -1550.1
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 334,
+          "sum": -356.9
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 1983,
+          "sum": -1357.7
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1682,
+          "sum": -1158.6
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 13,
+          "sum": -20.4
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2447,
+          "sum": -1889.0
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 51,
+          "sum": -20.9
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 101,
+          "sum": 95.2
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 95,
+          "sum": -56.7
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 54,
+          "sum": -167.3
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 145,
+          "sum": -202.4
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 66,
+          "sum": -53.2
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 153,
+          "sum": -194.5
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 432,
+          "sum": -138.7
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 411,
+          "sum": -601.0
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 145,
+          "sum": 12.3
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 429,
+          "sum": -361.7
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 413,
+          "sum": -303.6
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 3,
+          "sum": 9.6
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 716,
+          "sum": -442.8
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 13,
+          "sum": -22.9
+        }
+      ],
+      "kills": 219
+    },
+    "manager_slow": {
+      "trades": 49,
+      "net": -103.09999999993506,
+      "mean_per_trade": -2.104081632651736,
+      "gross_mid": -68.24999999993406,
+      "active_days": 29,
+      "days": 234,
+      "positive_days": 11,
+      "negative_days": 18,
+      "worst_day": -31.799999999994544,
+      "best_day": 13.899999999997998,
+      "by_scenario": [
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 26,
+          "sum": -51.7
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 11,
+          "sum": -15.5
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 12,
+          "sum": -35.9
+        }
+      ],
+      "kills": 0
+    }
+  },
+  "sign_null_19": {
+    "manager": {
+      "trades": 415,
+      "net": -438.2999999998683,
+      "mean_per_trade": -1.0561445783129357,
+      "gross_mid": -125.24999999991905,
+      "active_days": 124,
+      "days": 232,
+      "positive_days": 46,
+      "negative_days": 78,
+      "worst_day": -94.39999999996361,
+      "best_day": 50.10000000003365,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 19,
+          "sum": -132.1
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 46,
+          "sum": -38.3
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 7,
+          "sum": -17.4
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 41,
+          "sum": 0.6
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 32,
+          "sum": -55.0
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2,
+          "sum": -4.8
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 8,
+          "sum": -11.3
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 39,
+          "sum": 87.7
+        },
+        {
+          "scenario": "macro:breakout:trail",
+          "size": 18,
+          "sum": -55.7
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 19,
+          "sum": -32.6
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 27,
+          "sum": 4.8
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 1,
+          "sum": -7.9
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 22,
+          "sum": 7.5
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 9,
+          "sum": -4.3
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 1,
+          "sum": -5.4
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 12,
+          "sum": -44.0
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 14,
+          "sum": -33.0
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 21,
+          "sum": -11.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 55,
+          "sum": -48.0
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 22,
+          "sum": -37.9
+        }
+      ],
+      "kills": 258
+    },
+    "manager_no_kill": {
+      "trades": 207,
+      "net": -163.60000000008318,
+      "mean_per_trade": -0.7903381642516096,
+      "gross_mid": -8.800000000091586,
+      "active_days": 94,
+      "days": 232,
+      "positive_days": 43,
+      "negative_days": 51,
+      "worst_day": -85.80000000002438,
+      "best_day": 50.10000000003365,
+      "by_scenario": [
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2,
+          "sum": -9.7
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 38,
+          "sum": -2.7
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 39,
+          "sum": 87.7
+        },
+        {
+          "scenario": "macro:breakout:trail",
+          "size": 18,
+          "sum": -55.7
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 27,
+          "sum": 4.8
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 1,
+          "sum": -7.9
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 22,
+          "sum": 7.5
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 5,
+          "sum": -24.5
+        },
+        {
+          "scenario": "slow:breakout:trail",
+          "size": 7,
+          "sum": -28.6
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 24,
+          "sum": -104.2
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 23,
+          "sum": -19.0
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 1,
+          "sum": -11.3
+        }
+      ],
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 14522,
+      "net": -10805.900000000089,
+      "mean_per_trade": -0.7441054951108724,
+      "gross_mid": -400.6500000011265,
+      "active_days": 232,
+      "days": 232,
+      "positive_days": 29,
+      "negative_days": 203,
+      "worst_day": -298.49999999999767,
+      "best_day": 207.60000000004038,
+      "by_scenario": [
+        {
+          "scenario": "fast:breakout:measured",
+          "size": 2462,
+          "sum": -2157.3
+        },
+        {
+          "scenario": "fast:breakout:trail",
+          "size": 6,
+          "sum": -4.0
+        },
+        {
+          "scenario": "fast:continuation:trail",
+          "size": 2431,
+          "sum": -1656.5
+        },
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 299,
+          "sum": -145.4
+        },
+        {
+          "scenario": "fast:counter_ext:third",
+          "size": 2028,
+          "sum": -1346.1
+        },
+        {
+          "scenario": "fast:range_bounce:to_far",
+          "size": 1665,
+          "sum": -1215.7
+        },
+        {
+          "scenario": "fast:range_bounce:to_mid",
+          "size": 14,
+          "sum": -11.5
+        },
+        {
+          "scenario": "fast:trend_pullback:take",
+          "size": 2483,
+          "sum": -1863.9
+        },
+        {
+          "scenario": "fast:trend_pullback:trail",
+          "size": 50,
+          "sum": 13.0
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 93,
+          "sum": 44.4
+        },
+        {
+          "scenario": "macro:continuation:trail",
+          "size": 89,
+          "sum": -7.8
+        },
+        {
+          "scenario": "macro:counter_ext:half",
+          "size": 54,
+          "sum": 40.1
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 149,
+          "sum": -56.1
+        },
+        {
+          "scenario": "macro:range_bounce:to_far",
+          "size": 63,
+          "sum": -63.9
+        },
+        {
+          "scenario": "macro:trend_pullback:take",
+          "size": 140,
+          "sum": -113.7
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 417,
+          "sum": -300.3
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 412,
+          "sum": -267.9
+        },
+        {
+          "scenario": "slow:counter_ext:half",
+          "size": 128,
+          "sum": -324.3
+        },
+        {
+          "scenario": "slow:counter_ext:third",
+          "size": 459,
+          "sum": -533.1
+        },
+        {
+          "scenario": "slow:range_bounce:to_far",
+          "size": 419,
+          "sum": -222.4
+        },
+        {
+          "scenario": "slow:range_bounce:to_mid",
+          "size": 11,
+          "sum": -3.3
+        },
+        {
+          "scenario": "slow:trend_pullback:take",
+          "size": 638,
+          "sum": -651.5
+        },
+        {
+          "scenario": "slow:trend_pullback:trail",
+          "size": 12,
+          "sum": 41.3
+        }
+      ],
+      "kills": 258
+    },
+    "manager_slow": {
+      "trades": 109,
+      "net": -82.09999999991324,
+      "mean_per_trade": -0.7532110091735159,
+      "gross_mid": -3.5499999999256033,
+      "active_days": 61,
+      "days": 232,
+      "positive_days": 27,
+      "negative_days": 34,
+      "worst_day": -44.30000000000791,
+      "best_day": 17.999999999998632,
+      "by_scenario": [
+        {
+          "scenario": "fast:counter_ext:half",
+          "size": 29,
+          "sum": -10.8
+        },
+        {
+          "scenario": "macro:breakout:measured",
+          "size": 33,
+          "sum": 1.3
+        },
+        {
+          "scenario": "macro:breakout:trail",
+          "size": 10,
+          "sum": -48.1
+        },
+        {
+          "scenario": "macro:counter_ext:third",
+          "size": 19,
+          "sum": -5.1
+        },
+        {
+          "scenario": "macro:range_bounce:to_mid",
+          "size": 10,
+          "sum": -3.4
+        },
+        {
+          "scenario": "slow:breakout:measured",
+          "size": 1,
+          "sum": -8.0
+        },
+        {
+          "scenario": "slow:continuation:trail",
+          "size": 7,
+          "sum": -8.0
+        }
+      ],
+      "kills": 0
+    }
+  }
+}
