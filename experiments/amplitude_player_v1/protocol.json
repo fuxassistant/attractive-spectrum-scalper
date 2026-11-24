@@ -1,0 +1,21 @@
+{
+  "version": "amplitude_player_v1",
+  "market": "cTrader XAUUSD closed M1 candles; one research account, USD per troy ounce",
+  "dev": {"fit_years": [2013, 2021], "calibration_years": [2022, 2023], "chronology_check_years": [2024, 2025]},
+  "primary_test": {"weekdays_only": true, "inclusive_ranges": [["2026-06-01","2026-07-31"],["2026-09-01","2026-09-09"]], "dates": 52},
+  "extended_test": {"weekdays_only": true, "inclusive_ranges": [["2026-04-01","2026-09-09"]], "exclude_ranges": [["2026-08-10","2026-08-14"]], "includes_primary": true},
+  "later_source": "If a compatible XAUUSD M1 export newer than 2026-09-10 can be verified before scoring, report it separately with source and coverage. No refitting after the main freeze.",
+  "clock": "00:15 through 18:15 UTC in 120-minute increments on weekdays. At most one submitted entry per episode, one account, no overlapping slots.",
+  "entry": "At each observed released wall event, choose the highest predicted managed cash among sides clearing the frozen admission threshold. Ties prefer the smaller event_id. First admitted time uses the slot. A missed entry due to a source gap consumes the slot with an unknown outcome.",
+  "risk": "Fixed original structural stop and centre target, R=max(0.20,0.25W), position capped at 9 minutes; stop choice only upon the first observed executable close proxy in net profit of at least 0.25R. A pending change cannot loosen the accepted stop.",
+  "account_roles": ["player", "same_entry_hard", "mechanical_hard", "mechanical_managed", "wait", "active_player", "active_same_entry_hard", "positive_value", "positive_same_entry_hard"],
+  "positive_value_diagnostic": "At each current event permit a trade if forecast managed cash exceeds zero, even when the globally calibrated deployment gate chose abstention. Added before opening test following sparse development calibration. It is distinct from primary and relative-rank active mode.",
+  "mechanical": "First eligible observed wall event in each episode, consistent tie-break, no learned filtering.",
+  "active_diagnostic": "Uses a pretest learned quota threshold for more activity, paired with its own original stop; cannot replace the named primary.",
+  "cost": {"primary_all_in_usd_oz": 0.50, "fixed_order_bookkeeping_scenarios": [0.20,0.50,0.80], "absolute_account": "known subtotal, explicit unknown orders before and after observed entry"},
+  "metrics": {"primary": "known cash on the entire original slot schedule and paired differences to WAIT, identical entries plus hard stop, and mechanical entry plus hard stop",
+              "uncertainty": "paired bootstrap sampling full calendar weeks within the named evaluation cohort, 10000 draws; only observed paired outcomes or provably identical instructions count",
+              "strict": "net >= 0.5R, mae <= 0.75R, giveback <= R",
+              "favorable": "net > 0, mae <= 1.5R, giveback <= 2R"},
+  "selection_integrity": "Seal development model, sources, thresholds and dates prior to requesting test inputs. Persist selected entry IDs from entry X alone. Seal post-fill actions on separate gate X, then compute and open the three execution outcomes. Evaluate all roles with the same decision and pricing clock."
+}
