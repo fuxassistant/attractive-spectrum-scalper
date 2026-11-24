@@ -1,0 +1,20 @@
+{
+  "version":"monotone_range_control_v1",
+  "entry":"One side nearest to the frozen edge at each origin, touch and return are separate accounts. Ties use long. Origins every 720s, older 180s of 360s define both walls.",
+  "development":"All 143 archived October-April sessions. December, January and February form expanding development blocks. March-April scores are computed for pre-frozen finalists and references only.",
+  "targets_W":[0.50,0.85,1.25,8.0],
+  "target_note":"8W is a deliberately distant, still finite target",
+  "risk_days":"day is resampling unit; preserve flat and censored slots",
+  "time_in_position_s":540,
+  "trigger_clock":"Raw executable BBO for base target and stop; optional controller fires on fixed times relative to fill. Amendment and triggered exit incur the specified latency independently.",
+  "tick":0.1,
+  "primary_fee":0.3,
+  "base_entry_latency_ms":100,
+  "stress":"On identical existing entries vary exit/amendment latency, quoted exit penalty or round-trip fee explicitly. Separate entry-latency test has to rebuild all fills.",
+  "families":["unmanaged","peak_width","fraction_locked","recent_extreme","stall_then_protect","two_waves","volatility_width"],
+  "targets_for_learning":["paired clean net excess","relative tail loss","favorable and strict","activation cost and lost extension"],
+  "risk_strict":[0.5,0.75,1.0],
+  "risk_favorable":[0,1.5,2.0],
+  "search_cap":"Only pre-March outcomes used for candidate generation and selection; study winner and hard baseline frozen before evaluating new configurations on March-April.",
+  "phase_cutoff_utc":"2026-11-18T10:40:00Z"
+}

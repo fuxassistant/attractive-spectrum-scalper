@@ -1,0 +1,24 @@
+{
+  "question": "Does the historical schedule interact with state available at origin to improve admission of one frozen amplitude trade after executable costs?",
+  "dates": ["2025-10-01", "2026-03-01"],
+  "walk_forward_validation_months": ["2025-12", "2026-01", "2026-02"],
+  "dst_diagnostic": "Separate October DST sensitivity. Fit through 17 October only, seal decisions for 20 October to 7 November before reading their outcomes. Compare weeks before/during/after the London/New York shift. Small day counts and release-date coverage prevent participant-level attribution. This diagnostic cannot advance the go/no-go gate.",
+  "primary": "Fixed Ridge alpha=32 (weights scaled to 1 per example on average, equal total weight per training day); target the net cash of sending the already fixed order, including measured nonfills at 0; unknowns omitted. Eligible actions SEND when prediction > 0, otherwise WAIT. Compare date-level net per scheduled slot against WAIT, mechanical all-eligible, state + UTC, additive event main effects, matched exact-UTC-minute exposure, and four shifted interaction policies. Report both sequential rational cash and a pre-set 20% ranking diagnostic based on past train-score cutoff. Single predetermined algorithm and regularization across shifts and folds. No post-origin entry or market variables in X.",
+  "gate": "Proceed to any separate later holdout only if economic interaction policy is positive vs WAIT, state + UTC, additive, matched UTC and all four shifts across pooled validation, positive vs WAIT in every month, positive vs additive in two of three months, at least 30 completed in each month, and a positive 95% week-cluster bootstrap interval vs both WAIT and UTC-state baseline. Otherwise terminate this clock branch without opening March or April.",
+  "order": "One return order to the closest historical edge at each 12-min UTC slot for a 6-min lookback; 120s entry TTL, hard original stop, up to 540s holding per actual fill; fee .30 and latency 100ms from the existing native replay. No alternative exit models, stops, fills or actions optimized by this gate.",
+  "clock": "Site-sourced times translated from venue-local date and zone. Primary active windows [-15,0) and [0,+15) min on the nominal scheduled event date. Test shifts in minutes -60,-30,+30,+60. Distinct recurring slots, same-time overlaps are allowed. Compare against 4 pairs of sinusoidal UTC time features and their state interactions. Counts by exact UTC clock exposed for each phase; prior regulator dates/venue holidays where covered. Data-release slots without a reconstructed announcement calendar are descriptive only.",
+  "tomorrow_access": "Walk forward; earlier months only when fitting, each prediction file written before that month's labels are requested. Fixed cutoff before 1 March for all reads. All price, risk and history features observed at or before each origin. No model-scored fill-only strata at decision time.",
+  "matched": "On eligible mechanically known origin rows within a test month and exact UTC minute, calculate mean SEND propensity across selected rows, then apply that fractional quantity to fixed mechanical net. This retrospective exact-volume conditional expectation is a time-of-day-matched diagnostic; disclose its own common support. Date/slot-specific ineligible states remain idle.",
+  "source_links": {
+    "sge_rules_hours": "https://en.sge.com.cn/upload/file/201703/23/dQ9nse8KyRy3StIX.pdf",
+    "sge_holidays_2025": "https://en.sge.com.cn/eng_news_Announcement/10002368",
+    "sge_holidays_2026": "https://en.sge.com.cn/eng_news_Announcement/10002445",
+    "lbma_hours": "https://www.lbma.org.uk/prices-and-data/about-lbma-daily-auction-prices",
+    "lbma_2025_holidays": "https://www.ice.com/publicdocs/Gold_Holiday_Calendar_2025.pdf",
+    "lbma_jan_2026": "https://www.lbma.org.uk/articles/market-and-lbma-price-auction-closing-times-2025",
+    "nyse_hours": "https://www.nyse.com/trade/hours-calendars",
+    "nyse_holidays_2025_26": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+    "cme_regular_settlement": "https://www.cmegroup.com/market-data/files/Daily-Settlement-Time-Ranges.pdf",
+    "fomc_planned": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm"
+  }
+}

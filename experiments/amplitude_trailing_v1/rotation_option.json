@@ -1,0 +1,18 @@
+{
+  "title":"One-step policy improvement under a temporally cross-fitted selective continuation",
+  "dataset":"rotation_game_v2 exact rational tick geometry",
+  "evaluation":"March and April frozen after prior-date fitting and expanding December/January/February selection; do not use May dates",
+  "risk":"max(.50 USD/oz, .25 corridor width); fixed roundtrip .30 and 100ms base, .50 and 250ms stress, native bid/ask prices",
+  "entry_choices":["ENTER_CENTER","ENTER_FAR","SKIP","STOP_GAME"],
+  "first":"Mandatory first always enters the first feasible confirmed contact with the center target, identical execution in all mandatory tactics. Full clients may skip or retire at any reachable state.",
+  "teacher":"At every future qualifying contact an earlier-month model may SKIP both targets, or enter the predicted-best positive after-cost target. The native path and account history change after each counterfactual. October bootstraps teaching. November-February targets always use a teacher whose latest training day precedes that target month.",
+  "targets":["future incremental net if SKIP then follow earlier teacher","ENTER_CENTER then earlier teacher minus SKIP branch","ENTER_FAR then earlier teacher minus SKIP branch","immediate center net","immediate far net"],
+  "actions":"When a live permitted entry's expected advantage and its absolute Q both exceed threshold, choose its highest-advantage target. Else either SKIP or irrevocably STOP when modeled wait value is sufficiently negative. Patient variant requires damage such as 2 losses, persistent breakout or two-sided compression to retire. No workload or cash penalty for SKIP.",
+  "training_trajectories":["always center","always far","deterministic 50% participation with mixed targets","earlier-month selective immediate-payoff teacher"],
+  "score":"Equal-weight within game/collector/target binned ridge, clipped training labels at 8R. Score actual account after full native path and latency. Active policy candidates two retirement rules times thresholds 0 and .20R; cash and first-only matched baseline also available.",
+  "thresholds":[0.0,0.20],
+  "rules":["value","patient"],
+  "months":["2025-12","2026-01","2026-02"],
+  "null":"Same per-world training and selection under real and independently regenerated 15/60/300-second quote paths with three seeds each. Own and real-transferred weights separate. Per-trade target restriction and retirement ablations replay their own bookings.",
+  "ceiling":"Joint hindsight interval optimizer for either target, full native eligibility, cooldown, shared position and 2/4/6 budget. Separate from deployment actions and training labels."
+}

@@ -1,0 +1,18 @@
+{
+  "registered_before_outer_evaluation": "2026-11-18T06:04:00Z",
+  "entry_population": "Common pre-March gate with net BBO value first >=0.25 frozen R and the original position still live; all candidate exits coincide up to that moment.",
+  "primary_binary_action": "Original HARD versus TIGHT, first eligible amendment at net 0.50R then ratchet 0.35R with 100ms latency; mandatory initial HARD, no immediate liquidation action.",
+  "target": "Weighted sign log-loss where the sample weight is abs(tight minus hard USD/oz) and the directional label is one when the difference is positive. Expected advantage equals (2*p_weighted-1)*E(abs(delta)). Non-effect observations enter size and risk supervision. Separate auxiliary normalized R target, zero-effect chance, tail, conditional sign, strict/favorable for both arms.",
+  "models": ["summary MLP", "CNN", "GRU", "small Transformer"],
+  "replication": [171,719,1381],
+  "negative_controls": ["shuffle training targets within session and geometry", "shuffle interior sequence keeping gate endpoint", "price series and origin/gate only", "flow series and origin/gate only"],
+  "transfer": "Each fit uses preceding days; final tail for early stopping, three distinct outer months Dec/Jan/Feb. Select an explicitly binary role only among complete three-seed families. Restrict global full-study selection to natural tapes. Repeat the winning pre-March binary controller on March-April using one precommitted refit and sealed decisions.",
+  "matched_actions": [
+    "Rotate homogeneous (side/scale/target) action sequence within same UTC origin date and two-hour origin bin.",
+    "Rotate complete action vectors between origins within the same day and two-hour origin bin with identical available side/scale/target sibling masks; preserve clustering of sibling decisions.",
+    "Rotate per entire session within side/scale/target.",
+    "Original six-hour same decision-date, side and target preserving frequencies."
+  ],
+  "risk": "Use day-block confidence intervals on matched filled gates and one-position fixed schedule; report MAE, giveback, holding, strict and favorable change and adverse difference below -0.25R. Count known, partial and unknown cases separately.",
+  "response_probe": "Pre-March diagnostic only: compare frozen geometry with marginal flow/price features and with signed realized price response 1/3/6 seconds after flow or book pressure >=0.25; all response endpoints already observed by gate. Compare with cyclic historical pressure shifted against price, rerun ridge fitting on every chronological training prefix. Hypothesis: observable prior reaction to pressure distinguishes temporary stalls from follow-through."
+}

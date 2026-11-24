@@ -1,0 +1,6 @@
+{
+  "recorded_at_utc": "2026-11-18T08:21:00Z",
+  "rule": "Before any held-out terminal outcome is read, reconstruct executable mark from actual fill through the live +0.25R gate. If prior MAE or prior peak-to-trough giveback has already exceeded a full-trade grade's ceiling, set only its forecast grade probability to zero. Preserve the original probability and all economic action choices.",
+  "thresholds": {"strict":{"mae_r":0.75,"giveback_r":1.0},"favorable":{"mae_r":1.5,"giveback_r":2.0}},
+  "matched_test": "Compare raw probabilities with precommitted causal risk bounds on the same March/April decisions by Brier/log loss, coverage, grade rates and remaining attainable support. Price replay uses the final BBO at tied publication times and never any observation after its own gate."
+}

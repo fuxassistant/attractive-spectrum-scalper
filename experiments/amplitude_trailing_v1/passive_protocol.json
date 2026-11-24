@@ -1,0 +1,9 @@
+{
+  "question":"What price is paid to obtain participation in an amplitude? Compare aggressive market entry and one-lot passive FIFO entry after the identical observable signal, without assigning a fill at a mere touch.",
+  "pool":"Previously fixed nearest-wall side and its original touch or reclaim signal, with the same 12-minute calendar. Preserve no order and unknown slots. Touch and reclaim are separate portfolios.",
+  "order":"At the signal join the same-side BBO or rest one valid GC tick behind it. Venue arrival in 100ms, post-only: reject any limit then marketable against the opposite BBO. Proof requires the repository FIFO V5 event test. Deadlines 3, 15 and 45s, never after original entry TTL. Time measured on complete F_LAST publication; venue placement after preexisting same-clock publications.",
+  "fallback":"Pure passive expires in cash. Separate predeclared fallback sends an aggressive market order 100ms after confirmed expiry (or post-only reject) if still within entry TTL and the quote is continuously supported. No parallel position. Unknown queue state or interrupted support yields UNKNOWN.",
+  "exits":"Same frozen wall-based TP and hard SL for all entry methods; second fixed comparison permits monotone .50R activation/.35R distance at 2s clocks. Maximum 540s from own entry, exit signal 100ms. One common .30 USD/oz round-trip fee; maker rebates and market impact unobserved.",
+  "selection":"December January February expanding validation on pre-March dates; portfolio is fixed before scoring March/April. Compare WAIT and same-signal taker, execution coverage, gains on common fills, adverse selection, paired day money and downside.",
+  "interpretation":"No-impact single-lot displayed FIFO counterfactual at GC. No proof by expiry is a status under this queue model. No corresponding queue exists in the spot M1 data."
+}

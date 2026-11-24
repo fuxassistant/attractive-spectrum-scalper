@@ -1,0 +1,8 @@
+{
+  "recorded_at_utc": "2026-11-18T07:20:00Z",
+  "origin": "Exact venue- and policy-contract constraints, checked only on Oct through February. 63,854 pre-March gate-action pairs had no attainable first amendment. No March/April economic result has been opened.",
+  "comparison": "Select the highest ranked seven-action adaptive family on the already declared all-gate pre-March objective. For a separate named expert comparison, reuse its exact weights, margins and voting. Mask strictly impossible active arms within each seed ranking, then aggregate votes. Report both on March-April even if the comparison performs poorly before March.",
+  "exclusion": "One-tick grid, 100ms amendment latency, hard target has precedence, incumbent must improve, optional break-even floor must leave an executable tick, accepted change must precede 540s hard horizon.",
+  "qualification": "For an arm not eliminated, activation can still fail. The mask does not certify profitability. Any pre-March activation model must report residual performance inside the feasible set separately from the easy structural exclusions.",
+  "eligibility_inputs": ["confirmed side and actual entry price", "frozen initial stop and target", "entry arrival", "gate publication timestamp", "fixed R", "fixed contract tick, fee, latency and time cap"]
+}

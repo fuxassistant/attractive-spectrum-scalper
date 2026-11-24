@@ -1,0 +1,23 @@
+{
+  "version": "first_stop_v1",
+  "population": "Every first executable-mark breach after a known entry, before first touch of its frozen centre target and before timeout/support loss. Entry and branch admission use no later status or policy disagreement.",
+  "action_effect": "Net USD/oz change from allowing 8s/$0.50 grace versus immediate close at the breach, on the same entry and risk; unknown remains unknown.",
+  "budget": "No chronology from May 2026 onwards. Rows through Jan train, Feb select, Mar-Apr developmental evaluation.",
+  "price_windows_s": [1,5,15],
+  "flow_windows_s": [5,15],
+  "late_seconds_age_s": 2,
+  "fee": 0.30,
+  "target_caps_fraction": [0.50,0.85],
+  "stress_latency_ms": [100,250],
+  "guards": [["hard",0,0.0],["fast",2,0.50],["primary",8,0.50],["slow",18,0.50],["narrow",8,0.25],["wide",8,1.0],["timer_only",8,0.0],["scaled",8,"0.5R"]],
+  "families": ["ridge_price","tree_geometry","tree_price","tree_flow"],
+  "margins_usd": [0.00,0.05,0.15],
+  "tree": {"max_iter":100,"max_leaf_nodes":7,"min_samples_leaf":40,"l2_regularization":6.0,"learning_rate":0.055,"early_stopping":false,"random_state":403},
+  "ridge_alpha": 10.0,
+  "winsor_train_percentiles":[0.01,0.99],
+  "walkforward": "Initial fitting ends Jan. Selection predictions walk forward in 5-session blocks within Feb, training only prior fully matured dates. Freeze family/margin for Mar-Apr, refit on all prior complete dates every 5 sessions. Also compare training frozen at Feb end.",
+  "selection_metric": "On common known canonical one-sibling slots, February day-level mean paired net gain vs hard minus one standard error. Include fixed hard and fixed primary grace; report all fixed and fitted alternatives.",
+  "single_sibling": "Hash UTC origin_id, fixed modulus four maps to one side/entry mode per slot before observing entry or breach. All siblings fit with reciprocal sibling branch count per origin; all-sibling totals only diagnostic.",
+  "controls": "Always hard and always primary grace; match selected number of grace decisions per evaluation day/side with 200 permutations.",
+  "limits": "Natively observed top bid/ask sizes and delayed supported 4-level depth/cumulative flow; anonymous MBO does not identify participants or an individual order at a price."
+}

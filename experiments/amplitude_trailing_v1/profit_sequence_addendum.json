@@ -1,0 +1,16 @@
+{
+  "version": "first_profit_sequence_development_addendum_1",
+  "declared_at_utc": "2026-11-18T05:33:02Z",
+  "basis": "Development target audit (October through February) saw 40,770 complete gate rows; 13,953 uniform net outcomes, 17,115 only harmful departures from hard, 9,476 only useful departures, 226 genuinely mixed. Pre-March validation remains development-only; no March/April outcome projection was opened by this study.",
+  "alternative_targets": [
+    "Per-arm three-way mixture (negative, zero, positive incremental net) times conditional magnitude, separately supervised MAE, giveback, loss-tail, strict and favorable",
+    "Same arm mixture, constrained by a learned four-way whole-menu possibility (unchanged, harm, rescue, mixed); future regime is an auxiliary target only"
+  ],
+  "additional_tape_controls": [
+    "Uniformly sample 30 points across the 90-second prefix versus 30 points across a blended clock counting 1+native BBO updates per second. Both end exactly at gate",
+    "No history except static origin/entry/gate state",
+    "Borrow a full historical tape from a previously observed different date matched on causal scale, side, target and local gate geometry; preserve actual static context"
+  ],
+  "power_control": "Pre-March tight-controller per-R changed-outcome magnitudes set the noise scale and nonzero frequency. Matched twin order motif with independent signed reward noise. Vary conditional expected delta magnitude from 0 to 0.05/0.15/0.35R and sample count, and report expected payoff under the known generating law plus noisy realized outcomes.",
+  "final_eligibility": "Only configurations with all three full-date outer folds and natural local tapes qualify for a final adaptive choice. Synthetic, shuffled, donor, subset-size and smoke fits cannot be selected. A family must specify its features, frozen handling of hard, and pay/risk scoring before looking at final outcomes. Display hypotheses separately from confirmed replication."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "secondary_direct_loss_2023_25_v1",
+  "scope": "Secondary out-of-time transfer of the original one-in-five direct-tail veto only. The price history and earlier policies' cash on these years have already been studied. No results from this new policy or comparison may be read until all three years' complete frozen decisions have one common receipt. The 2018-22 study and subsequent budget sensitivity are separate. No 2026 data.",
+  "fit_years": [2018,2019,2020,2021],
+  "calibration_year": 2022,
+  "forecast_years": [2023,2024,2025],
+  "models": ["geometry","full"],
+  "target": "Known mechanical fill with net <= -max(1 USD/oz,1.50R) at 0.50 per round trip, R=max(.20,.25W). Binary models with original HGB hyperparameters and prior-year affine logit calibration. Both models and all thresholds are fixed once across 3 years.",
+  "admission": "Same frozen mechanical selection among first causally observed eligible signal(s). At that signal use only the registered near-wall gate -soft_arm < u0 <= 0.35W. Primary veto is first score reaching the 2022 80th percentile in the original side/phase/UTC-period/width buckets or forced fifth within month/phase/side/UTC-period/width. Partial groups reported separately. Unselected signals outside the near wall retain the original mechanical action.",
+  "comparators": "Exact expectation for one independent uniformly chosen skip per known five-member group. Report both learners and primary no-veto mechanical cash on same roster. No optimization across models or veto rates. The original two nonoverlapping phase books are measured independently. WAIT has zero exposure and zero cash.",
+  "outcomes": "Report absolute net, severe losses avoided, large wins missed >= max(1,1.5R), all positive-dollar trade returns missed, deep adverse excursion, excess below loss threshold, strict and favorable counts. Pair by native source slots, .50 fee only. First-order uncertainty paired 1000 resampled UTC days, weekly sensitivity. Include known signal/complete fill/unknown and partial-block coverage; AUC, calibration, annual trajectories and transfer of the 2022 training widths/ATR. Full unknown slots ledger preserved.",
+  "source_requirements": "Independent X-only signal builder produces solely ex-ante fields against the 2022 pre-2023 reference. No 2023-25 outcome artifacts or test model choices participate in the decisions receipt. After seals, read only 0.50 outcomes for the registered mechanical action from the existing annual tape. Compare original source fill direction and time to the frozen signal."
+}
