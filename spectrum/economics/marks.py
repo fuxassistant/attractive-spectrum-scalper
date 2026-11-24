@@ -9,11 +9,11 @@ def future_crossing_marks(future, fee_usd_per_oz=None):
     """Long buys the origin ask and sells the crossing bid; short the reverse.
 
     ``future`` are rows of future.future_crossings. Marks are USD/oz net of the
-    round-trip fee (canon fee_roundtrip_usd_per_oz unless given), NaN where
+    round-trip fee (canon mbo_fee_roundtrip_usd_per_oz unless given), NaN where
     the line was not crossed. They are future too, hence future_* names.
     Latency and fills are execution rules and are not modelled here.
     """
-    fee = load_canon().value('fee_roundtrip_usd_per_oz') if fee_usd_per_oz is None else float(fee_usd_per_oz)
+    fee = load_canon().value('mbo_fee_roundtrip_usd_per_oz') if fee_usd_per_oz is None else float(fee_usd_per_oz)
     crossed = future.future_status.to_numpy() == 'CROSSED'
     long = np.where(crossed, future.future_bid.to_numpy() - future.origin_ask.to_numpy() - fee, np.nan)
     short = np.where(crossed, future.origin_bid.to_numpy() - future.future_ask.to_numpy() - fee, np.nan)

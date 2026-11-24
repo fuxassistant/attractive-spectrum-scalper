@@ -11,6 +11,7 @@ import pandas as pd
 from numba import njit
 
 from spectrum.units import NS
+from spectrum.execution.config import MBO_FEE_ROUNDTRIP
 STATUSES = ('INELIGIBLE', 'EMPTY', 'CENSORED', 'COMPLETE')
 REASONS = ('ORIGIN', 'SESSION', 'RISK', 'ENTRY_TIMEOUT', 'SUPPORT',
            'TAKE', 'STOP', 'TIME', 'EXIT_TIMEOUT', 'COVERAGE')
@@ -18,7 +19,7 @@ REASONS = ('ORIGIN', 'SESSION', 'RISK', 'ENTRY_TIMEOUT', 'SUPPORT',
 
 @dataclass(frozen=True)
 class SimulationConfig:
-    fee_roundtrip: float = .30
+    fee_roundtrip: float = MBO_FEE_ROUNDTRIP
     latency_ms: float = 100.
     pending_timeout_seconds: float = 2.
     max_quote_gap_seconds: float = 60.

@@ -29,6 +29,7 @@ def test_every_constant_declares_unit_status_and_source():
     for constant in canon.constants.values():
         assert constant.unit and constant.source and constant.status in STATUSES
     assert canon.constants['fee_roundtrip_usd_per_oz'].value == 0.30
+    assert canon.value('mbo_fee_roundtrip_usd_per_oz') == 0.0
     assert canon.constants['spread_default_usd_per_oz'].value == 0.20
     assert canon.constants['spread_default_usd_per_oz'].status == 'DEFAULT'
     assert canon.value('gc_tick_nano') == round(canon.value('gc_tick_usd') * canon.value('price_nano_per_usd'))

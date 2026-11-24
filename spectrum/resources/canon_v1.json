@@ -55,7 +55,13 @@
       "value": 0.3,
       "unit": "USD/oz per round trip",
       "status": "ASSUMED",
-      "source": "Baseline commission set by the user on 2026-10-26; used by spectrum.economics and execution configs"
+      "source": "Historical baseline set 2026-10-26; native gold bid/ask execution uses mbo_fee_roundtrip_usd_per_oz"
+    },
+    "mbo_fee_roundtrip_usd_per_oz": {
+      "value": 0.0,
+      "unit": "USD/oz per round trip",
+      "status": "CONVENTION",
+      "source": "User convention 2026-11-23 for gold MBO bid/ask execution: spread embedded in fills, zero additional commission"
     },
     "spread_default_usd_per_oz": {
       "value": 0.2,

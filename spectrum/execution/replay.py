@@ -14,7 +14,7 @@ from dataclasses import dataclass, asdict, fields
 import copy
 import numpy as np
 from numba import njit
-from spectrum.execution.config import PLANS
+from spectrum.execution.config import MBO_FEE_ROUNDTRIP, PLANS
 from spectrum.core.schema import NS
 
 VERSION = "CAUSAL_HOLD_CLOSE_BBO_V1"
@@ -27,7 +27,7 @@ REASONS = {0: "none", 1: "take", 2: "stop", 3: "time", 4: "session_close",
 @dataclass(frozen=True)
 class ExecutionConfig:
     initial_capital: float = 1500.
-    fee_roundtrip_per_oz: float = .30
+    fee_roundtrip_per_oz: float = MBO_FEE_ROUNDTRIP
     latency_ns: int = 100_000_000
     pending_timeout_ns: int = 2 * NS
     loss_limit_fraction: float = .5
@@ -421,7 +421,7 @@ class ExecutionReplay:
 
 def execution_contract():
     return dict(version=VERSION, initial_capital=1500., initial_qty_oz=1.,
-        fee="0.30 USD per oz roundtrip, reserved once at entry",
+        fee=f"{MBO_FEE_ROUNDTRIP:.2f} USD per oz roundtrip by default, reserved once at entry",
         entry_and_policy_close="First supported quote strictly after intent+100ms, within intent+2s inclusive",
         protections="Death, daily deadline, stop, target, max duration: immediate triggering supported BBO; priority in that order",
         support="Invalid publication or epoch change while exposed censors without fill; observed silence remains supported",
