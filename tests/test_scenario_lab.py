@@ -58,7 +58,7 @@ def test_shadow_trades_are_consistent_and_non_overlapping():
     card = regime_card(tape.mid, tape.ok, m=1.6, h_min=2.0)
     fee = CFG['fee_roundtrip_per_oz']
     for s in [x for x in lib if x.name.startswith('slow:')]:
-        f = simulate(s, tape, card, fee)
+        f = simulate(s, tape, card, fee, price_basis='bbo')
         if not len(f):
             continue
         assert (f.exit_s > f.entry_s).all()
@@ -109,3 +109,35 @@ def test_sign_null_keeps_magnitudes_and_spreads():
     assert np.allclose(a, b)
     assert np.allclose((nl.ask - nl.bid)[tape.ok], (tape.ask - tape.bid)[tape.ok])
     assert nl.mid[5100] == pytest.approx(tape.mid[5100])
+
+
+def test_mid_execution_ignores_spread_for_entries_stops_and_feedback():
+    from dataclasses import replace
+    from experiments.scenario_lab_v1.run import shadow
+    tape = _tape()
+    cfg = {**CFG, 'execution_price_basis': 'mid', 'fee_roundtrip_per_oz': 0.0}
+    lib = library(cfg['scales'])
+    original = shadow(tape, cfg, lib)
+    assert len(original)>10
+    # Very wide synthetic quotes change neither mid decisions nor stop/breakeven
+    # execution; adding costs back to old trades would fail this comparison.
+    widened = replace(tape, bid=tape.bid-10, ask=tape.ask+10,
+                      bid_fill=tape.bid_fill-10, ask_fill=tape.ask_fill+10)
+    alternate = shadow(widened, cfg, lib)
+    columns = ['scenario','entry_s','exit_s','side','entry_px','exit_px','net','reason']
+    pd.testing.assert_frame_equal(original[columns],alternate[columns],atol=1e-9,rtol=0)
+    e=original.entry_s.to_numpy()
+    assert np.allclose(original.entry_px,((tape.ask_fill+tape.bid_fill)/2)[e])
+    assert np.allclose(original.net,original.side*(original.exit_px-original.entry_px))
+    assert (original.entry_spread==0).all() and (original.fee_charged_per_oz==0).all()
+    a,_=run_manager(original,ManagerConfig())
+    b,_=run_manager(alternate,ManagerConfig())
+    assert np.array_equal(a.taken,b.taken)
+
+
+def test_mid_rejects_charging_reference_fee():
+    tape=_tape()
+    sc=library(CFG['scales'])[0]
+    card=regime_card(tape.mid,tape.ok,m=.8,h_min=1.)
+    with pytest.raises(ValueError,match='zero costs'):
+        simulate(sc,tape,card,.3,price_basis='mid')

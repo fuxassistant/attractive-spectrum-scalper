@@ -204,11 +204,18 @@ COLUMNS = ('entry_s', 'exit_s', 'side', 'entry_px', 'exit_px', 'net', 'gross_mid
            'risk', 'mfe', 'mae', 'reason', 'regime', 'entry_mid', 'entry_spread', 'h')
 
 
-def simulate(scenario, tape, card, fee, side=0):
+def simulate(scenario, tape, card, fee, side=0, price_basis='mid'):
+    if price_basis not in ('mid', 'bbo'):
+        raise ValueError('Unknown execution price basis: '+price_basis)
+    if price_basis == 'mid' and fee != 0:
+        raise ValueError('MID research charges zero costs; keep fees in reference_costs')
     c = card
     p2 = np.ascontiguousarray(c['p2']); p3 = np.ascontiguousarray(c['p3'])
-    out = _simulate(scenario.family, scenario.params(), int(side), float(fee), tape.mid, tape.bid, tape.ask,
-                    tape.ok, tape.bid_fill, tape.ask_fill, tape.fill_ok, tape.trade_start, tape.trade_end,
+    bid, ask = (tape.mid, tape.mid) if price_basis == 'mid' else (tape.bid, tape.ask)
+    fill_mid = (tape.bid_fill + tape.ask_fill) / 2
+    bidf, askf = (fill_mid, fill_mid) if price_basis == 'mid' else (tape.bid_fill, tape.ask_fill)
+    out = _simulate(scenario.family, scenario.params(), int(side), float(fee), tape.mid, bid, ask,
+                    tape.ok, bidf, askf, tape.fill_ok, tape.trade_start, tape.trade_end,
                     tape.flat_by, c['ready'], c['dir'], c['ext'], c['h'], c['pivots'], p2, p3, c['t3'],
                     c['regime'], c['compress'], c['top'], c['bot'], c['amp'], c['abar'], c['last_leg'], c['open_leg'])
     f = pd.DataFrame(out, columns=COLUMNS)
@@ -219,6 +226,9 @@ def simulate(scenario, tape, card, fee, side=0):
     f.insert(1, 'date', tape.date)
     f['entry_ns'] = tape.t0_ns + (f.entry_s + 1) * 1_000_000_000
     f['exit_ns'] = tape.t0_ns + (f.exit_s + 1) * 1_000_000_000
+    f['price_basis'] = price_basis
+    f['fee_charged_per_oz'] = float(fee)
+    f['observed_native_entry_spread'] = (tape.ask_fill-tape.bid_fill)[f.entry_s.to_numpy()]
     return f
 
 

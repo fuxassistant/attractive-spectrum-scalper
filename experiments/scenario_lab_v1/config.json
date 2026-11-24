@@ -1,12 +1,20 @@
 {
-  "version": "SCENARIO_LAB_V1.2",
-  "status": "V2_PREDECLARED_AFTER_REAL_V1: adds macro scale, five sign-null seeds, long-memory manager; selection on H1 (2025-10..2026-03) only, H2 (2026-04..2026-09) reported as evaluation",
+  "version": "SCENARIO_LAB_V1.3_MID",
+  "status": "MID_RESEARCH: entries, exits, stop/target/breakeven and manager feedback use mid execution with zero charged costs. Reference XAUUSD costs are not applied. Existing periods remain research data, not untouched holdout.",
+  "execution_price_basis": "mid",
   "latency_ms": 100.0,
   "max_quote_age_seconds": 30,
   "trade_start_utc": "07:00",
   "trade_end_utc": "20:00",
   "flat_by_utc": "20:15",
-  "fee_roundtrip_per_oz": 0.3,
+  "fee_roundtrip_per_oz": 0.0,
+  "reference_costs": {
+    "instrument": "XAUUSD at broker; user reference, not GC MBO spread",
+    "spread_per_oz_range": [0.1, 0.16],
+    "fee_roundtrip_per_oz": 0.3,
+    "roundtrip_total_per_oz_range": [0.4, 0.46],
+    "use": "REFERENCE_ONLY: not charged, not used in stops, training or manager selection"
+  },
   "scales": [
     {
       "name": "fast",

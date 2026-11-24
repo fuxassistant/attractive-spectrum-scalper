@@ -4,7 +4,7 @@ Every scenario trades on paper on every own setup (shadow). The manager owns one
 real position. At a scenario's entry time t it may follow that shadow trade only if
   * the account is flat at t,
   * the scenario is ACTIVE: lower bound of its EW mean net per trade > 0,
-    computed from shadow trades whose EXIT is <= t (matured feedback only),
+    computed from shadow trades whose feedback availability is <= t,
   * and n_eff of that memory >= n_min.
 A downward CUSUM on standardized matured results is a fast kill: when it fires,
 the scenario's memory is erased (quarantine) and it must earn activity again
@@ -61,16 +61,27 @@ class _Memory:
 
 
 def run_manager(trades: pd.DataFrame, cfg: ManagerConfig):
-    """trades: all shadow trades of all scenarios (net, entry_ns, exit_ns, scenario)."""
+    """Optional exact execution/feedback clocks override legacy decision exit_ns.
+
+    Censored marks with outcome_observed=False never enter learning. Their
+    occupancy still uses exit_available_ns; callers must report incomplete
+    accounts if such a row is actually selected.
+    """
     t = trades.sort_values(['entry_ns', 'scenario']).reset_index(drop=True)
     names = sorted(t.scenario.unique())
     mem = {k: _Memory(cfg.half_life_trades) for k in names}
-    by_exit = t.sort_values('exit_ns')[['exit_ns', 'scenario', 'net']].to_numpy(object)
+    available = t.get('feedback_available_ns', t.get('exit_available_ns', t.exit_ns))
+    observed = t.get('outcome_observed', pd.Series(True, index=t.index))
+    matured = t.loc[observed, ['scenario','net']].copy()
+    matured['available_ns'] = available.loc[observed].astype(np.int64)
+    by_exit = matured.sort_values('available_ns', kind='stable')[['available_ns', 'scenario', 'net']].to_numpy(object)
     ptr = 0
     busy_until = -1
     taken = np.zeros(len(t), bool); lcb_at = np.full(len(t), np.nan); neff_at = np.zeros(len(t))
     kills = []
-    entry = t.entry_ns.to_numpy(np.int64); exit_ = t.exit_ns.to_numpy(np.int64); scen = t.scenario.to_numpy(object)
+    entry = t.entry_ns.to_numpy(np.int64)
+    exit_ = t.get('exit_available_ns',t.exit_ns).to_numpy(np.int64)
+    scen = t.scenario.to_numpy(object)
     i = 0
     while i < len(t):
         now = entry[i]

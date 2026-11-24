@@ -35,7 +35,8 @@ def shadow(tape, cfg, lib):
         card = regime_card(tape.mid, tape.ok, m=sc['m'], h_min=sc['h_min'])
         for s in lib:
             if s.name.startswith(sc['name'] + ':'):
-                rows.append(simulate(s, tape, card, cfg['fee_roundtrip_per_oz']))
+                rows.append(simulate(s, tape, card, cfg['fee_roundtrip_per_oz'],
+                                     price_basis=cfg.get('execution_price_basis', 'bbo')))
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
 
 
@@ -44,8 +45,9 @@ def sign_null(tape, seed):
 
     Each supported run restarts from its own observed mid. Keeps volatility and its
     clustering, destroys direction and any price-level structure. Spread of the
-    decision and fill quotes is kept exactly; fills move with the synthetic mid of
-    the same second (no extra latency move): a mild, favourable approximation.
+    decision and fill quotes is kept exactly. The real decision-to-fill midpoint
+    increment is also retained; this is an approximation, not a fully randomized
+    subsecond execution path.
     """
     rng = np.random.default_rng(seed)
     mid = tape.mid.copy(); ok = tape.ok
@@ -79,7 +81,9 @@ def managers(cfg):
 
 
 def evaluate(trades, cfg, out, label):
-    result = dict(label=label, shadow=trades.groupby('scenario').agg(
+    result = dict(label=label, price_basis=cfg.get('execution_price_basis','bbo'),
+        charged_fee_roundtrip_per_oz=cfg['fee_roundtrip_per_oz'],
+        reference_costs=cfg.get('reference_costs'), shadow=trades.groupby('scenario').agg(
         n=('net', 'size'), net_sum=('net', 'sum'), net_mean=('net', 'mean'), gross_mean=('gross_mid', 'mean'),
         spread_mean=('entry_spread', 'mean'), win=('net', lambda x: float((x > 0).mean()))).round(4).reset_index().to_dict('records'))
     result['accounts'] = {}

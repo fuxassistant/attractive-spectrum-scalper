@@ -42,7 +42,7 @@ def main():
         h1 = g[g.date < H1_END]; h2 = g[g.date >= H1_END]
         gm, gt = clustered(g, 'gross_mid'); g1, t1 = clustered(h1, 'gross_mid'); g2, t2 = clustered(h2, 'gross_mid')
         ng = [nl[nl.scenario == s].gross_mid.mean() for nl in nulls.values()]
-        rows.append(dict(scenario=s, n=len(g), net=g.net.mean(), cost=(g.entry_spread + .3).mean(), gross=gm, gross_t=gt,
+        rows.append(dict(scenario=s, n=len(g), net=g.net.mean(), cost=(g.gross_mid-g.net).mean(), gross=gm, gross_t=gt,
                          null_gross_mean=float(np.mean(ng)), null_gross_sd=float(np.std(ng, ddof=1)) if len(ng) > 1 else np.nan,
                          real_above_all_nulls=bool(gm > max(ng)) if ng else None,
                          net_H1=h1.net.mean(), gross_t_H1=t1, net_H2=h2.net.mean(), gross_t_H2=t2, n_H2=len(h2)))
@@ -50,8 +50,8 @@ def main():
     selected = table[(table.net_H1 > 0) & (table.gross_t_H1 > 2)].scenario.tolist()
     sel_h2 = real[real.scenario.isin(selected) & (real.date >= H1_END)]
     from .manager import run_manager
-    from .run import managers, read_config
-    cfg = read_config(); accounts = {}
+    from .run import managers
+    cfg = json.loads((run/'protocol.json').read_text(encoding='utf-8'))['config']; accounts = {}
     for label, frame in [('real', real), *nulls.items()]:
         accounts[label] = {}
         for name, mc in managers(cfg).items():
@@ -61,7 +61,10 @@ def main():
                                          net_H1=round(float(acc[acc.date < H1_END].net.sum()), 2),
                                          net_H2=round(float(acc[acc.date >= H1_END].net.sum()), 2), trades_H2=int((acc.date >= H1_END).sum()))
     best = max(accounts['real'], key=lambda k: accounts['real'][k]['net_H1'])
-    result = dict(scenarios=json.loads(table.to_json(orient='records')), selected_on_H1=selected,
+    result = dict(price_basis=cfg.get('execution_price_basis','bbo'),
+                  reference_costs=cfg.get('reference_costs'),
+                  cost_definition='decision midpoint PnL minus executed PnL; includes signed latency movement, not only transaction charges',
+                  scenarios=json.loads(table.to_json(orient='records')), selected_on_H1=selected,
                   selected_H2=dict(trades=int(len(sel_h2)), net_sum=float(sel_h2.net.sum()),
                                    net_mean=float(sel_h2.net.mean()) if len(sel_h2) else None,
                                    ci=day_boot(sel_h2.groupby('date').net.sum(), rng) if len(sel_h2) else None),
