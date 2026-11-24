@@ -1,0 +1,84 @@
+<section id="gc-weekly-inspector">
+  <h2>Недельные поколения GC</h2>
+  <div class="viz-controls">
+    <label class="form-label">Архитектура<select class="form-select" data-key="family"></select></label>
+    <label class="form-label">Обучение<select class="form-select" data-key="variant"></select></label>
+    <label class="form-label">Проверочный период<select class="form-select" data-key="week"></select></label>
+    <label class="form-label">Правило сделки<select class="form-select" data-key="rule"></select></label>
+  </div>
+  <p class="text-small" data-info="setup"></p>
+  <div class="viz-grid" aria-live="polite">
+    <div class="card viz-stat"><span class="viz-stat-label">Результат, USD/oz</span><div class="viz-stat-value tabular-nums" data-info="net"></div></div>
+    <div class="card viz-stat"><span class="viz-stat-label">Известных закрытий</span><div class="viz-stat-value tabular-nums" data-info="known"></div></div>
+  </div>
+  <div class="table-responsive"><table class="table table-sm">
+    <thead><tr><th>Событие за 15 минут</th><th class="text-end">Известно</th><th class="text-end">AUC</th></tr></thead>
+    <tbody data-info="heads"></tbody>
+  </table></div>
+  <div class="table-responsive"><table class="table table-sm">
+    <thead><tr><th>На общей очереди</th><th class="text-end">Значение</th></tr></thead>
+    <tbody data-info="account"></tbody>
+  </table></div>
+</section>
+<style>
+  #gc-weekly-inspector{display:grid;gap:calc(var(--font-size-base) * .85)}
+</style>
+<script type="application/json" id="gc-weekly-inspector-data">__RESULTS__</script>
+<script>
+(() => {
+  const root=document.getElementById('gc-weekly-inspector');
+  const model=JSON.parse(document.getElementById('gc-weekly-inspector-data').textContent);
+  const el=key=>root.querySelector('[data-key="'+key+'"]');
+  const section=key=>root.querySelector('[data-info="'+key+'"]');
+  const fmt=(x,places=0)=>x===null||!Number.isFinite(x)?'—':new Intl.NumberFormat('ru-RU',{minimumFractionDigits:places,maximumFractionDigits:places}).format(x);
+  const defaultState={family:'Mamba-2',variant:'Основная',week:'all',rule:'0'};
+  let state={...defaultState};
+  const options=(key,items)=>{
+    const node=el(key);
+    node.replaceChildren(...items.map(([value,label])=>{
+      const option=document.createElement('option');option.value=value;option.textContent=label;return option;
+    }));
+    if(!items.some(item=>item[0]===state[key])) state[key]=items[0][0];
+    node.value=state[key];
+  };
+  const table=(name,rows)=>{
+    section(name).replaceChildren(...rows.map(values=>{
+      const tr=document.createElement('tr');
+      values.forEach((v,j)=>{const td=document.createElement(j===0?'th':'td');td.textContent=v;
+        if(j===0)td.scope='row';else td.className='text-end tabular-nums';tr.append(td);});
+      return tr;
+    }));
+  };
+  function render(){
+    options('family',Object.keys(model.families).map(k=>[k,k]));
+    const group=model.families[state.family];
+    options('variant',Object.keys(group).map(k=>[k,k]));
+    options('week',[['all','Все 44 недели'],...model.weeks.map(x=>[x,x])]);
+    options('rule',[['0','Выбор стороны на каждом сигнале'],['1','Пороги 0,45 и 0,55'],['2','Положительный денежный прогноз']]);
+    const variant=group[state.variant],ix=state.week==='all'?0:1+model.weeks.indexOf(state.week);
+    const row=variant.rows[ix],hm=row[0],tr=row[1+Number(state.rule)];
+    section('setup').textContent=variant.config;
+    section('net').textContent=fmt(tr[2],1);
+    section('known').textContent=fmt(tr[1])+' из '+fmt(tr[0]);
+    table('heads',[[ 'Встречный кирпич',fmt(hm[1]),fmt(hm[2],3) ],
+               [ 'Любая граница ±4',fmt(hm[3]),fmt(hm[4],3) ],
+               [ 'Первая сторона при касании',fmt(hm[5]),fmt(hm[6],3) ]]);
+    table('account',[[ 'Возможности',fmt(hm[0]) ],[ 'Допущено',fmt(tr[0]) ],
+                  [ 'Неизвестные закрытия',fmt(tr[0]-tr[1]) ],[ 'Валовые выигрыши, USD/oz',fmt(tr[3],1) ],
+                  [ 'Валовые потери, USD/oz',fmt(tr[4],1) ],[ 'Расходы на спред, USD/oz',fmt(tr[5],1) ],
+                  [ 'Случайный отбор той же активности и сторон, USD/oz',fmt(tr[6],1) ]]);
+  }
+  for(const key of Object.keys(defaultState))el(key).addEventListener('change',()=>{
+    state[key]=el(key).value;
+    if(key==='family')state.variant='Основная';
+    render();
+    window.openai?.setWidgetState?.({modelContent:{...state},privateContent:null})?.catch(()=>{});
+  });
+  const restore=s=>{if(s&&typeof s==='object')for(const key of Object.keys(defaultState))if(typeof s[key]==='string')state[key]=s[key];render();};
+  restore(window.openai?.widgetState?.modelContent ?? window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{
+    const saved=event.detail?.globals?.widgetState;
+    if(saved)restore(saved.modelContent??saved);
+  });
+})();
+</script>
