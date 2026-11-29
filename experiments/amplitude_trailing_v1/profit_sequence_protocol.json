@@ -1,0 +1,29 @@
+{
+  "version": "first_profit_sequence_v1",
+  "question": "Does the most recent time order of executable quotes and observed order flow improve conditional exit choice at the first still-live net 0.25R gate?",
+  "observation": "90 one-second as-of snapshots ending at the gate; price data within same support segment, no quote older than 5s; flow in same native epoch, row available by query time, admitted, at most 2s old. Gaps stay masked.",
+  "outcome": "Paired treatment-minus-hard return, MAE and giveback in causal R units, plus P(delta net < -0.25R), strict and favorable. Primary training uses identical complete gates for all arms; unknowns remain explicit in decision scoring.",
+  "folds": [
+    ["dec", "2025-12-01", "2026-01-01"],
+    ["jan", "2026-01-01", "2026-02-01"],
+    ["feb", "2026-02-01", "2026-03-01"]
+  ],
+  "final": ["2026-03-01","2026-05-01"],
+  "backbones": ["summary", "cnn", "gru", "transformer"],
+  "modalities": ["joint","price","flow"],
+  "history_seconds": [30,60,90],
+  "structural_controls": ["shuffled_order_preserve_endpoint", "permuted_train_targets", "planted_twin_order", "planted_null"],
+  "learning_curves": "Every fourth, every second or all fit dates; nested deterministic calendar subsamples. A fixed final tail of training dates is kept for early stopping before outer validation.",
+  "choice_rules": {
+    "net": "Expected USD/oz improvement over hard, with a 0.03 USD/oz minimum for non-hard arms.",
+    "guard": "Expected USD/oz improvement minus 0.25 times incremental expected MAE when positive and 0.15R times treatment loss-tail probability. A 0.03 USD/oz departure margin; HARD always available.",
+    "hard": "Leave the original hard stop.",
+    "fixed_train": "Best mechanically fixed controller by mean session-weighted incremental payoff on the fitting folds.",
+    "tight": "Apply the earlier fast mechanical 0.5R / 0.35R trailing controller to this common gate."
+  },
+  "model_selection": "Choose on December, January and February disjoint inference days: date-equal incremental USD/oz per filled gate; compare fixed mechanical rules and hard. Also retain a forced comparison of the best adaptive family. Declare ties at 1e-8 in favor of HARD then no added complexity. March-April is final for this sequence search and remains development history.",
+  "primary_metrics": ["paired gate delta USD/oz", "paired per-day bootstrap", "mean and lower-tail payoff", "mean MAE/giveback delta", "active-stop selection fraction", "predictive delta error versus per-arm training prior", "risk Brier", "strict/favorable rate change"],
+  "sequential_replay": "Every sixth origin from 08:15 UTC, exactly 720s apart. Fixed 360s setup, nearest-edge side chosen by original position, return entry, 0.50 target fraction. When no gate arises the hard baseline stands. Keep unknown slots and no-entry slots. Include 0.85 target as a declared separate sensitivity; never add sibling PnLs as one portfolio.",
+  "final_controls": "Shuffle selected arms (including hard) within date, six-hour UTC bin, side and target for gated positions; report same-known-slot and partial-account results. Separate nine previously exposed dates and other development dates.",
+  "resource_cap": "GPU single training process, CPU limit 3. Reproducible per-fit checkpoints with configuration and input identity. Sweep order prioritizes completed temporal folds and negative controls. Frozen deadline 2026-11-18T11:05:23Z."
+}

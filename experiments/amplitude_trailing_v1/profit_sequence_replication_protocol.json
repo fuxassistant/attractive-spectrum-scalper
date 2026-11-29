@@ -1,0 +1,9 @@
+{
+  "registered_at_utc": "2026-11-18T07:31:00Z",
+  "selection_snapshot": "selection_snapshot_0725",
+  "criterion": "Three top distinct natural direct families by pre-March session-equal advantage, ignoring duplicate decision-rule entries. The leading flow-summary, price-summary and price-CNN each had one complete training seed. All March/April model outcomes remained unread.",
+  "repetitions": [719,1381,3457],
+  "existing_seed": 171,
+  "families": [["summary","flow"],["summary","price"],["cnn","price"]],
+  "purpose": "Measure transfer across optimization initializations on the same three untouched outer months; retain all wins and losses. Separate minimum-three-seed named control from the broad natural-family ranking. Distinct seeds are not independent market samples."
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игра трейдера · запись рынка</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity"><span class="brand">MARKET / REPLAY</span><h1>Игра трейдера</h1></div>
+    <div class="instrument"><strong id="symbol">GC</strong><span>запись рынка · Bid</span></div>
+    <div class="topquote"><small>Доступная цена</small><strong id="quote">—</strong></div>
+    <div class="clock"><time id="asof">—</time><span id="source">Загружаем исследование</span></div>
+    <span id="connection" class="status-dot">соединение</span>
+  </header>
+
+  <main>
+    <nav class="toolbar" aria-label="Управление записью">
+      <label class="scene-label">Сцена <select id="scene" aria-label="Сцена записи"></select></label>
+      <button id="reset" class="quiet" title="Повторный раунд уже не будет слепым">↺ Новый раунд</button>
+      <div class="play-controls"><button id="play" class="play">▶ Играть</button><button data-step="0.1">+0.1 с</button><button data-step="1">+1 с</button><button id="step" data-step="10">+10 с</button><button data-step="60">+60 с</button><button id="finish">До конца</button></div>
+      <label>Темп <select id="speed" aria-label="Темп записи"><option value="1">1×</option><option value="10" selected>10×</option><option value="30">30×</option></select></label>
+      <label class="window-label">На графике <select id="window" aria-label="Видимое окно"><option value="300">5 минут</option><option value="900">15 минут</option><option value="2700" selected>45 минут</option></select></label>
+    </nav>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <div id="control-note" class="message" hidden></div>
+
+    <div class="workspace">
+      <section class="chart-panel panel" aria-label="Рынок к текущему моменту записи">
+        <div class="panel-head"><div><span class="eyebrow">ВИДИМОЕ ПРОШЛОЕ</span><h2 id="past-title">Подготавливаем сцену</h2></div><span id="phase" class="badge">—</span></div>
+        <div class="chart-wrap"><canvas id="price-chart" role="img" aria-label="Цена Bid, известные POI и прошедшие события"></canvas><div id="chart-hover" class="chart-hover" hidden></div><div id="chart-empty" class="chart-empty">Ожидание данных</div></div>
+        <div class="legend"><span><i class="swatch price"></i>Bid</span><span><i class="swatch poi"></i>POI: ценовой адрес памяти</span><span><i class="swatch leg"></i>Известный импульс B → E</span><span id="plan-legend" hidden><i class="swatch plan"></i>План сделки</span></div>
+        <div class="replay-progress"><div class="progress-track"><i id="progress-fill"></i><b class="tick t60"></b><b class="tick t180"></b></div><div class="progress-labels"><span>решение · 0 с</span><span>60 с</span><span>180 с</span><span id="elapsed">300 с</span></div></div>
+        <div class="chart-foot"><span id="visibility-note">Будущее появится по мере движения записи.</span><span id="quote-quality">—</span></div>
+      </section>
+
+      <aside class="order-panel panel">
+        <div class="panel-head"><div><span class="eyebrow">ОТКРЫТИЕ</span><h2>Одна и та же сделка<br>на двух языках</h2></div><span id="decision-state" class="badge">выбор</span></div>
+        <div class="plan-box"><div><span>Стоп</span><strong>1R</strong></div><div><span id="risk-label">1R, $/oz</span><strong id="risk">—</strong></div><div><span>Срок</span><strong>5 мин</strong></div></div>
+        <div class="order-group"><div class="group-title">По смыслу прошлого <span id="leg-direction">—</span></div>
+          <div class="semantic-row"><div><strong>Продолжение</strong><small id="continuation-direction">по ходу импульса</small></div><button data-action="continuation_1r" class="semantic">1R</button><button data-action="continuation_2r" class="semantic">2R</button></div>
+          <div class="semantic-row"><div><strong>Контрход</strong><small id="counter-direction">против импульса</small></div><button data-action="counter_1r" class="semantic">1R</button><button data-action="counter_2r" class="semantic">2R</button></div>
+        </div>
+        <div class="order-group direct-group"><div class="group-title">Напрямую <label>Цель <select id="direct-take" aria-label="Цель прямого открытия"><option value="1">1R</option><option value="2" selected>2R</option></select></label></div>
+          <div class="direct-buttons"><button id="short" class="short">SHORT <small>продать</small></button><button id="long" class="long">LONG <small>купить</small></button></div>
+        </div>
+        <button id="wait" class="wait-button">WAIT · наблюдать без открытия</button>
+        <p class="order-note">Открытие фиксируется в момент решения. «Продолжение» задаёт сторону по импульсу; цель может лежать ещё до старого E. Пересечение E не входит в это определение.</p>
+        <div id="position" class="position" hidden></div>
+      </aside>
+    </div>
+
+    <section class="context-row" aria-label="Что доступно модели при решении">
+      <article class="context-card"><span class="eyebrow">01 / ЭПИЗОД</span><h3 id="episode-title">—</h3><div id="episode-facts" class="fact-list"></div><p id="episode-note">B и E зафиксированы по уже увиденному движению.</p></article>
+      <article class="context-card"><span class="eyebrow">02 / МЕСТО</span><h3 id="place-title">—</h3><div id="place-facts" class="fact-list"></div><p>POI — адрес исторических взаимодействий с ценой. Сама метка не обещает отскок.</p></article>
+      <article class="context-card"><span class="eyebrow">03 / ПАМЯТЬ И НАБЛЮДЕНИЕ</span><h3>Известно на входе</h3><div id="memory-facts" class="fact-list"></div><p id="memory-note">Признаки и прогноз зафиксированы до раскрытия будущего.</p></article>
+    </section>
+
+    <details class="input-details panel"><summary>Все входы модели на момент решения <span id="input-count"></span></summary><p>Здесь разделены подготовленные признаки и входы, которые использует выбранная модель. Значения остаются теми же при движении записи. Названия полей приведены для сверки с исследованием.</p><div class="input-table-wrap"><table><thead><tr><th>Признак</th><th>Значение на t0</th><th>Использование</th></tr></thead><tbody id="input-table"></tbody></table></div><p id="input-digest"></p></details>
+
+    <section class="forecast-panel panel">
+      <div class="panel-head"><div><span class="eyebrow">ГИПОТЕЗА МОДЕЛИ НА ВХОДЕ</span><h2>Какая граница будет первой и когда</h2></div><label>План для просмотра <select id="inspect-action" aria-label="План для просмотра прогноза"><option value="continuation_1r">Продолжение · 1R</option><option value="continuation_2r">Продолжение · 2R</option><option value="counter_1r">Контрход · 1R</option><option value="counter_2r">Контрход · 2R</option></select></label></div>
+      <div class="forecast-grid"><div><div id="forecast-bars" class="prob-bars"></div><p class="small-note">Это распределение гипотез, зафиксированное на входе. «Цель» и «стоп» относятся к выбранному плану.</p></div><div class="forecast-summary"><div id="forecast-values"></div><div id="forecast-coherence" class="coherence-warning" hidden></div><div class="semantic-warning">«Контрход» означает движение против известного импульса. Успешный откат с последующим продолжением — отдельная история, которой одно название действия пока не описывает.</div></div></div>
+    </section>
+
+    <section id="outcome-panel" class="outcome-panel panel">
+      <div class="panel-head"><div><span class="eyebrow">РАЗБОР ПОСЛЕ ДЕЙСТВИЯ</span><h2 id="outcome-title">Будущее ещё не раскрыто</h2></div><span id="maturity" class="badge">таргет не созрел</span></div>
+      <div id="locked-outcome" class="locked"><span class="lock-icon">◷</span><div><strong>Сначала решение, затем запись</strong><p>Выберите открытие или WAIT и продвигайте рынок. Кривая позиции покажет уже раскрытый путь; оценка полного исхода появится после 300 секунд.</p></div></div>
+      <div id="live-outcome" hidden><div id="outcome-cards" class="outcome-cards"></div><div class="equity-wrap"><canvas id="equity-chart" role="img" aria-label="Уже раскрытый путь позиции в единицах риска R"></canvas></div><p id="outcome-note" class="small-note"></p></div>
+      <div id="mature-outcome" hidden><div id="outcome-timeline" class="outcome-timeline"></div><div id="outcome-detail" class="outcome-detail"></div><div id="comparison" class="comparison"></div></div>
+    </section>
+
+    <section id="heads-panel" class="panel separate-heads-panel" hidden><details class="loss-details" open><summary>Отдельные цели: удержание, чистый результат, исполнение</summary><div id="separate-heads" class="separate-heads"></div></details></section>
+
+    <section id="loss-lab" class="loss-panel panel" hidden>
+      <div class="panel-head"><div><span class="eyebrow">ЛАБОРАТОРИЯ LOSS</span><h2>За какую ошибку меняется прогноз</h2></div><button id="restore-prediction" class="quiet">Вернуть прогноз модели</button></div>
+      <p class="lab-intro">Здесь двигаем <b>логиты семи исходов</b>. Градиент показывает, как изменить эти числа, чтобы уменьшить loss для раскрытого таргета. Он не является производной цены и не меняет уже случившийся рынок.</p>
+      <div class="loss-metrics" id="loss-metrics"></div>
+      <div class="lab-grid"><div><div class="logit-table-head"><span>Исход</span><span>Логит</span><span>Вероятность</span><span>∂L / ∂z</span></div><div id="logit-controls"></div><div class="gradient-controls"><label>Шаг η <input id="learning-rate" type="number" value="0.5" min="0.01" max="2" step="0.05"></label><button id="gradient-step" class="play">Один шаг −η∇L</button></div><p id="gradient-explanation" class="small-note"></p></div>
+        <div class="loss-curve"><label>Срез по логиту <select id="curve-state" aria-label="Исход для кривой loss"></select></label><canvas id="loss-chart" role="img" aria-label="Кривая loss при изменении одного логита с фиксированными остальными"></canvas><p id="curve-note" class="small-note">Остальные логиты остаются на месте. Вероятности всех исходов меняются через softmax.</p><div id="time-boundaries" class="boundary-box"></div></div></div>
+      <details class="loss-details"><summary>Что именно считает текущая функция</summary><div id="loss-formula"></div><p>Стоимость исполнения и итоговый заработок не входят в эту семиклассовую функцию. Ожидание результата и сохранение достигнутого уровня обучались отдельными головами. В этом опыте веса обученной модели не переписываются.</p></details>
+    </section>
+
+    <section class="journal-panel panel"><div class="panel-head"><div><span class="eyebrow">ЖУРНАЛ ЭТОЙ ИГРЫ</span><h2>Решение и раскрытие</h2></div><a id="journal-download" class="button-link" href="#" download="trader-replay-log.json">Скачать журнал</a></div><div id="journal" class="journal"><p>Здесь появятся шаги, сделанные в этой сцене.</p></div></section>
+    <footer><span>GC · исследовательский replay · время UTC · цена в $/oz</span><span id="build-note">Сцены уже исследованы. Игра проверяет смысл и механику; это не новый слепой тест.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "version": "adaptive_learning_v1",
+  "source": "research_results/relative_episode_v1/study_v4",
+  "horizon": 300,
+  "update_hours_utc": [7, 9, 11, 13, 15, 17, 19],
+  "minimum_weight": 40,
+  "minimum_effective_n": 40,
+  "minimum_query_stratum_episodes": 20,
+  "prior_mass": 80,
+  "max_iter": 150,
+  "handover_current_episodes": 128,
+  "seed": 271828,
+  "base": "path",
+  "experts": ["geometry", "path", "mbo_joint_nll"],
+  "conditional_features": ["x_geo_depth", "x_geo_amplitude", "x_path_log_extreme_age", "x_path_efficiency", "x_context_alignment", "x_mbo_trade_imbalance"],
+  "selection": "All variants fixed before this new run; no tuning or winner selection on validation or test. Previously researched archive.",
+  "scope": "Probability learning across episodes. No news, target changes, execution, equity selection, or economic claim."
+}

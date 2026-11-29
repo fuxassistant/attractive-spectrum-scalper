@@ -1,0 +1,79 @@
+{
+  "config": {
+    "version": "SCENARIO_LAB_V1.2",
+    "status": "V2_PREDECLARED_AFTER_REAL_V1: adds macro scale, five sign-null seeds, long-memory manager; selection on H1 (2025-10..2026-03) only, H2 (2026-04..2026-09) reported as evaluation",
+    "latency_ms": 100.0,
+    "max_quote_age_seconds": 30,
+    "trade_start_utc": "07:00",
+    "trade_end_utc": "20:00",
+    "flat_by_utc": "20:15",
+    "fee_roundtrip_per_oz": 0.3,
+    "scales": [
+      {
+        "name": "fast",
+        "m": 0.8,
+        "h_min": 1.0,
+        "min_structure": 2.0
+      },
+      {
+        "name": "slow",
+        "m": 1.6,
+        "h_min": 2.0,
+        "min_structure": 4.0
+      },
+      {
+        "name": "macro",
+        "m": 3.2,
+        "h_min": 4.0,
+        "min_structure": 8.0
+      }
+    ],
+    "manager": {
+      "half_life_trades": 40,
+      "z": 1.0,
+      "n_min": 15,
+      "cusum_k": 0.5,
+      "cusum_h": 5.0
+    },
+    "synthetic": {
+      "days": 40,
+      "seed": 20261110
+    },
+    "real_scope": "All complete single-capture MBO dates. Every date was available to earlier research; no untouched holdout is claimed. Library, parameters and manager are fixed on synthetic worlds before the first real run.",
+    "null_seeds": [
+      7,
+      11,
+      13,
+      17,
+      19
+    ],
+    "manager_slow": {
+      "half_life_trades": 200,
+      "z": 1.0,
+      "n_min": 30,
+      "kill": false
+    },
+    "split": {
+      "H1": [
+        "2025-10-01",
+        "2026-03-31"
+      ],
+      "H2": [
+        "2026-04-01",
+        "2026-09-30"
+      ]
+    }
+  },
+  "code_sha256": {
+    "__init__.py": "3f40b92ef92593d17c0e3ebecc607dab6df0ba1167d796b16c327fe0d44b9e84",
+    "analyze.py": "835f457a57761f3fbae0343a8c7c26052847422f75d42eef811ada8a7f8bdeb0",
+    "manager.py": "629ce5bdf4398a6e31e93bcfbdead370f1643d7be6b2cec7fa1feb4e2deee453",
+    "regime.py": "d10181e93e2dc1f46d298a940b20e43e6d16d84b6e4e1d8087608b183c66aa07",
+    "run.py": "5fc4b926dedce31b1763992b64dbf04b51b270c026e788fc42e918298efa8a6f",
+    "scenarios.py": "a6d2e5ec4a973bf4292d971800717e3aba76c1e590a70add384cb744e8c7cd10",
+    "synth.py": "921971989998bba269a8f765d4a6f4d79d6145fcac78f0b450dcbc580e3d55af",
+    "tape.py": "87ea48f1947d6ec706a32cf16dc61c20d99c5e2f421435d6b3bca98cfb3d6f0f"
+  },
+  "mode": "real",
+  "limit": null
+}

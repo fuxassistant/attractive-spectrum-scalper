@@ -1,0 +1,2088 @@
+{
+  "status": "VERIFIED_FIXED_MECHANICAL_AUDIT",
+  "verified_utc": "2026-11-07T01:07:52.619573+00:00",
+  "study": "D:\\scalper-mini\\attractive-spectrum-scalper\\research_results\\poi_trader_v1\\study_v1",
+  "manifest_sha256": "b1121a8aa2e450693a8ebad33af36bad4a3dd2e1da4d1e40c283fbcfb8b5dac3",
+  "config_sha256": "376ca4860272cc10de393d83e0dfd28bcb1c92d1e447b95ffe20d2e634450f60",
+  "artifact_paths_verified": 37,
+  "recorded_study_code_verified": {
+    "experiments/poi_trader_v1/execution.py": "3a1a8944f51a99e5e5fff0598427ea153a788cd638bffad53cade6b122da0c9b",
+    "experiments/poi_trader_v1/policy.py": "6d02250c26f4c9d7c5cf44938fc47f0c520a403d13afcb09e861e9aae84f8c19",
+    "experiments/poi_trader_v1/portfolio.py": "9705fc2ae3ed7732b6cafec5564de03f83c625f31f55b5016e88fe6ddb30d5ff",
+    "experiments/poi_trader_v1/study.py": "d53e74c29ef4570d4d642044e9ba5ba363622d197db642fc1cc230daa19a714d",
+    "experiments/poi_trader_v1/__init__.py": "374944b8e773b58d51dfee7932d1a60797d766ae3208a2a7159b2bc607302735"
+  },
+  "current_runtime_sha256": {
+    "experiments/poi_trader_v1/__init__.py": "374944b8e773b58d51dfee7932d1a60797d766ae3208a2a7159b2bc607302735",
+    "experiments/poi_trader_v1/config.json": "376ca4860272cc10de393d83e0dfd28bcb1c92d1e447b95ffe20d2e634450f60",
+    "experiments/poi_trader_v1/execution.py": "3a1a8944f51a99e5e5fff0598427ea153a788cd638bffad53cade6b122da0c9b",
+    "experiments/poi_trader_v1/game.py": "77d2ffc7cced752c4ab9586631776c93d0a64e5a9aefe579b8c7e0576d885b0a",
+    "experiments/poi_trader_v1/policy.py": "6d02250c26f4c9d7c5cf44938fc47f0c520a403d13afcb09e861e9aae84f8c19",
+    "experiments/poi_trader_v1/portfolio.py": "9705fc2ae3ed7732b6cafec5564de03f83c625f31f55b5016e88fe6ddb30d5ff",
+    "experiments/poi_trader_v1/server.py": "7ddb1aaa94d7fc9fc6b482fe6a8a2b19570e1a2b3e128ec2c0f60f04a1c031a0",
+    "experiments/poi_trader_v1/static/app.css": "aa79c7019c55de03984fcb79f48f9ca6e2beaee0e79de7cd5d837ba45c54ddd2",
+    "experiments/poi_trader_v1/static/app.js": "6a117a85675f293c1788c3ddb8f79a6dc20e813edf3d1beab3b4e4261689582c",
+    "experiments/poi_trader_v1/static/index.html": "02042a98f12ac2530ac3485ba2ac329da4b98fbb9ce9188b753207b5435fa4a5",
+    "experiments/poi_trader_v1/study.py": "d53e74c29ef4570d4d642044e9ba5ba363622d197db642fc1cc230daa19a714d",
+    "experiments/poi_trader_v1/verify.py": "4fce6b95b8433c0225b0eba45a322719c439b6da9d8c67c4a4fe2d356f5143c0"
+  },
+  "source_checks": [
+    {
+      "date": "2026-08-24",
+      "quotes": 7174998,
+      "contacts": 1980,
+      "source_sha256": "ebe9c02c85b89c5a88efc21c3d478099ddbc54c1b50e3ad15bbf4880803c1528"
+    },
+    {
+      "date": "2026-08-25",
+      "quotes": 6239087,
+      "contacts": 1454,
+      "source_sha256": "06b8c029938631cfd1e811bf0fef266e5fccf442259a946dd63012380cf3d395"
+    }
+  ],
+  "counts": {
+    "contacts": 3434,
+    "qualified": 1600,
+    "signals": 710,
+    "status": {
+      "WAIT": 2724,
+      "SIGNAL": 710
+    },
+    "reasons": {
+      "QUALIFICATION_FAILED": 1834,
+      "SPREAD": 660,
+      "REACTION_REJECTION": 612,
+      "REACTION_ACCEPT_BREAK": 98,
+      "FAST_PASS_WITHOUT_ACCEPTANCE": 152,
+      "WATCH_EXPIRED": 77,
+      "SESSION_CUTOFF": 1
+    },
+    "tactics": {
+      "REJECTION": 612,
+      "ACCEPT_BREAK": 98
+    }
+  },
+  "full_policy_decisions_replayed": 3434,
+  "quality_ablation_decisions_replayed": 3434,
+  "origin_zero_prefix_checks": 3434,
+  "exact_native_decision_prefix_checks": [
+    {
+      "date": "2026-08-24",
+      "case": "QUALIFICATION_FAILED",
+      "origin_id": "2026-08-24:39001000001:4725000000000:1787579760402805008:7252513",
+      "decision_index": 4754297,
+      "decision_ns": 1787579760402805008,
+      "decision_ordinal": 7252513,
+      "timer_decision": false,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "case": "SIGNAL",
+      "origin_id": "2026-08-24:39001000001:4716000000000:1787588834247583780:9220949",
+      "decision_index": 5946218,
+      "decision_ns": 1787588837040806289,
+      "decision_ordinal": 9221382,
+      "timer_decision": false,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "case": "FAST_PASS_WITHOUT_ACCEPTANCE",
+      "origin_id": "2026-08-24:39001000001:4717000000000:1787575372592600230:6116405",
+      "decision_index": 4048607,
+      "decision_ns": 1787575383884178195,
+      "decision_ordinal": 6119142,
+      "timer_decision": false,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "case": "WATCH_EXPIRED",
+      "origin_id": "2026-08-24:39001000001:4730000000000:1787584291943785595:8324245",
+      "decision_index": 5416709,
+      "decision_ns": 1787584351943785595,
+      "decision_ordinal": 8330167,
+      "timer_decision": true,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "case": "QUALIFICATION_FAILED",
+      "origin_id": "2026-08-25:40001000001:4674000000000:1787664910341461593:5586950",
+      "decision_index": 3642758,
+      "decision_ns": 1787664910341461593,
+      "decision_ordinal": 5586950,
+      "timer_decision": false,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "case": "SIGNAL",
+      "origin_id": "2026-08-25:40001000001:4695000000000:1787655442316721843:4320933",
+      "decision_index": 2816703,
+      "decision_ns": 1787655447184937950,
+      "decision_ordinal": 4321563,
+      "timer_decision": false,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "case": "FAST_PASS_WITHOUT_ACCEPTANCE",
+      "origin_id": "2026-08-25:40001000001:4696000000000:1787662086498556764:4966200",
+      "decision_index": 3241428,
+      "decision_ns": 1787662107831486161,
+      "decision_ordinal": 4969914,
+      "timer_decision": false,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "case": "WATCH_EXPIRED",
+      "origin_id": "2026-08-25:40001000001:4686000000000:1787650722964392008:3946786",
+      "decision_index": 2589398,
+      "decision_ns": 1787650782964392008,
+      "decision_ordinal": 3954494,
+      "timer_decision": true,
+      "all_fields_equal": true
+    }
+  ],
+  "random_future_poison_checks": [
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4700000000000:1787562390067959171:4475441",
+      "suffix_rows": 3437,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4695000000000:1787562911716648089:4523651",
+      "suffix_rows": 2244,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4689000000000:1787564158867234159:4635966",
+      "suffix_rows": 3091,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4690000000000:1787564180052759103:4638321",
+      "suffix_rows": 4683,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4698000000000:1787570805777054560:5141789",
+      "suffix_rows": 1503,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4721000000000:1787576405569520585:6250187",
+      "suffix_rows": 8567,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4729000000000:1787585120286410443:8430050",
+      "suffix_rows": 1660,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4715000000000:1787590157333044675:9337457",
+      "suffix_rows": 2829,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4687000000000:1787597303581260499:10512713",
+      "suffix_rows": 2404,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4705000000000:1787603166258459671:10929049",
+      "suffix_rows": 302,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4690000000000:1787646890375448713:3614490",
+      "suffix_rows": 2719,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4687000000000:1787647600825815611:3675827",
+      "suffix_rows": 1316,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4699000000000:1787658162225672735:4538030",
+      "suffix_rows": 1920,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4700000000000:1787658459227905554:4558863",
+      "suffix_rows": 1849,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4694000000000:1787661787387439849:4937115",
+      "suffix_rows": 1753,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4688000000000:1787668632936337066:6672587",
+      "suffix_rows": 7771,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4691000000000:1787670141138955161:6949962",
+      "suffix_rows": 3794,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4708000000000:1787673103198887347:7614887",
+      "suffix_rows": 6976,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4698000000000:1787674512513002647:7834142",
+      "suffix_rows": 3292,
+      "all_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4699000000000:1787679338950721249:8448658",
+      "suffix_rows": 2067,
+      "all_fields_equal": true
+    }
+  ],
+  "independent_financial_checks": [
+    {
+      "mode": "bid",
+      "account": "policy",
+      "orders": 452,
+      "complete": 452,
+      "censored": 0,
+      "total_net_per_oz": 15.799999999999995,
+      "realized_net_per_oz": 15.799999999999995
+    },
+    {
+      "mode": "bid",
+      "account": "reverse",
+      "orders": 456,
+      "complete": 456,
+      "censored": 0,
+      "total_net_per_oz": -13.900000000000006,
+      "realized_net_per_oz": -13.900000000000006
+    },
+    {
+      "mode": "bid",
+      "account": "long",
+      "orders": 460,
+      "complete": 460,
+      "censored": 0,
+      "total_net_per_oz": 20.999999999999996,
+      "realized_net_per_oz": 20.999999999999996
+    },
+    {
+      "mode": "bid",
+      "account": "short",
+      "orders": 450,
+      "complete": 450,
+      "censored": 0,
+      "total_net_per_oz": -10.300000000000006,
+      "realized_net_per_oz": -10.300000000000006
+    },
+    {
+      "mode": "bid",
+      "account": "qualified_contact_immediate_fade",
+      "orders": 761,
+      "complete": 761,
+      "censored": 0,
+      "total_net_per_oz": -72.80000000000001,
+      "realized_net_per_oz": -72.80000000000001
+    },
+    {
+      "mode": "bid",
+      "account": "all_contacts_immediate_fade",
+      "orders": 1048,
+      "complete": 1048,
+      "censored": 0,
+      "total_net_per_oz": -62.60000000000001,
+      "realized_net_per_oz": -62.60000000000001
+    },
+    {
+      "mode": "bid",
+      "account": "same_reaction_without_place_quality",
+      "orders": 348,
+      "complete": 347,
+      "censored": 1,
+      "total_net_per_oz": null,
+      "realized_net_per_oz": 21.499999999999996
+    },
+    {
+      "mode": "bbo",
+      "account": "policy",
+      "orders": 472,
+      "complete": 472,
+      "censored": 0,
+      "total_net_per_oz": -251.20000000000002,
+      "realized_net_per_oz": -251.20000000000002
+    },
+    {
+      "mode": "bbo",
+      "account": "reverse",
+      "orders": 475,
+      "complete": 475,
+      "censored": 0,
+      "total_net_per_oz": -292.40000000000003,
+      "realized_net_per_oz": -292.40000000000003
+    },
+    {
+      "mode": "bbo",
+      "account": "long",
+      "orders": 477,
+      "complete": 477,
+      "censored": 0,
+      "total_net_per_oz": -260.40000000000003,
+      "realized_net_per_oz": -260.40000000000003
+    },
+    {
+      "mode": "bbo",
+      "account": "short",
+      "orders": 476,
+      "complete": 476,
+      "censored": 0,
+      "total_net_per_oz": -294.70000000000005,
+      "realized_net_per_oz": -294.70000000000005
+    },
+    {
+      "mode": "bbo",
+      "account": "qualified_contact_immediate_fade",
+      "orders": 816,
+      "complete": 816,
+      "censored": 0,
+      "total_net_per_oz": -536.8000000000001,
+      "realized_net_per_oz": -536.8000000000001
+    },
+    {
+      "mode": "bbo",
+      "account": "all_contacts_immediate_fade",
+      "orders": 1114,
+      "complete": 1114,
+      "censored": 0,
+      "total_net_per_oz": -725.6,
+      "realized_net_per_oz": -725.6
+    },
+    {
+      "mode": "bbo",
+      "account": "same_reaction_without_place_quality",
+      "orders": 735,
+      "complete": 735,
+      "censored": 0,
+      "total_net_per_oz": -413.8,
+      "realized_net_per_oz": -413.8
+    }
+  ],
+  "independent_coin_checks": {
+    "bid": {
+      "sequential": {
+        "complete": true,
+        "seeds": 99,
+        "quantiles": {
+          "0.05": -29.520000000000007,
+          "0.5": 9.399999999999993,
+          "0.95": 43.00999999999997
+        }
+      },
+      "common_signals": {
+        "complete": false,
+        "seeds": 99,
+        "quantiles": null
+      },
+      "censored_sequential_seeds": 0,
+      "censored_common_signal_seeds": 45
+    },
+    "bbo": {
+      "sequential": {
+        "complete": false,
+        "seeds": 99,
+        "quantiles": null
+      },
+      "common_signals": {
+        "complete": false,
+        "seeds": 99,
+        "quantiles": null
+      },
+      "censored_sequential_seeds": 20,
+      "censored_common_signal_seeds": 84
+    }
+  },
+  "scenes": [
+    {
+      "id": "trader_01",
+      "origin_id": "2026-08-25:40001000001:4696000000000:1787662086498556764:4966200",
+      "status": "WAIT",
+      "reason": "FAST_PASS_WITHOUT_ACCEPTANCE",
+      "tactic": null,
+      "side": 0,
+      "bid_account_gate": "NO_SIGNAL"
+    },
+    {
+      "id": "trader_02",
+      "origin_id": "2026-08-24:39001000001:4725000000000:1787579760402805008:7252513",
+      "status": "WAIT",
+      "reason": "QUALIFICATION_FAILED",
+      "tactic": null,
+      "side": 0,
+      "bid_account_gate": "NO_SIGNAL"
+    },
+    {
+      "id": "trader_03",
+      "origin_id": "2026-08-25:40001000001:4701000000000:1787674585995694022:7841752",
+      "status": "SIGNAL",
+      "reason": "REACTION_ACCEPT_BREAK",
+      "tactic": "ACCEPT_BREAK",
+      "side": 1,
+      "bid_account_gate": "ACCEPTED"
+    },
+    {
+      "id": "trader_04",
+      "origin_id": "2026-08-24:39001000001:4707000000000:1787602318648114920:10899166",
+      "status": "SIGNAL",
+      "reason": "REACTION_ACCEPT_BREAK",
+      "tactic": "ACCEPT_BREAK",
+      "side": -1,
+      "bid_account_gate": "BUSY"
+    },
+    {
+      "id": "trader_05",
+      "origin_id": "2026-08-25:40001000001:4690000000000:1787653858061912991:4216730",
+      "status": "SIGNAL",
+      "reason": "REACTION_ACCEPT_BREAK",
+      "tactic": "ACCEPT_BREAK",
+      "side": 1,
+      "bid_account_gate": "COOLDOWN"
+    },
+    {
+      "id": "trader_06",
+      "origin_id": "2026-08-25:40001000001:4694000000000:1787641347540630837:3079355",
+      "status": "SIGNAL",
+      "reason": "REACTION_REJECTION",
+      "tactic": "REJECTION",
+      "side": 1,
+      "bid_account_gate": "ACCEPTED"
+    },
+    {
+      "id": "trader_07",
+      "origin_id": "2026-08-25:40001000001:4695000000000:1787655442316721843:4320933",
+      "status": "SIGNAL",
+      "reason": "REACTION_REJECTION",
+      "tactic": "REJECTION",
+      "side": 1,
+      "bid_account_gate": "BUSY"
+    },
+    {
+      "id": "trader_08",
+      "origin_id": "2026-08-25:40001000001:4702000000000:1787680879156644460:8565093",
+      "status": "SIGNAL",
+      "reason": "REACTION_REJECTION",
+      "tactic": "REJECTION",
+      "side": 1,
+      "bid_account_gate": "COOLDOWN"
+    },
+    {
+      "id": "trader_09",
+      "origin_id": "2026-08-25:40001000001:4718000000000:1787689692614387565:9167416",
+      "status": "WAIT",
+      "reason": "SESSION_CUTOFF",
+      "tactic": null,
+      "side": 0,
+      "bid_account_gate": "NO_SIGNAL"
+    },
+    {
+      "id": "trader_10",
+      "origin_id": "2026-08-25:40001000001:4686000000000:1787650412892700876:3874320",
+      "status": "WAIT",
+      "reason": "SPREAD",
+      "tactic": null,
+      "side": 0,
+      "bid_account_gate": "NO_SIGNAL"
+    },
+    {
+      "id": "trader_11",
+      "origin_id": "2026-08-25:40001000001:4686000000000:1787650722964392008:3946786",
+      "status": "WAIT",
+      "reason": "WATCH_EXPIRED",
+      "tactic": null,
+      "side": 0,
+      "bid_account_gate": "NO_SIGNAL"
+    },
+    {
+      "id": "trader_12",
+      "origin_id": "2026-08-24:39001000001:4717000000000:1787575372592600230:6116405",
+      "status": "WAIT",
+      "reason": "FAST_PASS_WITHOUT_ACCEPTANCE",
+      "tactic": null,
+      "side": 0,
+      "bid_account_gate": "NO_SIGNAL"
+    }
+  ],
+  "scene_selection_check": "Reproduced using reason/tactic/origin hash and causally recorded account gate; no current-trade outcome or profit columns. This is not a random blind sample.",
+  "limitations": [
+    "Full policy replay uses the same policy implementation; prefix and poison checks test causality separately.",
+    "Accounting uses an independent scalar oracle over saved execution results; no new exchange execution model.",
+    "Censored positions remain unknown, halt accounts, and suppress full-total/coin quantile claims.",
+    "Two previously researched dates; no ML, parameter search, adaptation or fresh economic admission."
+  ],
+  "verification_receipt_sha256": "112bbe8b622e784d88db70166bee88ff5f23a4d82eeaa1ba72d5a2baeb3f32fc",
+  "study_summary_sha256": "924bb129f121ae01227185d8f54060577d427384ef1f5e11055e0d5479d50401",
+  "study_summary": {
+    "status": "MECHANICAL_REPLAY_NO_TRAINING",
+    "scope": "Two previously researched UTC dates, fixed mechanism and thresholds, no training or tuning. Clean BID diagnostics and separate delayed BBO cost scenario. No depth, impact or broker execution claim.",
+    "counts": {
+      "contacts": 3434,
+      "qualified": 1600,
+      "signals": 710,
+      "status": {
+        "WAIT": 2724,
+        "SIGNAL": 710
+      },
+      "reasons": {
+        "QUALIFICATION_FAILED": 1834,
+        "SPREAD": 660,
+        "REACTION_REJECTION": 612,
+        "REACTION_ACCEPT_BREAK": 98,
+        "FAST_PASS_WITHOUT_ACCEPTANCE": 152,
+        "WATCH_EXPIRED": 77,
+        "SESSION_CUTOFF": 1
+      },
+      "tactics": {
+        "REJECTION": 612,
+        "ACCEPT_BREAK": 98
+      }
+    },
+    "metrics": {
+      "bid": {
+        "independent_common_signals": {
+          "policy": {
+            "orders": 710,
+            "complete": 710,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": 5.999999999999995,
+            "total_net_per_oz": 5.999999999999995,
+            "total_net_usd": 599.9999999999994,
+            "mean_net_per_oz": 0.008450704225352105,
+            "win_fraction": 0.4169014084507042,
+            "wins": 296,
+            "losses": 411,
+            "flat": 3,
+            "profit_factor": 1.0146627565982402,
+            "realized_max_drawdown_per_oz": 32.500000000000014,
+            "exposure_seconds": 29530.012134532,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "reverse": {
+            "orders": 710,
+            "complete": 709,
+            "empty": 0,
+            "censored": 1,
+            "fully_observed": false,
+            "realized_net_per_oz": -13.700000000000015,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.019322990126939374,
+            "win_fraction": 0.4005641748942172,
+            "wins": 284,
+            "losses": 422,
+            "flat": 3,
+            "profit_factor": 0.966322517207473,
+            "realized_max_drawdown_per_oz": 31.000000000000007,
+            "exposure_seconds": 29109.481058126,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "long": {
+            "orders": 710,
+            "complete": 709,
+            "empty": 0,
+            "censored": 1,
+            "fully_observed": false,
+            "realized_net_per_oz": -2.5000000000000027,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.0035260930888575495,
+            "win_fraction": 0.4033850493653032,
+            "wins": 286,
+            "losses": 419,
+            "flat": 4,
+            "profit_factor": 0.9938180019782396,
+            "realized_max_drawdown_per_oz": 36.39999999999999,
+            "exposure_seconds": 28644.730852921,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "short": {
+            "orders": 710,
+            "complete": 710,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -5.200000000000005,
+            "total_net_per_oz": -5.200000000000005,
+            "total_net_usd": -520.0000000000005,
+            "mean_net_per_oz": -0.007323943661971838,
+            "win_fraction": 0.4140845070422535,
+            "wins": 294,
+            "losses": 414,
+            "flat": 2,
+            "profit_factor": 0.9873663751214771,
+            "realized_max_drawdown_per_oz": 30.200000000000003,
+            "exposure_seconds": 29994.762339737,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          }
+        },
+        "sequential": {
+          "policy": {
+            "orders": 452,
+            "complete": 452,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": 15.799999999999995,
+            "total_net_per_oz": 15.799999999999995,
+            "total_net_usd": 1579.9999999999995,
+            "mean_net_per_oz": 0.03495575221238937,
+            "win_fraction": 0.4314159292035398,
+            "wins": 195,
+            "losses": 255,
+            "flat": 2,
+            "profit_factor": 1.0611455108359134,
+            "realized_max_drawdown_per_oz": 18.299999999999997,
+            "exposure_seconds": 18801.518441033,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 452,
+              "COOLDOWN": 157,
+              "BUSY": 101
+            },
+            "halted": false
+          },
+          "reverse": {
+            "orders": 456,
+            "complete": 456,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -13.900000000000011,
+            "total_net_per_oz": -13.900000000000011,
+            "total_net_usd": -1390.0000000000011,
+            "mean_net_per_oz": -0.030482456140350903,
+            "win_fraction": 0.3925438596491228,
+            "wins": 179,
+            "losses": 275,
+            "flat": 2,
+            "profit_factor": 0.9476064832265358,
+            "realized_max_drawdown_per_oz": 27.700000000000006,
+            "exposure_seconds": 18418.332700127,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "reverse",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 456,
+              "COOLDOWN": 149,
+              "BUSY": 105
+            },
+            "halted": false
+          },
+          "long": {
+            "orders": 460,
+            "complete": 460,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": 21.0,
+            "total_net_per_oz": 21.0,
+            "total_net_usd": 2100.0,
+            "mean_net_per_oz": 0.04565217391304348,
+            "win_fraction": 0.4217391304347826,
+            "wins": 194,
+            "losses": 263,
+            "flat": 3,
+            "profit_factor": 1.0824823252160252,
+            "realized_max_drawdown_per_oz": 16.9,
+            "exposure_seconds": 18808.816826811,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "long",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 460,
+              "COOLDOWN": 135,
+              "BUSY": 115
+            },
+            "halted": false
+          },
+          "short": {
+            "orders": 450,
+            "complete": 450,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -10.300000000000008,
+            "total_net_per_oz": -10.300000000000008,
+            "total_net_usd": -1030.0000000000007,
+            "mean_net_per_oz": -0.022888888888888907,
+            "win_fraction": 0.4088888888888889,
+            "wins": 184,
+            "losses": 265,
+            "flat": 1,
+            "profit_factor": 0.961088024178315,
+            "realized_max_drawdown_per_oz": 27.599999999999998,
+            "exposure_seconds": 18570.462659186,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "short",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 450,
+              "COOLDOWN": 167,
+              "BUSY": 93
+            },
+            "halted": false
+          },
+          "qualified_contact_immediate_fade": {
+            "orders": 761,
+            "complete": 761,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -72.80000000000001,
+            "total_net_per_oz": -72.80000000000001,
+            "total_net_usd": -7280.000000000001,
+            "mean_net_per_oz": -0.0956636005256242,
+            "win_fraction": 0.3745072273324573,
+            "wins": 285,
+            "losses": 474,
+            "flat": 2,
+            "profit_factor": 0.8495245969408847,
+            "realized_max_drawdown_per_oz": 93.30000000000007,
+            "exposure_seconds": 27118.81006135,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 1599,
+            "gate_counts": {
+              "ACCEPTED": 761,
+              "BUSY": 383,
+              "COOLDOWN": 455
+            },
+            "halted": false
+          },
+          "all_contacts_immediate_fade": {
+            "orders": 1048,
+            "complete": 1048,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -62.600000000000016,
+            "total_net_per_oz": -62.600000000000016,
+            "total_net_usd": -6260.000000000002,
+            "mean_net_per_oz": -0.05973282442748093,
+            "win_fraction": 0.38645038167938933,
+            "wins": 405,
+            "losses": 636,
+            "flat": 7,
+            "profit_factor": 0.9031559405940593,
+            "realized_max_drawdown_per_oz": 91.80000000000001,
+            "exposure_seconds": 33065.654047027,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 3433,
+            "gate_counts": {
+              "ACCEPTED": 1048,
+              "BUSY": 842,
+              "COOLDOWN": 1543
+            },
+            "halted": false
+          },
+          "same_reaction_without_place_quality": {
+            "orders": 348,
+            "complete": 347,
+            "empty": 0,
+            "censored": 1,
+            "fully_observed": false,
+            "realized_net_per_oz": 21.499999999999996,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": 0.06195965417867434,
+            "win_fraction": 0.42939481268011526,
+            "wins": 149,
+            "losses": 198,
+            "flat": 0,
+            "profit_factor": 1.1078234704112337,
+            "realized_max_drawdown_per_oz": 23.4,
+            "exposure_seconds": 11584.519326488,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 1334,
+            "gate_counts": {
+              "ACCEPTED": 348,
+              "COOLDOWN": 183,
+              "BUSY": 96,
+              "HALTED_UNKNOWN": 707
+            },
+            "halted": true
+          }
+        },
+        "coins_sequential": {
+          "complete": true,
+          "seeds": 99,
+          "quantiles": {
+            "0.05": -29.520000000000007,
+            "0.5": 9.399999999999993,
+            "0.95": 43.009999999999984
+          }
+        },
+        "coins_common_signals": {
+          "complete": false,
+          "seeds": 99,
+          "quantiles": null
+        },
+        "wait": {
+          "orders": 0,
+          "total_net_per_oz": 0,
+          "total_net_usd": 0
+        }
+      },
+      "bbo": {
+        "independent_common_signals": {
+          "policy": {
+            "orders": 710,
+            "complete": 709,
+            "empty": 0,
+            "censored": 1,
+            "fully_observed": false,
+            "realized_net_per_oz": -406.20000000000005,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.5729196050775741,
+            "win_fraction": 0.29619181946403383,
+            "wins": 210,
+            "losses": 498,
+            "flat": 1,
+            "profit_factor": 0.3647169221144822,
+            "realized_max_drawdown_per_oz": 409.50000000000034,
+            "exposure_seconds": 25659.093367516,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "reverse": {
+            "orders": 710,
+            "complete": 708,
+            "empty": 0,
+            "censored": 2,
+            "fully_observed": false,
+            "realized_net_per_oz": -429.0,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.6059322033898306,
+            "win_fraction": 0.2782485875706215,
+            "wins": 197,
+            "losses": 507,
+            "flat": 4,
+            "profit_factor": 0.34513814684780936,
+            "realized_max_drawdown_per_oz": 429.00000000000034,
+            "exposure_seconds": 23864.499085321,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "long": {
+            "orders": 710,
+            "complete": 708,
+            "empty": 0,
+            "censored": 2,
+            "fully_observed": false,
+            "realized_net_per_oz": -398.40000000000003,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.5627118644067797,
+            "win_fraction": 0.2980225988700565,
+            "wins": 211,
+            "losses": 493,
+            "flat": 4,
+            "profit_factor": 0.3741753063147974,
+            "realized_max_drawdown_per_oz": 401.0000000000002,
+            "exposure_seconds": 23943.914032587,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "short": {
+            "orders": 710,
+            "complete": 709,
+            "empty": 0,
+            "censored": 1,
+            "fully_observed": false,
+            "realized_net_per_oz": -436.8,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.6160789844851904,
+            "win_fraction": 0.2764456981664316,
+            "wins": 196,
+            "losses": 512,
+            "flat": 1,
+            "profit_factor": 0.3360693114455084,
+            "realized_max_drawdown_per_oz": 440.90000000000055,
+            "exposure_seconds": 25579.67842025,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          }
+        },
+        "sequential": {
+          "policy": {
+            "orders": 472,
+            "complete": 472,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -251.20000000000002,
+            "total_net_per_oz": -251.20000000000002,
+            "total_net_usd": -25120.0,
+            "mean_net_per_oz": -0.5322033898305085,
+            "win_fraction": 0.3072033898305085,
+            "wins": 145,
+            "losses": 326,
+            "flat": 1,
+            "profit_factor": 0.3935296957991307,
+            "realized_max_drawdown_per_oz": 253.50000000000026,
+            "exposure_seconds": 17699.817890574,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 472,
+              "COOLDOWN": 138,
+              "BUSY": 100
+            },
+            "halted": false
+          },
+          "reverse": {
+            "orders": 475,
+            "complete": 475,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -292.40000000000003,
+            "total_net_per_oz": -292.40000000000003,
+            "total_net_usd": -29240.000000000004,
+            "mean_net_per_oz": -0.6155789473684211,
+            "win_fraction": 0.2736842105263158,
+            "wins": 130,
+            "losses": 342,
+            "flat": 3,
+            "profit_factor": 0.33696145124716553,
+            "realized_max_drawdown_per_oz": 295.60000000000014,
+            "exposure_seconds": 15916.471988951,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "reverse",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 475,
+              "COOLDOWN": 153,
+              "BUSY": 82
+            },
+            "halted": false
+          },
+          "long": {
+            "orders": 477,
+            "complete": 477,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -260.4,
+            "total_net_per_oz": -260.4,
+            "total_net_usd": -26039.999999999996,
+            "mean_net_per_oz": -0.5459119496855346,
+            "win_fraction": 0.3018867924528302,
+            "wins": 144,
+            "losses": 330,
+            "flat": 3,
+            "profit_factor": 0.38235294117647056,
+            "realized_max_drawdown_per_oz": 260.40000000000015,
+            "exposure_seconds": 16298.525693724,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "long",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 477,
+              "COOLDOWN": 135,
+              "BUSY": 98
+            },
+            "halted": false
+          },
+          "short": {
+            "orders": 476,
+            "complete": 476,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -294.70000000000005,
+            "total_net_per_oz": -294.70000000000005,
+            "total_net_usd": -29470.000000000004,
+            "mean_net_per_oz": -0.6191176470588237,
+            "win_fraction": 0.2773109243697479,
+            "wins": 132,
+            "losses": 343,
+            "flat": 1,
+            "profit_factor": 0.3358124859139058,
+            "realized_max_drawdown_per_oz": 297.0000000000004,
+            "exposure_seconds": 16861.638466258,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "short",
+            "seed": 0,
+            "offered": 710,
+            "gate_counts": {
+              "ACCEPTED": 476,
+              "COOLDOWN": 157,
+              "BUSY": 77
+            },
+            "halted": false
+          },
+          "qualified_contact_immediate_fade": {
+            "orders": 816,
+            "complete": 816,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -536.8000000000001,
+            "total_net_per_oz": -536.8000000000001,
+            "total_net_usd": -53680.00000000001,
+            "mean_net_per_oz": -0.6578431372549021,
+            "win_fraction": 0.2622549019607843,
+            "wins": 214,
+            "losses": 598,
+            "flat": 4,
+            "profit_factor": 0.3161783439490446,
+            "realized_max_drawdown_per_oz": 540.3000000000001,
+            "exposure_seconds": 24315.808134479,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 1599,
+            "gate_counts": {
+              "ACCEPTED": 816,
+              "COOLDOWN": 551,
+              "BUSY": 232
+            },
+            "halted": false
+          },
+          "all_contacts_immediate_fade": {
+            "orders": 1114,
+            "complete": 1114,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -725.6,
+            "total_net_per_oz": -725.6,
+            "total_net_usd": -72560.0,
+            "mean_net_per_oz": -0.651346499102334,
+            "win_fraction": 0.2585278276481149,
+            "wins": 288,
+            "losses": 820,
+            "flat": 6,
+            "profit_factor": 0.319962511715089,
+            "realized_max_drawdown_per_oz": 725.5999999999971,
+            "exposure_seconds": 30464.606699152,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 3433,
+            "gate_counts": {
+              "ACCEPTED": 1114,
+              "COOLDOWN": 1773,
+              "BUSY": 546
+            },
+            "halted": false
+          },
+          "same_reaction_without_place_quality": {
+            "orders": 735,
+            "complete": 735,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -413.80000000000007,
+            "total_net_per_oz": -413.80000000000007,
+            "total_net_usd": -41380.00000000001,
+            "mean_net_per_oz": -0.5629931972789116,
+            "win_fraction": 0.2965986394557823,
+            "wins": 218,
+            "losses": 514,
+            "flat": 3,
+            "profit_factor": 0.377369846524225,
+            "realized_max_drawdown_per_oz": 417.5000000000008,
+            "exposure_seconds": 24144.120668912,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin.",
+            "direction": "policy",
+            "seed": 0,
+            "offered": 1334,
+            "gate_counts": {
+              "ACCEPTED": 735,
+              "COOLDOWN": 393,
+              "BUSY": 206
+            },
+            "halted": false
+          }
+        },
+        "coins_sequential": {
+          "complete": false,
+          "seeds": 99,
+          "quantiles": null
+        },
+        "coins_common_signals": {
+          "complete": false,
+          "seeds": 99,
+          "quantiles": null
+        },
+        "wait": {
+          "orders": 0,
+          "total_net_per_oz": 0,
+          "total_net_usd": 0
+        }
+      }
+    },
+    "days": {
+      "2026-08-24": {
+        "bid": {
+          "independent": {
+            "orders": 312,
+            "complete": 312,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": 9.5,
+            "total_net_per_oz": 9.5,
+            "total_net_usd": 950.0,
+            "mean_net_per_oz": 0.030448717948717948,
+            "win_fraction": 0.42628205128205127,
+            "wins": 133,
+            "losses": 179,
+            "flat": 0,
+            "profit_factor": 1.0527777777777778,
+            "realized_max_drawdown_per_oz": 24.800000000000004,
+            "exposure_seconds": 11646.519612222,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "sequential": {
+            "orders": 205,
+            "complete": 205,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": 13.699999999999998,
+            "total_net_per_oz": 13.699999999999998,
+            "total_net_usd": 1369.9999999999998,
+            "mean_net_per_oz": 0.06682926829268292,
+            "win_fraction": 0.44390243902439025,
+            "wins": 91,
+            "losses": 114,
+            "flat": 0,
+            "profit_factor": 1.116695059625213,
+            "realized_max_drawdown_per_oz": 18.299999999999997,
+            "exposure_seconds": 7792.799633519,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          }
+        },
+        "bbo": {
+          "independent": {
+            "orders": 312,
+            "complete": 311,
+            "empty": 0,
+            "censored": 1,
+            "fully_observed": false,
+            "realized_net_per_oz": -180.2,
+            "total_net_per_oz": null,
+            "total_net_usd": null,
+            "mean_net_per_oz": -0.5794212218649517,
+            "win_fraction": 0.3022508038585209,
+            "wins": 94,
+            "losses": 216,
+            "flat": 1,
+            "profit_factor": 0.36325088339222605,
+            "realized_max_drawdown_per_oz": 181.40000000000012,
+            "exposure_seconds": 10683.823891747,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "sequential": {
+            "orders": 214,
+            "complete": 214,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -107.7,
+            "total_net_per_oz": -107.7,
+            "total_net_usd": -10770.0,
+            "mean_net_per_oz": -0.5032710280373832,
+            "win_fraction": 0.32242990654205606,
+            "wins": 69,
+            "losses": 144,
+            "flat": 1,
+            "profit_factor": 0.41783783783783784,
+            "realized_max_drawdown_per_oz": 108.90000000000002,
+            "exposure_seconds": 7569.2090508539995,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          }
+        }
+      },
+      "2026-08-25": {
+        "bid": {
+          "independent": {
+            "orders": 398,
+            "complete": 398,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -3.5000000000000036,
+            "total_net_per_oz": -3.5000000000000036,
+            "total_net_usd": -350.00000000000034,
+            "mean_net_per_oz": -0.00879396984924624,
+            "win_fraction": 0.40954773869346733,
+            "wins": 163,
+            "losses": 232,
+            "flat": 3,
+            "profit_factor": 0.9847294938917975,
+            "realized_max_drawdown_per_oz": 30.699999999999996,
+            "exposure_seconds": 17883.49252231,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "sequential": {
+            "orders": 247,
+            "complete": 247,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": 2.099999999999995,
+            "total_net_per_oz": 2.099999999999995,
+            "total_net_usd": 209.99999999999952,
+            "mean_net_per_oz": 0.008502024291497956,
+            "win_fraction": 0.42105263157894735,
+            "wins": 104,
+            "losses": 141,
+            "flat": 2,
+            "profit_factor": 1.0148936170212766,
+            "realized_max_drawdown_per_oz": 14.799999999999999,
+            "exposure_seconds": 11008.718807514,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          }
+        },
+        "bbo": {
+          "independent": {
+            "orders": 398,
+            "complete": 398,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -226.0,
+            "total_net_per_oz": -226.0,
+            "total_net_usd": -22600.0,
+            "mean_net_per_oz": -0.5678391959798995,
+            "win_fraction": 0.2914572864321608,
+            "wins": 116,
+            "losses": 282,
+            "flat": 0,
+            "profit_factor": 0.36588103254769927,
+            "realized_max_drawdown_per_oz": 229.60000000000028,
+            "exposure_seconds": 14975.269475769,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          },
+          "sequential": {
+            "orders": 258,
+            "complete": 258,
+            "empty": 0,
+            "censored": 0,
+            "fully_observed": true,
+            "realized_net_per_oz": -143.5,
+            "total_net_per_oz": -143.5,
+            "total_net_usd": -14350.0,
+            "mean_net_per_oz": -0.5562015503875969,
+            "win_fraction": 0.29457364341085274,
+            "wins": 76,
+            "losses": 182,
+            "flat": 0,
+            "profit_factor": 0.3739092495636998,
+            "realized_max_drawdown_per_oz": 145.29999999999987,
+            "exposure_seconds": 10130.60883972,
+            "note": "Fixed quantity; drawdown here is realized settlement drawdown, not intratrade equity or margin."
+          }
+        }
+      }
+    },
+    "ablation": {
+      "without_place_quality_signals": 1334,
+      "parameters": {
+        "min_prior_visits": 1,
+        "min_previous_dwell_seconds": 0,
+        "min_recent_three_dwell_seconds": 0,
+        "max_previous_departure_age_seconds": 86400,
+        "accept_seconds": 10,
+        "reaction_ticks": 2,
+        "confirmation_seconds": 2,
+        "watch_seconds": 60,
+        "max_spread_ticks": 3,
+        "max_quote_age_seconds": 30
+      }
+    },
+    "limitations": [
+      "Two archive dates, no unseen validation or adaptation.",
+      "Native BBO derives from MBO; order-flow and depth features are not used.",
+      "Independent trials overlap; account comparisons have differing occupancy.",
+      "Fee is a hypothetical scenario; depth, impact, margin and queue not modeled.",
+      "Only existing repeated contacts: approaches without contact are not enumerated."
+    ],
+    "elapsed_seconds": 5.597092500000144
+  },
+  "runtime_scene_prefix_checks": [
+    {
+      "scene_id": "trader_01",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 30,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 60,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 120,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_01",
+      "seconds": 240,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 0,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 1,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 3,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 10,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 30,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 60,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 120,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_02",
+      "seconds": 240,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 30,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 60,
+      "machine_status": "SIGNAL",
+      "bid_state": "OPEN",
+      "bbo_state": "OPEN"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 120,
+      "machine_status": "SIGNAL",
+      "bid_state": "COMPLETE",
+      "bbo_state": "COMPLETE"
+    },
+    {
+      "scene_id": "trader_03",
+      "seconds": 240,
+      "machine_status": "SIGNAL",
+      "bid_state": "COMPLETE",
+      "bbo_state": "COMPLETE"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 30,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 60,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 120,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_04",
+      "seconds": 240,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 30,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 60,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 120,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_05",
+      "seconds": 240,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 3,
+      "machine_status": "SIGNAL",
+      "bid_state": "OPEN",
+      "bbo_state": "OPEN"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 10,
+      "machine_status": "SIGNAL",
+      "bid_state": "OPEN",
+      "bbo_state": "OPEN"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 30,
+      "machine_status": "SIGNAL",
+      "bid_state": "OPEN",
+      "bbo_state": "OPEN"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 60,
+      "machine_status": "SIGNAL",
+      "bid_state": "COMPLETE",
+      "bbo_state": "COMPLETE"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 120,
+      "machine_status": "SIGNAL",
+      "bid_state": "COMPLETE",
+      "bbo_state": "COMPLETE"
+    },
+    {
+      "scene_id": "trader_06",
+      "seconds": 240,
+      "machine_status": "SIGNAL",
+      "bid_state": "COMPLETE",
+      "bbo_state": "COMPLETE"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 10,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 30,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 60,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 120,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_07",
+      "seconds": 240,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 3,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 10,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 30,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 60,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 120,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_08",
+      "seconds": 240,
+      "machine_status": "SIGNAL",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 0,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 1,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 3,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 10,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 30,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 60,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 120,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_09",
+      "seconds": 240,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 30,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 60,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 120,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_10",
+      "seconds": 240,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 30,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 60,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 120,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_11",
+      "seconds": 240,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 0,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 1,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 3,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 10,
+      "machine_status": "WATCH",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 30,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 60,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 120,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    },
+    {
+      "scene_id": "trader_12",
+      "seconds": 240,
+      "machine_status": "WAIT",
+      "bid_state": "NOT_ORDERED",
+      "bbo_state": "NOT_ORDERED"
+    }
+  ],
+  "tests": {
+    "passed": 172,
+    "failed": 0,
+    "new_trader_tests": 86,
+    "prior_poi_tests": 86,
+    "scope": "Eleven targeted modules; not the full repository suite.",
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_poi_trader_policy.py tests/test_poi_trader_execution.py tests/test_poi_trader_portfolio.py tests/test_poi_trader_game.py tests/test_poi_trader_verification.py tests/test_poi_interaction_admission.py tests/test_poi_interaction_game.py tests/test_poi_interaction_targets.py tests/test_poi_ledger_basis.py tests/test_zone_episodes.py tests/test_zone_candidates.py -q --basetemp=.tmp/poi-trader-final-corrected"
+  },
+  "visual_review": {
+    "report": "docs/research/poi_trader_review_20261107.md",
+    "report_sha256": "2f100d44f26851f4ab5bc2e38cd70e9c8a8980d8ee8e4c125d4826fdfe6f852e",
+    "manually_inspected_native": [
+      "trader_01",
+      "trader_02",
+      "trader_03",
+      "trader_06",
+      "trader_07",
+      "trader_10",
+      "trader_11"
+    ],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "mobile_document_client_width": 375,
+    "mobile_document_scroll_width": 375,
+    "console_errors_observed": [],
+    "screenshots": {
+      "research_results/poi_trader_v1/visual_review/01_blind.jpg": "27df3dcdd2bbdc032a8cc056f300b73c74b07e20f0e16456eab6b74af45b3cb9",
+      "research_results/poi_trader_v1/visual_review/02_accept_break_open.jpg": "55deaea0f1d4dc60ddb2bd5c37dcebe6158e25fd16d1b9e258ab349536f353b2",
+      "research_results/poi_trader_v1/visual_review/03_accept_break_chart.jpg": "52e237ae9c4acaa3781eb75c267a15043f571eecdb322d014503ad0d7894eba2",
+      "research_results/poi_trader_v1/visual_review/03_accept_break_closed.jpg": "cdb22785cab196adbe53fe4ed4605f68ec87f0c768e72750c01fd720abdefa25",
+      "research_results/poi_trader_v1/visual_review/04_rejection_open.jpg": "1be29289df7b78103e5bacaef03f699f15017ec03e5ec2a1d45538c986b62a70",
+      "research_results/poi_trader_v1/visual_review/05_rejection_closed.jpg": "6565fe435a515ee718aa994a74a5c48862c2db6a1a4ba7f8e0606b677059d9b7",
+      "research_results/poi_trader_v1/visual_review/06_history_wait.jpg": "c7c2c9e9effddff0c658db7d9b66c46be429cd54a013e5bb366e842777941dd0",
+      "research_results/poi_trader_v1/visual_review/07_fast_pass_wait.jpg": "6f5feab8f4cde3c3ea0ecbdef5776555404e8a85814eac5ed17cdad43950a65c",
+      "research_results/poi_trader_v1/visual_review/08_position_busy.jpg": "a6d9143ed41aa520279c8e04d83dc5ab66470b4651ea861a63c509651cd020d4",
+      "research_results/poi_trader_v1/visual_review/09_spread_wait.jpg": "7c759a60ab3dd4b4645b432f93c87ad823bbd91263d92516649a24713fdac4a3",
+      "research_results/poi_trader_v1/visual_review/10_aggregate.jpg": "47c4566f3a702ae0d12d93b7df17c2f3481c6dbbc22f1c1e9fdbee7781bb5809",
+      "research_results/poi_trader_v1/visual_review/11_mobile.jpg": "a2e157f7af2a857487c3a71362f84a46e9608db94b6e4d2d53cc7dbb9a1be700",
+      "research_results/poi_trader_v1/visual_review/12_watch_expired.jpg": "6f5d8a9a79470045c3f419ae6ee788d3ac84ba31f46e637440ef3022f2c315db",
+      "research_results/poi_trader_v1/visual_review/13_final_chart.jpg": "4c0ccb86f6c3f31e6cffdbb5408522975785ee410f9fe464bff951ecfdd92a89",
+      "research_results/poi_trader_v1/visual_review/13_final_trader.jpg": "ed1ad8cd67bd366a080c559447ad03bd465a4c243a20948104123c32b1376fc7",
+      "research_results/poi_trader_v1/visual_review/14_final_aggregate.jpg": "9159322c2219d911033d81deae8f59fb51c3284d2b24da0ed57cc5ec0c3e54e3"
+    },
+    "note": "Manual inspection took place after replay results. Scene selection uses decision coverage and identity, not current-trade PnL. Screenshots 13 and 14 record the final desktop UI; earlier screenshots retain the inspection sequence."
+  }
+}

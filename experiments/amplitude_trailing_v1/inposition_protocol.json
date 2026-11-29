@@ -1,0 +1,9 @@
+{
+  "population":"Nearest frozen edge, return-confirmed entry, one nonoverlapping 12-minute clock across admitted GC days. Each opened position is settled within 540s. All eligible no-fill and censored orders counted in full account.",
+  "actions":["HOLD current stop","move to net breakeven","tighten to net peak minus .40R","tighten to net peak minus .90R","CLOSE at executable quote after latency"],
+  "decision":"Every 5 seconds after entry, while live with no order pending. One monotone amendment is submitted at the gate and accepted 100ms later only if still feasible by at least one tick. Existing stop or target has precedence at the arrival clock. No action changes an already submitted market exit.",
+  "payoff":"Terminal after-cost liquidation in frozen R; no intermediate trading reward in baseline. Primary potential is current observable net liquidation R, clipped at ±4, zero at terminal. Secondary potential is zero. Undiscounted finite horizon. Verify telescoping and exact hindsight oracle invariance before learning.",
+  "train":"Offline fitted Q iteration on the reachable state-action graph; model sees only causal state and action features. Censored action transitions excluded from fitting, blocked trades from resampling, frozen action table before validation replay. Reachability graph and clairvoyant value are research artifacts; deployment requires only current state for prediction.",
+  "data_split":"December/January/February expanding validation; fitted predictors and winner fixed before March-April. Never open May GC.",
+  "controls":"HARD native incumbent; CLOSE at first gate; feasible mechanical tight; empirical date bootstrap, lower-tail portfolio, strict/favorable and activation/changed-decision support. Compare shaping sample efficiency on equal origin budgets and raw net. Frozen candidates only on March-April."
+}

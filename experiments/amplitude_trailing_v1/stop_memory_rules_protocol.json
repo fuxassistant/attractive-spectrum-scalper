@@ -1,0 +1,11 @@
+{
+  "version": "mature_approach_rule_v1",
+  "population": "Canonical original first-stop breach at zero delay. Use all, stable, and stable-with-all-places-observed; outside stable history the explicit default is the original hard exit.",
+  "action": "Consider grace8 seconds with extra adverse 0.50 only when past resolved approaches from the trade's side of the price mostly rejected back toward the target. Mechanism is stress-tested separately at disjoint same-time inward/outward bins. Endpoint and competing hard execution from stop_v1.",
+  "rule": "For each past window shrink x successful rejections over n action-compatible pass/reject resolutions toward 1/2 with Beta(2,2): (x+2)/(n+4). Separate near (20-90 min), prior (90 min-48h), and mixed 2:1 score, with at least four mature visits total in the used window(s), and predefined minimum score 0.55 or 0.65. Mixed score gives unknown windows their neutral prior.",
+  "gates": [0.55,0.65],
+  "minimum_mature": 4,
+  "selection": "Feb mean daily signed net increment relative to immediate hard minus one day-block SE. Keep always hard/always grace and select a second, explaining only the highest-ranked true-address rule. Report on March-April, day bootstrap, both labelled calendar months and stable support subsets. Retain ordinary USD/oz and extra adverse excursion.",
+  "negative_controls": "Apply same frozen rule to inner/outer disjoint bins; permute elected grace within date/side and alternatively within date/side/training-defined risk half and identical eligibility. No rule trained on March-April.",
+  "stress": "Rerun exactly the February-selected action IDs at 250ms instead of 100ms latency and at center versus 85%-of-width price target, retaining only paired known outcomes in each branch."
+}

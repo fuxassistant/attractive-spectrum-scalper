@@ -1,0 +1,6 @@
+{
+  "recorded_at_utc": "2026-11-18T09:01:00Z",
+  "trigger": "The initial single-seed leaders collapsed under new optimization starts. Pre-March repeated training is prioritized over collecting incomplete optional clock grids near the planned freeze.",
+  "method": "Before final model selection, take one final development-only catalog snapshot. If its best adaptive family has fewer than three complete seeds over all three walk-forward months, complete it to three using the fixed candidate seed order 719,1381,3457,4721,8303. One family, once, no repeats if the leader changes. Preserve the distinct minimum-three-seed benchmark and the whole search history.",
+  "deadline": "Release GPU by approximately 09:50 UTC, final model choice around 10:00 UTC and frozen March/April output before opening final cash outcomes at 10:35 UTC."
+}

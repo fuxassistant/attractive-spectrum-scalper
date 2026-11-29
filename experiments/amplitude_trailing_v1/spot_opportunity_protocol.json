@@ -1,0 +1,12 @@
+{
+  "version": "spot_opportunity_teacher_v1",
+  "population": "Fixed causal 12/24/48-minute horizontal or tilted geometries; each has 18 predeclared tactics. Four retrospective labels, each trained only on common complete outcomes. No alternative's outcome enters inference.",
+  "target": "Any favorable close-signal arm, fraction favorable out of 18, any strict close-signal arm, any arm satisfying both close favorable and the conservative standing cash/MAE condition. Close strict: net>=0.5R, MAE<=0.75R and giveback<=1R. Close favorable: net>0, MAE<=1.5R, giveback<=2R. R=max(0.20,0.25*width), primary cost 0.50 USD/oz. Standing has no giveback measure.",
+  "cohorts": "Each annual validation 2018..2022 uses only the previous five years. Deterministic 1/10 hash from base study for fitting, all genuine evaluation geometries for scoring, equal total geometry weight per origin. Roster ends 2022; no diagnostic model is opened on the independent 2023-2025 policy test.",
+  "models": ["risk_width","risk_clock","full"],
+  "tree": {"n_estimators":48,"max_leaf_nodes":80,"min_samples_leaf":90,"max_features":0.75,"bootstrap":true,"max_samples":0.60,"n_jobs":2,"random_state":3282},
+  "risk_features": ["width","last_range_r","atr_ratio","scale12","scale24","scale48","tilted"],
+  "gates": "Single predeclared top 20% cutoff on training predictions within each geometry and within one of four geometry-specific width bands learned before the validation year. Compare full vs risk-width, risk+clock, and residual full minus risk+clock. Threshold fit uses past training features and the fitted models, not validation outcomes.",
+  "book": "Keep each baseline's chosen geometry/tactic/role unchanged and either allow its actual proposal or WAIT. Fixed mechanical 24m confirmer and the dated OOF full-tree forced ranker are independent reference books. Report paired known cash versus the original and versus equal-permitted-count randomization within actual date/phase/window, geometry and prefit width quartile. No money from simultaneously summing virtual tactics.",
+  "metrics": "Yearly AUC and Brier of any favorable/strict/robust; mean squared error of favorable fraction; observed calibration versus forecast; daily economic confidence intervals per phase and 5-year coverage. Partial-unknown geometry rows retained for admission but withheld from supervised calibration denominators."
+}

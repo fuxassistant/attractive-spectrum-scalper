@@ -1,0 +1,9 @@
+{
+  "status": "DECLARED_BEFORE_TEST_Y",
+  "scope": "Additional diagnostic without changes to the frozen principal player, model, source, test periods, execution prices or stops. Same rules for the regular 2026 and external November XAUUSD source.",
+  "mechanical": "Per scheduled episode, take the first armed contact with either wall (kind_code=0) whose visible signal close has risk_to_stop>0 and room_after_cost>0. No minimum learned score. Order by decision_minute then event_id; no later event displaces a submitted contact.",
+  "active": "Same kind_code=0 and same two strictly positive marks, plus frozen enter_active at decision time. First qualifying time wins; simultaneous candidates ranked by frozen v_managed_cash descending then event_id ascending. No qualifying contact means WAIT.",
+  "protection": "For each of the two entry rules, hard and same-entry learned protection are separate accounts. The latter consumes the frozen stop_action only at a reached post-fill gate. Known terminal/unknown gate falls back to hard. Identical entry IDs for paired stop variants.",
+  "data_separation": "Stage 1 reads only events, episodes, frozen entry predictions/model. Seal per-episode entry IDs before stage 2. Stage 2 reads only published gate X or computes gate X without future payout using the existing frozen pipeline. Seal all arms before any scoring. No actual next-open filter, no admission conditional on future gate, no test labels or net used.",
+  "evaluation": "After explicit release, compare both hard and learned variants, registered primary/extended/extension-only and independent November. Report denominators, actual known cash, uncertainty and equal-entry stop contribution. Stay on original source material and 0.50 reference transaction cost."
+}

@@ -1,0 +1,9 @@
+{
+  "question": "Can a player learn when to initiate a short range game by watching several new three-minute observations?",
+  "game": "Separate 24-minute capital slots. Observe at 0, 3, 6, 9 and 12 minutes. Wait 3 more minutes, stop watching, or launch one range plan. Once an order is launched no further order may be submitted in the reserved slot, whether it fills or not. Latest possible exit 12+1.5+9=22.5 minutes. Actual per-position maximum nine minutes.",
+  "data": "GC October 2025 through February 2026 for 3 chronological folds, March and April for sealed reused developmental check. Observe formation labels only through current decision clock. No May data.",
+  "learner": "Fit immediate action values per admitted geometry. Learn continuation backwards using realized downstream cash from a separately trained chronological donor policy, out-of-sample continuation responses on the later half of each training fold. The donor only has access to earlier training dates and its own earlier-stage policy. STOP/WAIT cash is zero. Unknown target is excluded; include count and -R sensitivity in reporting.",
+  "decision_roles": "primary with no positive minimum exposure, active support diagnostic, compulsory launch on last available opportunity when feasible, fixed-at-origin with the same models, fixed market plan, wait, adaptive search oracle and oracle restricted to first clock on wholly supported options.",
+  "menu": "6m flat/tilted; nearer vs OCO; hard-return, touch-hard and return with larger target/5 second retry, fully evaluated against bid/ask with historical spread, 0.30 round-trip and 100ms latency.",
+  "admission": "No checking a future opportunity's applicability before deciding to wait. At the last decision a model which still has no admissible plan can wait out the slot. Report age within slot, turnover, allocation and outcomes per reserved slot."
+}

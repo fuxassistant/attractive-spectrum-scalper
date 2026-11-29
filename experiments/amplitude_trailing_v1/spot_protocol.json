@@ -1,0 +1,11 @@
+{
+  "asset": "XAUUSD cTrader native M1 OHLC and tick_volume, local archive, June 2012 through December 2025 admitted; all 2026 bars excluded from scientific outputs",
+  "role": "Independent instrument, independent bar-based mechanism. Test range geometry, clocks, admission, opening and completed-bar risk control across years.",
+  "chronology": "Rolling fit of preceding 5 years for annual validation 2018, 2019, 2020, 2021, 2022. Frozen specification refit on 2018-2022 and evaluated as one fixed policy on 2023/2024/2025 without updating from evaluation outcomes.",
+  "organizer": "00:15 through 20:15 UTC every 6 minutes, two separate 12-minute phase accounts. Pre-origin prefix of 12, 24 and 48 completed M1 bars, formation and observation halves, horizontal/tilted 10/90 close bounds. Live roles cannot pick an unknown direction inside a minute.",
+  "fill": "Touch/return evaluated only when bar closes. Market input reference next observed open. Two closed bars entry TTL. Both directions signaled within a bar makes OCO abstain. Surviving positions close at scheduled open at 3, 6 or 9 minutes from fill; regular stop/target signals act at next open.",
+  "intrabar_sensitivity": "Separate interval for idealized standing stop and target with monotone stop amendments accepted only between bars. Open gap hits filled at open; single level fill at level; both levels in same bar have explicitly unknown order. Actual spread and slippage unavailable. Never substitute an intrabar extreme for a known live sequence.",
+  "substitute_costs_usd_oz": [0.20,0.50,0.80],
+  "primary_cost": 0.50,
+  "evaluation": "Absolute cash recorded per account, WAIT and same schedule and direction controls, marks and missing bars explicitly separated, paired day bootstrap and yearly stability. Analysis of cost sensitivity is conditional on these assumed costs."
+}

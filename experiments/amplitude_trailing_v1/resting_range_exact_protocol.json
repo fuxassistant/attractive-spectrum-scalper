@@ -1,0 +1,9 @@
+{
+  "version":2,
+  "starting_rule":"At a known 12-minute capital slot, place either wall or 15 percent inside its corridor after 100ms. Previously touching a wall is permitted. Post-only marketability at venue arrival controls rejection. Only one selected action applies per client.",
+  "exact_geometry":"Canonical lower/upper/current mid are integer half ticks of GC. Side ties go LONG. Entry, target and stop use exact integer rational nearest-even tick rounding at 0/15, 50 and minus 10 percent of width, plus a protective minimum tick beyond the edge. Risk R is max(.50,.25 times exact width).",
+  "resting_exit":"Native one-lot FIFO proof; cancel sent on structural breach, 100ms transit then another 100ms to executable market exit. Effective cancel no later than 100ms before 540s position deadline. FIFO target fill through effective cancel inclusive wins.",
+  "terminal_risk":"Entry to liquidation excursion uses final observable quotes while the position is open, then actual terminal cash fill. For a passive TP execution the enclosing group's published closing BBO arrives after the fill and does not add an open-position risk mark.",
+  "other_contracts":"Same origin roster, sides, 15/60/120s entry expiry, $0.30 roundtrip cost, evidence-based FIFO, unknown support, two exit types, formerly declared training menu and calendar split as v1. Selection is trained and sealed separately.",
+  "legacy_source":"resting_range_legacy.py is byte-identical to the source recorded by the v1 dataset, SHA-256 35ed018064ab8cee3355b5a7dd28438e82c6b177c1f9c7220be3e1c81df4c5a0."
+}

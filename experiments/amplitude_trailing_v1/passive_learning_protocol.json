@@ -1,0 +1,15 @@
+{
+  "source":"passive_train_v1 and passive_eval_v1 existing one-lot native FIFO arena and development_v1 six-minute ranges; 12-minute non-overlapping starting grid, 120s to enter including persistence/fallback, max 540s in position.",
+  "signal":"Rebuild native first touch or first confirmed return of the nearest original wall with zero discovery latency. Read projected entry contract columns only. As-of features and quotes stop at discovery, 100ms before hypothetical taker arrival. A known signal can precede a later unsupported order arrival. Unobserved gate remains UNKNOWN to an active client.",
+  "portfolios":["touch","return"],
+  "choices":["WAIT","market","same-side BBO join / 1 tick deeper × deadlines 3, 15, 45s × expire in cash / cross after expiry; each paired with hard / common trailing exit"],
+  "input":"Price geometry, charge-adjusted executable target room, actual published bid/ask, last 30s midpoint strip and optional prior published signed trade flow, L1 imbalance, visible 4-level depth and known flags. No queue position, fills, fill price, markout, order failure or future source activity as predictors.",
+  "folds":["2025-12","2026-01","2026-02"],
+  "calibration":"Each validation month fitted only on earlier dates, final fit through 2026-02-28. Real March/April had been used in other research. Freeze model and selected policy, project and hash all March/April actions using causal X, then read outcome partition.",
+  "families":{"free":"WAIT plus all rest/taker and exits","execution":"Taker-hard default with all execution variants, including pure expiry","fallback":"Taker-hard default, allowed market or cross fallback; pure expires excluded"},
+  "candidate_budget":"Per family/mode include default, best prior static action, and eight learned candidates: optional signed-flow fields versus price alone, paired advantage vs fill-probability times conditional aftercost value, decision hurdle 0 or .15R. Equal month validation chooses policy, plus forced active diagnostic.",
+  "metrics":"All allocated origins, eligible, observed triggers separately. Report coverage, uncertain orders/exits, both-arm known subsets; paired aftercost, difference against market on the same exit, paid cash/drawdown, downside and strict/favorable gates. Raw FIFO count and ahead are post-decision diagnostics only.",
+  "accounting":"Exact per-signal difference equals avoided losing takers minus missed winning takers plus price improvement on common fills plus changed exit value. Price component decomposes into own-clock half-spread difference and midprice timing. Signed 10s post-fill change is a descriptive adverse-selection indicator. Fee stress adds .20 per actual closed roundtrip; no latency or queue re-estimation.",
+  "risk":"Returns USD/oz from a hypothetical single lot. Inactivity 0, unresolved active payoffs missing; -1R sensitivity is illustrative, not a liquidation bound.",
+  "rules":"No training on May. No execution treated as confirmed until native queue proof. Touch and return cannot both occupy one portfolio capital slot."
+}

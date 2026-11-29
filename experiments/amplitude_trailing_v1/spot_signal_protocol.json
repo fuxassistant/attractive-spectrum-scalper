@@ -1,0 +1,17 @@
+{
+  "version": "spot_post_signal_v1",
+  "question": "After a completed one-minute bar already signals a crossing or confirmed return at the frozen corridor, can the model accept a real order selectively or choose its tactic? The following opening mark is unseen at this decision.",
+  "chronology": "Study admits only source years 2012..2022. Forecast 2018..2022 on preceding five calendar years. No post-signal study is applied to 2023-25 during this experiment.",
+  "gate": "Same exogenous origins, six frozen geometries, two observation bars for entry. Earliest completed bar with any actual near/far signal across the original action library defines one common decision. If that decision is skipped, the slot ends. No earlier M1 signal can be hidden in favor of a later event. Simultaneous direction signals give two observed directional alternatives. OCO is removed once a real signal exists because it either duplicates one observed directional choice or abstains when simultaneous.",
+  "availability": "Recompute exact frozen bounds and signal predicates on native closed M1 history; do not access next open, future status, simulated fill price or outcomes while constructing X. Track no geometry, no trigger and missing signal observation separately. After X is complete, align with original oracle arms using exact historical origin/action plus entry offset, side and support checks.",
+  "features": "Original geometry, level life, scales, slope and causal local clock hypotheses; signaled side/near-far and tactic properties; observed time of signal, displacement of previous close, penetration of the trigger, close reclaim, signed return/upper/lower wick and range in zone widths, tick-volume relative to the five preceding completed bars. Mark prices are cTrader M1 and historical next-open fills, under assumed round-trip cost.",
+  "fit_divisor": 5,
+  "models": ["ridge_full","tree_full","tree_no_signal","tree_no_clock"],
+  "tree": {"n_estimators":56,"max_leaf_nodes":100,"min_samples_leaf":90,"max_features":0.65,"bootstrap":true,"max_samples":0.60,"n_jobs":3,"random_state":7307},
+  "ridge": 1000,
+  "modes": {"cash":0.0,"risk":0.12},
+  "margins": [0.00,0.05],
+  "score": "Fit expected gross in R, MAE in R, favorable fraction at a real signal; clip fitting ratios at +/-10, reports remain raw. Score in USD/oz = predicted gross minus 0.50 minus selected price of MAE. Each training signal origin has equal total weight across known signaled alternatives. Report fixed static and conditional cash at risks and explicit nontrading.",
+  "controls": "WAIT, deterministic preference for 24m flat near confirmer among genuinely signaled actions, five-year best supported static arm ranking, forced learned action. On same admissions randomize only among that gate's live plans, and separately match the number of admissions by day, phase and three-hour window to test timing. Keep both common-known and individual-denominator totals.",
+  "selection": "Primary 0.50 assumed cost, day-block mean per account minus 1.96 SE, positive at least three of five years, >=300 filled with >=40 per year; also disclose best active research comparator. Report alternate fixed-replay costs 0.20/0.80, conservative/optimistic standing boundaries, per-phase cash and unknowns. This is a new exploratory pre-2023 question, independent test untouched."
+}

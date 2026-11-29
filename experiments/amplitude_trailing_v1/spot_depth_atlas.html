@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Атлас коридоров XAUUSD</title>
+<style>
+:root{color-scheme:light;--ink:#192c36;--mut:#425967;--line:#cbd4d5;--paper:#faf9f5;--blue:#00727c;--gold:#995100}
+*{box-sizing:border-box}body{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0}
+main{max-width:1240px;margin:auto;padding:30px 34px 42px}header{border-bottom:2px solid var(--ink);padding-bottom:16px}
+h1,h2,p{margin:0}h1{font:500 clamp(30px,4.2vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em}h2{font:600 19px/1.35 "Segoe UI",Arial,sans-serif}
+header p,.note{color:var(--mut);font-size:14px;margin-top:8px}.controls,.plans,.toolbar,.stats{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.controls{padding:18px 0}.plans{padding:0 0 15px}.controls label,.plans label{display:grid;gap:3px;color:var(--mut);font-size:13px;font-weight:600}
+select,button{font:inherit;font-size:15px;border:1px solid #91a0a1;border-radius:5px;background:#fff;color:var(--ink);padding:7px 10px;min-height:38px}
+button{cursor:pointer;font-weight:600}select:focus-visible,button:focus-visible{outline:3px solid #e09a36;outline-offset:2px}
+.toolbar{margin:15px 0;align-items:center}.primary{color:#fff;background:#105964;border-color:#105964}.board{border:1px solid var(--line);background:#fff;border-radius:8px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 15px;border-top:1px solid var(--line);padding:7px 13px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:17px;border-top:3px solid var(--c);vertical-align:middle;margin-right:4px}
+canvas{display:block;width:100%;height:375px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:10px}
+.stat{border-top:1px solid var(--line);padding:7px 0;min-width:0}.stat b,.stat span{display:block}.stat b{font-size:16px}.stat span{color:var(--mut);font-size:13px}
+#out{margin-top:16px}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:6px}a{color:var(--blue)}
+@media(max-width:700px){main{padding:18px 12px}.controls,.plans{gap:7px}select,button{padding:6px 7px}canvas{height:340px}.stats{grid-template-columns:1fr 1fr}.toolbar button{font-size:13px}.legend{font-size:11px}header p{font-size:13px}}
+</style>
+<main><header><h1>Атлас коридоров XAUUSD</h1><p>10–14 августа 2026 · 1 005 моментов решения · время UTC · цена в USD за унцию</p></header>
+<div class="controls"><label>Дата<select id="day"></select></label><label>Начало игры<select id="slot"></select></label>
+<button id="prev" aria-label="Предыдущий момент">←</button><button id="next" aria-label="Следующий момент">→</button>
+<label>Источник решения<select id="role"><option value="custom">Своя тактика</option><option value="primary">Свободная модель</option><option value="forced">Модель с обязательной заявкой</option></select></label></div>
+<div class="plans" id="plans"><label>Прошлое окно<select id="scale"><option>6 мин</option><option>12 мин</option></select></label>
+<label>Стенки<select id="angle"><option>Горизонтальные</option><option>Наклонные</option></select></label>
+<label>Сторона<select id="side"><option>Ближняя стенка</option><option>Дальняя стенка</option></select></label>
+<label>Условие входа<select id="mode"><option>Касание</option><option selected>Возврат внутрь</option></select></label>
+<label>Защита и цель<select id="risk"><option>Исходная · цель 0,50W</option><option>Быстрая · цель 0,50W</option><option>Широкая · цель 0,85W</option></select></label></div>
+<div class="board"><canvas id="chart" role="img" aria-label="История видимых цен и границы выбранной торговой зоны"></canvas>
+<div class="legend"><span><i style="--c:#315d73"></i>Линия bid</span><span><i style="--c:#84aeba"></i>Линия ask</span><span><i style="--c:#007078"></i>Границы</span><span><i style="--c:#ba5900"></i>Входной порог</span><span><i style="--c:#a23c59"></i>Стоп</span><span><i style="--c:#498046"></i>Цель</span></div></div>
+<div class="toolbar"><button class="primary" id="reveal">Раскрыть исход</button><button id="example">Найти пример с принятым переносом</button></div>
+<h2>Что известно в момент решения</h2><div id="before" class="stats"></div><p id="explain" class="note"></p>
+<div id="out" hidden><h2>Что произошло после решения</h2><div id="after" class="stats"></div><p id="paired" class="note"></p></div>
+<footer><p class="note">На графике показан последний bid и ask каждой секунды. Метки входа, выхода и переноса рассчитаны по исходным пакетам с задержкой 100 мс. Чистая сумма включает 0,20 USD/oz сверх видимого спреда. Исполнение по выставленным ценам смоделировано. Часы с разрывами имеют отдельный статус. W обозначает ширину коридора, R = max(0,20 USD/oz, 0,25W).</p></footer>
+<p id="msg" role="status">Загрузка записей рынка…</p></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), ctrl=['scale','angle','side','mode','risk'],fmt=(x,n=2)=>x===null||x===undefined?'—':Number(x).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const price=x=>fmt(x,2), money=x=>(x>0?'+':'')+fmt(x,2), tm=s=>String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0');
+let db,shown=false;const col={bid:'#315d73',ask:'#84aeba',edge:'#007078',sl:'#a23c59',tp:'#498046',zone:'#ba5900'};
+function state(){let d=db.days[el('day').selectedIndex],c=d.cases[el('slot').selectedIndex],role=el('role').value;
+let arm=role==='custom'?db.arms.findIndex(a=>a.every((v,i)=>v===el(ctrl[i]).selectedIndex)):c[role];
+let ar=arm>=0?db.arms[arm]:ctrl.map(k=>el(k).selectedIndex),z=c.z[ar[0]*2+ar[1]];return {d,c,arm,ar,z,pl:arm>=0?c.plans[arm]:null,y:arm>=0?c.out[arm]:null}}
+function reset(){shown=false;draw()}function slots(k=0){let d=db.days[el('day').selectedIndex];el('slot').innerHTML=d.cases.map(c=>'<option>'+tm(c.sec)+'</option>').join('');el('slot').selectedIndex=Math.min(k,d.cases.length-1);reset()}
+function stats(id,pairs){el(id).innerHTML=pairs.map(([name,v])=>'<div class="stat"><span>'+name+'</span><b>'+v+'</b></div>').join('')}
+function display(){let {d,c,arm,ar,z,pl,y}=state(),role=el('role').value;
+el('plans').style.display=role==='custom'?'flex':'none';el('reveal').textContent=shown?'Скрыть исход':'Раскрыть исход';el('out').hidden=!shown;
+let status=arm<0?'Ожидание':!z?'Нет допустимой зоны':pl[0]>0?'План LONG':'План SHORT';
+stats('before',[['Решение',status],['Ширина коридора',z?price(z[1]-z[0]):'—'],['Касания нижней / верхней',z?z[4]+' / '+z[5]:'—'],['Полные обороты',z?z[6]:'—'],
+['Спред в момент решения',price(c.b[0])],['Порог / возврат от порога',pl?price(pl[1])+' / '+price(pl[2]):'—'],['Исходный стоп',pl?price(pl[4]):'—'],['Цель',pl?price(pl[3]):'—']]);
+el('explain').textContent=z?'За границами провели '+fmt(z[8]*100,0)+'% последней половины окна. Индекс сжатия '+fmt(z[9])+', отношение недавней амплитуды шага к прежней '+fmt(z[10])+'.':'Для выбранной геометрии недостаточно ширины или непрерывной истории.';
+if(arm<0)el('explain').textContent='Модель сохранила капитал свободным. Вручную можно посмотреть другие планы для этого же момента.';
+if(shown){let ok=y&&y[0]===1,st=!y?'WAIT':(['Заявка истекла','Позиция закрыта','Исход неизвестен','Упущен вход','Нет геометрии'][y[0]]||'—');
+stats('after',[['Исход',st],['Чистая сумма',ok?money(y[1]):!y||y[0]!==2?'0,00':'—'],['Вход / выход',ok?price(y[7])+' / '+price(y[8]):'—'],['Удержание',ok?fmt(y[5]-y[4],1)+' с':'—'],
+['Неблагоприятный ход',ok?price(y[2]):'—'],['Отдача от пика',ok?price(y[3]):'—'],['Принятые переносы',ok?y[11].length:'—'],['Строгий / благоприятный',ok?(y[9]?'да':'нет')+' / '+(y[10]?'да':'нет'):'—']]);
+let p='';if(ok&&ar[4]!==2){let alt=ar.slice();alt[4]=1-ar[4];let j=db.arms.findIndex(a=>a.every((v,i)=>v===alt[i])),v=c.out[j];
+if(v[0]===1)p='На этом же входе исходный стоп дал '+money(ar[4]===0?y[1]:v[1])+', быстрый перенос '+money(ar[4]===1?y[1]:v[1])+' USD/oz.'}
+if(ok&&ar[4]===2)p='У широкой защиты своя дальняя цель. Её разница с исходным планом включает одновременно изменение цели и стопа.';
+el('paired').textContent=p;}}
+function draw(){if(!db)return;display();let {d,c,arm,ar,z,pl,y}=state(),canvas=el('chart'),ctx=canvas.getContext('2d');
+let w=canvas.clientWidth,h=canvas.clientHeight,ratio=window.devicePixelRatio||1;canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+let left=62,right=w-13,top=25,bot=h-33,L=-db.scales[ar[0]],R=shown?660:0,rows=[],yy=[];
+for(let sec=L;sec<=R;sec++){let i=c.sec+sec-d.left,px=d.p[i];if(px&&px[0]){rows.push([sec,px[0]/100,px[1]/100,d.segment[i]]);yy.push(px[0]/100,px[1]/100)}}
+let shape=arm<0?null:z,slope=shape?shape[2]*(shape[1]-shape[0])/(db.scales[ar[0]]/2):0;
+if(shape)yy.push(shape[0],shape[1],shape[0]+slope*L,shape[1]+slope*L);if(pl)yy.push(pl[1],pl[3],pl[4]);
+if(shown&&y&&y[0]===1)yy.push(y[7],y[8]);if(!yy.length)return;let mn=Math.min(...yy),mx=Math.max(...yy),pad=Math.max(.10,(mx-mn)*.07);mn-=pad;mx+=pad;
+let X=s=>left+(s-L)/(R-L)*(right-left),Y=v=>bot-(v-mn)/(mx-mn)*(bot-top);
+ctx.font='12px Segoe UI, Arial';ctx.fillStyle='#536675';ctx.lineWidth=1;ctx.textAlign='right';
+for(let k=0;k<5;k++){let v=mn+(mx-mn)*k/4,yl=Y(v);ctx.fillText(v.toFixed(2),left-7,yl+4);ctx.strokeStyle='#e2e7e7';ctx.beginPath();ctx.moveTo(left,yl);ctx.lineTo(right,yl);ctx.stroke()}
+ctx.textAlign='center';let step=w<550?180:120;
+for(let s=Math.ceil(L/step)*step;s<=R;s+=step){ctx.fillText((s>0?'+':'')+(s/60)+' мин',X(s),bot+20)}
+let line=(xs,ys,color,width=1,dash=[])=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();xs.forEach((s,i)=>i?ctx.lineTo(X(s),Y(ys[i])):ctx.moveTo(X(s),Y(ys[i])));ctx.stroke();ctx.setLineDash([])};
+if(shown){ctx.fillStyle='#f4f6f7';ctx.fillRect(X(0),top,right-X(0),bot-top)}
+if(shape){const ex=[L,0,R],lo=[shape[0]+slope*L,shape[0],shape[0]],hi=[shape[1]+slope*L,shape[1],shape[1]];
+ctx.fillStyle='#bfdbd533';ctx.beginPath();ex.forEach((s,i)=>i?ctx.lineTo(X(s),Y(lo[i])):ctx.moveTo(X(s),Y(lo[i])));for(let j=2;j>=0;j--)ctx.lineTo(X(ex[j]),Y(hi[j]));ctx.fill();line(ex,lo,col.edge,1.3,[5,4]);line(ex,hi,col.edge,1.3,[5,4])}
+for(let j of [2,1]){ctx.strokeStyle=j===1?col.bid:col.ask;ctx.lineWidth=j===1?1.45:1;ctx.beginPath();let prev=null;rows.forEach(r=>{if(prev&&r[0]===prev[0]+1&&r[3]===prev[3])ctx.lineTo(X(r[0]),Y(r[j]));else ctx.moveTo(X(r[0]),Y(r[j]));prev=r});ctx.stroke()}
+let edgeEnd=shown?120:0,from=shown?0:Math.max(L,-100);
+if(pl){line([from,edgeEnd],[pl[1],pl[1]],col.zone,2,[3,3]);let activeUntil=shown&&y&&y[0]===1?y[5]:edgeEnd;line([from,activeUntil],[pl[3],pl[3]],col.tp,1.5,[3,4]);
+let xs=[from],ys=[pl[4]];if(shown&&y&&y[0]===1)y[11].forEach(m=>{xs.push(m[0],m[0]);ys.push(ys[ys.length-1],m[1])});xs.push(activeUntil);ys.push(ys[ys.length-1]);line(xs,ys,col.sl,2,[4,3])}
+ctx.strokeStyle='#34434b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(0),top);ctx.lineTo(X(0),bot);ctx.stroke();ctx.fillStyle='#283943';ctx.textAlign=shown?'center':'right';ctx.fillText('Решение '+tm(c.sec),X(0),top-7);
+if(shown&&y&&y[0]===1){[[y[4],y[7],col.zone],[y[5],y[8],col.sl]].forEach(v=>{ctx.beginPath();ctx.fillStyle=v[2];ctx.arc(X(v[0]),Y(v[1]),4,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.stroke()})}}
+async function boot(){let packed=Uint8Array.from(atob('__COMPRESSED_DATA__'),c=>c.charCodeAt(0));let bytes=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));db=await new Response(bytes).json();
+el('day').innerHTML=db.days.map(x=>'<option>'+x.date+'</option>').join('');el('day').onchange=()=>slots(el('slot').selectedIndex);el('slot').onchange=reset;
+[...ctrl,'role'].forEach(k=>el(k).onchange=reset);el('prev').onclick=()=>{el('slot').selectedIndex=Math.max(0,el('slot').selectedIndex-1);reset()};el('next').onclick=()=>{el('slot').selectedIndex=Math.min(el('slot').length-1,el('slot').selectedIndex+1);reset()};
+el('reveal').onclick=()=>{shown=!shown;draw()};el('example').onclick=()=>{if(!db.example)return;let [d,i,j]=db.example;el('day').selectedIndex=d;slots(i);el('role').value='custom';db.arms[j].forEach((v,k)=>el(ctrl[k]).selectedIndex=v);shown=true;draw()};el('msg').hidden=true;slots(80);window.addEventListener('resize',draw)}
+boot().catch(e=>{el('msg').textContent='Не удалось прочитать записи. Откройте атлас в современном браузере. '+e.message});
+</script></html>

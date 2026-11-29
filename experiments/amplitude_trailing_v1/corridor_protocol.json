@@ -1,0 +1,10 @@
+{
+  "title": "Past life of horizontal, inclined and asymmetrically contracting corridors",
+  "data": "Native GC BBO conditional on archive admission, October 2025 through April 2026. Decisions every 180s from 00:15 to 20:15 UTC, four separate 720s phase accounts.",
+  "object": "For each origin fit on the older half only. Estimate a robust linear slope from medians of four nonoverlapping quarters; clamp the absolute projected drift over the formation half at 1.5 times its raw width. Boundaries use formation residual 10/90 percentiles. Later observation half assesses independent alternating visits, compression and time spent near either edge. Flat control uses same fit with zero slope. At decision freeze current absolute walls for all orders, with no extrapolation during an open position.",
+  "actions": "WAIT or one side and one corridor plan. Same action scales 180, 360, 540s. Select nearer edge, other edge or both competing OCO with the earliest confirmed trigger. An OCO tie submits neither side. Simple stop beyond frozen wall and after-cost exits matching native book. Holds 180/360/540s are separate strategies; all max 540s, entry TTL90s.",
+  "split": "December January February expanding validation, never tune using March or April. Final policy predicts from projected X only before labels are opened. Prior nine evaluation dates reported as a development exposure.",
+  "risk": "Objective includes no-fill and forbidden origin as cash and counts unresolvable attempts separately. Report absolute net and difference vs WAIT, plus same-action matched controls, fill ratio, MAE, peak-to-mark decline, daily downside, strict and favorable. Actions differ in fill status, complete-case bias reported.",
+  "costs": "0.30 USD/oz fee per round trip. 100ms to enter and exit. Secondary 250ms and 500ms scenarios re-create entries and exits from the book for sealed finalists.",
+  "candidate_space": "Predeclare mechanical return or touch, zone inset 0.10/0.25W; target 0.50/0.85/1.25W; stop 0.10/0.25W; hard or grace or trail. Cover marginal settings with a balanced finite catalog; reserve the ability to WAIT. One selected action per clock."
+}

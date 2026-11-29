@@ -1,0 +1,23 @@
+{
+  "version": "relative_episode_v1",
+  "inventory": "research_results/loser_walkforward_v2/input_v1/inventory.json",
+  "scales": {"local": 0.75, "broad": 1.5},
+  "min_reversal_usd": 0.6,
+  "counter_fraction": 0.15,
+  "max_episode_seconds": 3600,
+  "origin_every_minutes": 2,
+  "one_origin_per_episode_phase": true,
+  "origin_utc_hours": [7, 20.5],
+  "horizons_seconds": [300, 900],
+  "primary_horizon": 300,
+  "transition_fraction": 0.25,
+  "scale_bin_edges": [0.25, 0.75, 1.5],
+  "time_bin_fractions": [0.2, 0.6, 1.0],
+  "max_quote_gap_seconds": 30,
+  "loss_weights": {"joint_nll": 0.25, "transition_nll": 1.0, "depth_rps": 0.5, "extension_rps": 0.5},
+  "split": {"initial_days": 15, "validation_days": 7, "test_days": 25},
+  "model": {"max_iter": 140, "l2": 0.01, "seed": 314159},
+  "adaptation": {"history_trading_days": 2, "prior_episodes": 80, "minimum_episodes": 20},
+  "excluded_main_dates": ["2026-07-03"],
+  "scope": "Previously researched GC days. No news, no account optimization, no executable profit claim. Ordinary timezone clock templates are separate from measured behavior. MBO is global route activity, not level-local order attribution."
+}

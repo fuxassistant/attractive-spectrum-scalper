@@ -1,0 +1,22 @@
+{
+  "development_before":"2026-03-01",
+  "evaluated_before":"2026-05-01",
+  "validation_months":["2025-12","2026-01","2026-02"],
+  "policy_families":["full","mandatory_first"],
+  "candidate_methods":["value","selective"],
+  "candidate_templates":["center","far"],
+  "threshold_r":[0.0,0.20],
+  "risk_unit":"max(0.50,0.25 * frozen width) USD/oz",
+  "selection":"Rank eight learned candidates plus the passive family control on mean equal-validation-month after-cost game utility. Unresolved slots contribute banked return minus one initial R only for sensitivity/ranking. Full fallback is cash, mandatory-first fallback is first-only center. Also freeze best active learned candidate even when passive wins, as a diagnostic probe.",
+  "collector":["take_all","collect_coin","collect_sparse"],
+  "targets":["SKIP: take subsequent feasible contacts until budget or deadline","ENTER advantage: enter current then take subsequent feasible contacts minus skip","Immediate net of taking current confirmed and admitted contact"],
+  "features":"Public current bid/ask, past 120 one-second geometry and contacts, initial 12-minute geometry, current path's own paid PnL and losses. Clock-only 15-minute convention windows for Shanghai/London/New York, calculated locally with day-specific DST, are not publication or holiday-event evidence.",
+  "model":"Additive binned ridge per template and target, fixed equal-game collector weights, no unseen path target at inference. Bound only training values to +/-8R for robustness; score raw USD/oz cash outcomes. Per-world training and selection use the same budget.",
+  "ridge":18.0,
+  "clip_target_r":8.0,
+  "primary_metrics":["net USD/oz per allocated game, equally weighted days","net incremental since first-only on its own same template","5-percent game expected shortfall","liquidation drawdown, worst game"],
+  "controls":["cash","first_only","take_all","first_loss","two_losses","structural","rest_damaged_side"],
+  "sensitivity":"Hindsight exact interval optimum, positive rotation count, mandatory-first without retirement, stress with 250ms and fee .50; null worlds regenerated and trained independently. Three seeds per block support as an engineering cross-check.",
+  "decision_semantics":"SKIP permits subsequent fresh contacts. STOP_GAME is irrevocable but reserves the full original slot. A release occurs one second after actual liquidation. ENTER is exclusive and unavailable on stale visits or disabled admission. Known game DD follows actual chronological marked path. Oracle outcomes use future only after action snapshot.",
+  "future_label_audit":"Public tables contain future trade alternatives and contingent release rows. Consumer passes only current neutral market facts and own native fill ledger to the fitted actor. An alternative release clock is observable only when the client's own position terminated there."
+}

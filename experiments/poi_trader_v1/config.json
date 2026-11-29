@@ -1,0 +1,36 @@
+{
+  "version": "POI_TRADER_V1",
+  "status": "FROZEN_BEFORE_POLICY_RUN",
+  "source_study": "research_results/poi_interaction_v1/study_v1",
+  "dates": ["2026-08-24", "2026-08-25"],
+  "policy": {
+    "min_prior_visits": 3,
+    "min_previous_dwell_seconds": 10,
+    "min_recent_three_dwell_seconds": 30,
+    "max_previous_departure_age_seconds": 3600,
+    "accept_seconds": 10,
+    "reaction_ticks": 2,
+    "confirmation_seconds": 2,
+    "watch_seconds": 60,
+    "max_spread_ticks": 3,
+    "max_quote_age_seconds": 30
+  },
+  "execution": {
+    "stop_ticks": 10,
+    "take_ticks": 15,
+    "max_hold_seconds": 120,
+    "latency_ms": 100,
+    "pending_timeout_seconds": 2,
+    "max_quote_age_seconds": 30,
+    "fee_roundtrip_per_oz": 0.30,
+    "slippage_ticks_per_fill": 0,
+    "quantity_oz": 100
+  },
+  "portfolio": {"max_positions": 1, "cooldown_seconds": 30},
+  "session": {"start_utc": "07:00", "last_signal_utc": "20:27", "end_utc": "20:30"},
+  "random_seeds": 99,
+  "controls": ["same_signals_always_long", "same_signals_always_short", "same_signals_reverse", "same_signals_stable_coin_99", "qualified_contact_immediate_fade", "all_contacts_immediate_fade", "same_reaction_without_place_quality", "WAIT"],
+  "selection": "No winner selection or parameter tuning. Example set stratified by observable decision reason/tactic and identity hash, never trade profit. Matched-direction trial comparisons use common decisions; sequential accounts have endogenous differing occupancy.",
+  "scene_count": 12,
+  "scope": "Two previously researched UTC dates, fixed mechanism and thresholds, no training or tuning. Clean BID diagnostics and separate delayed BBO cost scenario. No depth, impact or broker execution claim."
+}

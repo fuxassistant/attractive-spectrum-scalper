@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC · часы рынка</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1050px;padding:24px;color:#24323a;background:#f6f6f2;font:15px/1.5 "Segoe UI",Arial,sans-serif}h1,h2{line-height:1.2}h1{font-size:30px}h2{font-size:19px}section{padding:16px 20px;margin:14px 0;background:white;border:1px solid #d8e0df;border-radius:7px}nav{display:flex;gap:16px;flex-wrap:wrap}select{font:inherit;margin-left:5px;padding:4px;max-width:100%}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{text-align:left;padding:5px;border-bottom:1px solid #dce3e2}canvas{width:100%;height:220px}.scroll{overflow:auto}small{color:#4f6266}img{max-width:100%;height:auto}summary{cursor:pointer;font-weight:600}@media(max-width:650px){body{padding:10px}section{padding:12px}th,td{font-size:12px;padding:4px}nav{gap:5px}}
+</style>
+<h1>Часы рынка GC</h1>
+<nav><label>Ориентир <select id="clock"></select></label><label>Период <select id="part"><option value="test">Проверка · 35 дат</option><option value="fit">Обучение · 62 даты</option><option value="july">Июль · 21 дата</option><option value="all">Все 118 дат</option></select></label></nav>
+<section><h2>Достижимость 8 USD/oz за пять минут</h2><canvas id="chart" aria-label="Частота достижения 8 долларов и местный фон"></canvas><small>Зелёная линия — частота достижения хотя бы в одну сторону по исполнимым ценам. Пунктир — фон за 20–30 минут до и после ориентира в тот же день. По горизонтали — начало пятиминутки. Время в списке ориентиров местное для площадки.</small></section>
+<section><h2>Что меняется вокруг ориентира</h2><div id="numbers" class="scroll"></div><small>Застой — весь диапазон midpoint не шире 2 USD/oz. Двусторонняя торговля — обе стороны дали +2, а итоговый сдвиг не превысил четверти диапазона. В скобках приведён местный фон на тех же датах.</small></section>
+<section><h2>Сколько движения остаётся к моменту входа</h2><div id="delay" class="scroll"></div><small>Каждая строка начинает отсчёт от исполнимой цены нового входа. Первый срок всегда заканчивается через пять минут от ориентира. Второй даёт полные пять минут от нового входа. Для обеих долей взяты одни и те же даты с непрерывными котировками.</small></section>
+<section id="earlier-section" hidden><h2>Перенос на октябрь 2025 – март 2026</h2><div id="earlier" class="scroll"></div><small>Отдельный период GC до обучения и выбора порогов. В каждой строке все пять интервалов имеют непрерывные котировки в одни и те же даты. Фон — среднее двух пятиминуток со сдвигом ±25 минут.</small></section>
+<section><h2>Судьба предыдущего хода</h2><div id="direction" class="scroll"></div><small>Выраженный предыдущий ход прошёл от 1 USD и покрыл не менее половины диапазона. Дуэль решена, если одна сторона достигла +4 до −2 за следующие 15 минут. Последняя колонка даёт точный биномиальный интервал отдельной доли.</small></section>
+<section><h2>Исполнимые сделки у часов</h2><div id="trades" class="scroll"></div><small>Тейк +4, стоп −2, таймер 15 минут, вход и выход с задержкой 100 мс. Суммы в USD/oz по известным исполнениям. Зеркало меняет сторону на тех же сигналах. На редких релизах учитывайте число наблюдений.</small></section>
+<details><summary>Общая карта проверочного периода</summary><img src="regimes.png" alt="Размах цены по минутам относительно ориентира"><p>Столбец +10 у COMEX 08:20 совпадает с 08:30 Нью-Йорка. Время релизов и ближайший соседний ориентир могут влиять на одну и ту же пятиминутку.</p></details>
+<script>
+const labels=__LABELS__,data=__DATA__, el=id=>document.getElementById(id);
+const pct=x=>x==null?'—':(100*x).toFixed(1)+'%', num=x=>x==null?'—':x.toFixed(2);
+for(const [k,n] of Object.entries(labels))el('clock').add(new Option(n,k));el('clock').value='SGE_open';
+const at=(src)=>data[src].filter(r=>r.part===el('part').value&&r.clock===el('clock').value);
+const table=(headers,rows)=>rows.length?'<table><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</table>':'В этом периоде нет подходящих наблюдений.';
+const intervals=k=>k===0?'0…+5':k===-5?'−5…0':'+5…+10';
+function plot(z){const c=el('chart'),b=c.getBoundingClientRect(),d=devicePixelRatio||1,w=b.width,h=b.height;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
+const x=k=>40+(k+30)/60*(w-55),y=v=>h-28-v*(h-48);g.font='12px Segoe UI';g.fillStyle='#384950';g.textAlign='right';
+for(const a of [0,.25,.5,.75,1]){g.strokeStyle='#dce2e1';g.beginPath();g.moveTo(x(-30),y(a));g.lineTo(x(30),y(a));g.stroke();g.fillText((100*a)+'%',36,y(a)+4)}
+g.textAlign='center';for(const a of [-30,-15,0,15,30])g.fillText(String(a),x(a),h-5);
+g.fillStyle='#dde9e782';g.fillRect(x(0),y(1),x(5)-x(0),y(0)-y(1));
+for(const [k,col,dash] of [['big8_control','#ad8247',[5,4]],['big8','#246a70',[]]]){g.strokeStyle=col;g.lineWidth=2;g.setLineDash(dash);g.beginPath();let on=false;
+for(const r of z){if(r[k]==null){on=false;continue}if(on)g.lineTo(x(r.offset),y(r[k]));else g.moveTo(x(r.offset),y(r[k]));on=true}g.stroke();g.setLineDash([])}}
+function draw(){const z=at('timeline').sort((a,b)=>a.offset-b.offset);plot(z);
+el('numbers').innerHTML=table(['Окно, мин','Дат для размаха / +8','Размах, USD/oz','Есть +8','Застой','Двустороннее'],z.filter(r=>[-5,0,5].includes(r.offset)).map(r=>[intervals(r.offset),r.range_n+' / '+r.big8_n,num(r.range)+' ('+num(r.range_control)+')',pct(r.big8)+' ('+pct(r.big8_control)+')',pct(r.flat2)+' ('+pct(r.flat2_control)+')',pct(r.chop)]));
+el('delay').innerHTML=table(['Вход через, сек','Дат','+8 до конца исходной пятиминутки','+8 за новые пять минут'],at('delay').filter(r=>r.delay_s>=0&&r.n_paired>0).sort((a,b)=>a.delay_s-b.delay_s).map(r=>[r.delay_s,r.n_paired,pct(r.remaining5_paired),pct(r.rolling5_paired)]));
+const earlier=data.earlier.filter(r=>r.clock===el('clock').value);el('earlier-section').hidden=!earlier.length;
+el('earlier').innerHTML=table(['Мера','Дат','−5…0','0…+5','+5…+10','Фон'],earlier.map(r=>{const format=r.metric==='range'?num:pct;return [({range:'Размах, USD/oz',big8:'Есть +8',flat2:'Застой'})[r.metric],r.paired_days,...[r.pre,r.post,r.next5,r.control].map(format)]}));
+el('direction').innerHTML=table(['Решение, мин','Путей','С выраженным ходом','Выиграл прежний ход / дуэлей','Частота','95%'],at('dirs').map(r=>[r.offset,r.observed,r.established,r.wins+' / '+r.duels,pct(r.accuracy),pct(r.exact_lo)+' … '+pct(r.exact_hi)]));
+const rn={pretrend:'По ходу последних пяти минут',first_break:'Первый выход за границу',state5:'Проход / возврат на пятой минуте'};
+el('trades').innerHTML=table(['Условие','Сигналы','Исход неизвестен','По правилу','Зеркало','Без двух лучших'],at('cash').filter(r=>r.shift===0).map(r=>[rn[r.rule],r.n,r.unknown,num(r.net),num(r.mirror_net),num(r.without_best2)]))}
+el('part').onchange=draw;el('clock').onchange=draw;window.addEventListener('resize',draw);draw();
+</script></html>

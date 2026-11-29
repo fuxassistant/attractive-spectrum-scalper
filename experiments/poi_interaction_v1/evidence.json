@@ -1,0 +1,1240 @@
+{
+  "status": "VERIFIED_DESCRIPTIVE_ONLY",
+  "verified_utc": "2026-11-06T22:13:05.504230+00:00",
+  "study": "D:\\scalper-mini\\attractive-spectrum-scalper\\research_results\\poi_interaction_v1\\study_v1",
+  "study_manifest_sha256": "b40e289407d51d8d29cfcf290d29b5ca062f8e21d167d0a2cbe4306eab2f63cf",
+  "protocol_sha256": "e18ede5950f092603c29caa0f5ce3a76faf9dbc5d51199fbf491fd3abc16f217",
+  "artifact_hashes_checked": 56,
+  "unique_artifact_paths_checked": 56,
+  "unmanifested_files": [],
+  "catalog_hash_verified": "44ff733f32e90c49f17ed1d86823d83f7dcd5d1d063585f5a4aa794d54d62fc0",
+  "pre_challenge_catalog_sha256": "926dde8b6287e44f6192e38900b140701f798b3d4ebc9cfa21ff64f0bb80335a",
+  "x_schema": {
+    "rows": 3434,
+    "columns": [
+      "absence_seconds",
+      "admitted",
+      "approach_path_per_oz",
+      "approach_seconds",
+      "approach_side",
+      "approach_start_ns",
+      "date",
+      "episode_id",
+      "epoch",
+      "origin_bid_nano",
+      "origin_id",
+      "origin_index",
+      "poi_available_ns",
+      "poi_id",
+      "position_in_zone",
+      "previous_arrival_ns",
+      "previous_departure_ns",
+      "previous_departure_price_nano",
+      "previous_duration_seconds",
+      "previous_dwell_seconds",
+      "prior_visits",
+      "prior_visits_json",
+      "reason",
+      "source_ordinal",
+      "spread_per_oz",
+      "support_segment_id",
+      "t_ns",
+      "zone_high_nano",
+      "zone_low_nano"
+    ],
+    "completed_history_records": 10194,
+    "current_episode_future_columns_allowed": false
+  },
+  "native_sources": [
+    {
+      "date": "2026-08-24",
+      "quotes": 7174998,
+      "source": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\derived\\full_mbo_v1\\market\\member_029\\capture_039000\\quotes.parquet",
+      "sha256": "ebe9c02c85b89c5a88efc21c3d478099ddbc54c1b50e3ad15bbf4880803c1528"
+    },
+    {
+      "date": "2026-08-25",
+      "quotes": 6239087,
+      "source": "D:\\scalper-mini\\attractive-spectrum-scalper\\data\\derived\\full_mbo_v1\\market\\member_030\\capture_040000\\quotes.parquet",
+      "sha256": "06b8c029938631cfd1e811bf0fef266e5fccf442259a946dd63012380cf3d395"
+    }
+  ],
+  "exact_native_prefix_checks": [
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4708000000000:1787554831235358862:3650351",
+      "source_rows": 2530078,
+      "source_ordinal": 3650351,
+      "all_x_fields_equal": true
+    },
+    {
+      "date": "2026-08-24",
+      "origin_id": "2026-08-24:39001000001:4714000000000:1787579100575440068:6986253",
+      "source_rows": 4587766,
+      "source_ordinal": 6986253,
+      "all_x_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4695000000000:1787641286013365279:3074147",
+      "source_rows": 1997642,
+      "source_ordinal": 3074147,
+      "all_x_fields_equal": true
+    },
+    {
+      "date": "2026-08-25",
+      "origin_id": "2026-08-25:40001000001:4670000000000:1787665183302304906:5675568",
+      "source_rows": 3698542,
+      "source_ordinal": 5675568,
+      "all_x_fields_equal": true
+    }
+  ],
+  "descriptive": {
+    "total": 3434,
+    "first_label_counts": {
+      "ACCEPT_IN": 1132,
+      "PASS": 836,
+      "REJECT": 1466
+    },
+    "by_first_label": {
+      "ACCEPT_IN": {
+        "count": 1132,
+        "first_time_seconds": {
+          "p25": 12.5837851635,
+          "median": 22.446460438,
+          "p75": 44.246018206
+        }
+      },
+      "PASS": {
+        "count": 836,
+        "first_time_seconds": {
+          "p25": 16.82383582,
+          "median": 30.6726122645,
+          "p75": 51.260668552750005
+        }
+      },
+      "REJECT": {
+        "count": 1466,
+        "first_time_seconds": {
+          "p25": 12.678694287999999,
+          "median": 23.184016585000002,
+          "p75": 44.95459357775
+        }
+      }
+    },
+    "first_event_cdf": [
+      {
+        "seconds": 10,
+        "comparison": "<=",
+        "resolved_count": 477,
+        "denominator": 3434,
+        "fraction": 0.13890506697728597
+      },
+      {
+        "seconds": 30,
+        "comparison": "<=",
+        "resolved_count": 1999,
+        "denominator": 3434,
+        "fraction": 0.5821199767035528
+      },
+      {
+        "seconds": 60,
+        "comparison": "<=",
+        "resolved_count": 2901,
+        "denominator": 3434,
+        "fraction": 0.8447874199184624
+      },
+      {
+        "seconds": 120,
+        "comparison": "<=",
+        "resolved_count": 3361,
+        "denominator": 3434,
+        "fraction": 0.9787419918462434
+      },
+      {
+        "seconds": 300,
+        "comparison": "<",
+        "resolved_count": 3434,
+        "denominator": 3434,
+        "fraction": 1.0
+      }
+    ],
+    "previous_visit_dwell_seconds": {
+      "mean": 26.71236477575393,
+      "median": 12.43186514,
+      "minimum": 3.2274e-05,
+      "zero_count": 0,
+      "below_point_one_count": 239,
+      "denominator": 3434
+    },
+    "accept_inside_later": {
+      "denominator": 1132,
+      "pass_count": 619,
+      "reject_count": 646,
+      "both": 210,
+      "neither": 77,
+      "note": "Later within the same frozen horizon; pass/reject counts overlap."
+    },
+    "structural_vs_absolute_residual": [
+      {
+        "structural": "ACCEPT_IN",
+        "residual": "DOWN",
+        "count": 530
+      },
+      {
+        "structural": "ACCEPT_IN",
+        "residual": "NONE",
+        "count": 2
+      },
+      {
+        "structural": "ACCEPT_IN",
+        "residual": "UP",
+        "count": 600
+      },
+      {
+        "structural": "PASS",
+        "residual": "DOWN",
+        "count": 422
+      },
+      {
+        "structural": "PASS",
+        "residual": "UP",
+        "count": 414
+      },
+      {
+        "structural": "REJECT",
+        "residual": "DOWN",
+        "count": 758
+      },
+      {
+        "structural": "REJECT",
+        "residual": "UP",
+        "count": 708
+      }
+    ],
+    "structural_vs_relative_residual": [
+      {
+        "structural": "ACCEPT_IN",
+        "residual_relation": "NONE",
+        "count": 2
+      },
+      {
+        "structural": "ACCEPT_IN",
+        "residual_relation": "THROUGH_POI",
+        "count": 787
+      },
+      {
+        "structural": "ACCEPT_IN",
+        "residual_relation": "TOWARD_APPROACH_SIDE",
+        "count": 343
+      },
+      {
+        "structural": "PASS",
+        "residual_relation": "THROUGH_POI",
+        "count": 690
+      },
+      {
+        "structural": "PASS",
+        "residual_relation": "TOWARD_APPROACH_SIDE",
+        "count": 146
+      },
+      {
+        "structural": "REJECT",
+        "residual_relation": "THROUGH_POI",
+        "count": 294
+      },
+      {
+        "structural": "REJECT",
+        "residual_relation": "TOWARD_APPROACH_SIDE",
+        "count": 1172
+      }
+    ],
+    "interpretation": "Descriptive conditional frequencies on exposed dates. Different boundaries and confirmation rules; not model accuracy, calibrated probabilities or trading edge."
+  },
+  "scenes": [
+    {
+      "id": "poi_2026-08-24_06",
+      "synthetic": false,
+      "origin_id": "2026-08-24:39001000001:4692000000000:1787558940131266571:4146016",
+      "approach_side": 1,
+      "position_in_zone": 0.8,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 66.613167905,
+      "residual_label": "UP",
+      "residual_seconds": 42.766601475,
+      "later_pass": false,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 3.4,
+      "full_path_down_usd_oz": 1.8,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 63.613167905,
+          "confirm_seconds": 66.613167905
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 74.865521136,
+          "confirm_seconds": 77.865521136
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 278.559089487,
+          "confirm_seconds": 281.559089487
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-24_02",
+      "synthetic": false,
+      "origin_id": "2026-08-24:39001000001:4697000000000:1787562240851433112:4462182",
+      "approach_side": -1,
+      "position_in_zone": 0.0,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 16.678497233,
+      "residual_label": "DOWN",
+      "residual_seconds": 3.262136261,
+      "later_pass": true,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 3.3,
+      "full_path_down_usd_oz": 1.5,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 13.678497233,
+          "confirm_seconds": 16.678497233
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 46.595728935,
+          "confirm_seconds": 56.595728935
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 110.611182876,
+          "confirm_seconds": 120.611182876
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 131.764209065,
+          "confirm_seconds": 134.764209065
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 138.203154414,
+          "confirm_seconds": 141.203154414
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 162.429967394,
+          "confirm_seconds": 165.429967394
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 169.739556724,
+          "confirm_seconds": 172.739556724
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 180.526300737,
+          "confirm_seconds": 183.526300737
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 199.87560452,
+          "confirm_seconds": 202.87560452
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 224.142350006,
+          "confirm_seconds": 234.142350006
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 286.270777443,
+          "confirm_seconds": 289.270777443
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-24_04",
+      "synthetic": false,
+      "origin_id": "2026-08-24:39001000001:4703000000000:1787568064964703655:4919096",
+      "approach_side": 1,
+      "position_in_zone": 0.9,
+      "first_label": "ACCEPT_IN",
+      "observed_first": "ACCEPT_IN",
+      "first_seconds": 55.474578138,
+      "residual_label": "UP",
+      "residual_seconds": 9.874412057,
+      "later_pass": true,
+      "later_reject": false,
+      "first_accept_then_pass": true,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 1.5,
+      "full_path_down_usd_oz": 3.1,
+      "shadow_transitions": [
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 45.474578138,
+          "confirm_seconds": 55.474578138
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 90.231711316,
+          "confirm_seconds": 93.231711316
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 125.077223412,
+          "confirm_seconds": 128.077223412
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 145.773822423,
+          "confirm_seconds": 148.773822423
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 175.771672045,
+          "confirm_seconds": 178.771672045
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 240.398358869,
+          "confirm_seconds": 243.398358869
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 261.949898386,
+          "confirm_seconds": 264.949898386
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-24_05",
+      "synthetic": false,
+      "origin_id": "2026-08-24:39001000001:4715000000000:1787573689593202927:5787437",
+      "approach_side": 1,
+      "position_in_zone": 0.9,
+      "first_label": "PASS",
+      "observed_first": "PASS",
+      "first_seconds": 17.179441876,
+      "residual_label": "DOWN",
+      "residual_seconds": 9.1968068,
+      "later_pass": true,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.3,
+      "full_path_down_usd_oz": 6.7,
+      "shadow_transitions": [
+        {
+          "event": "PASS",
+          "onset_seconds": 14.179441876,
+          "confirm_seconds": 17.179441876
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 58.140089523,
+          "confirm_seconds": 61.140089523
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 104.270003189,
+          "confirm_seconds": 107.270003189
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 142.970753394,
+          "confirm_seconds": 145.970753394
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 179.951528345,
+          "confirm_seconds": 182.951528345
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 187.621493676,
+          "confirm_seconds": 190.621493676
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 193.91214506,
+          "confirm_seconds": 196.91214506
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 209.709020087,
+          "confirm_seconds": 212.709020087
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-24_03",
+      "synthetic": false,
+      "origin_id": "2026-08-24:39001000001:4736000000000:1787578476065070986:6702059",
+      "approach_side": -1,
+      "position_in_zone": 0.0,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 122.262566461,
+      "residual_label": "UP",
+      "residual_seconds": 7.90913966,
+      "later_pass": false,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 2.3,
+      "full_path_down_usd_oz": 12.0,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 119.262566461,
+          "confirm_seconds": 122.262566461
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 146.338256722,
+          "confirm_seconds": 149.338256722
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-24_01",
+      "synthetic": false,
+      "origin_id": "2026-08-24:39001000001:4725000000000:1787579760402805008:7252513",
+      "approach_side": -1,
+      "position_in_zone": 0.0,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 19.499219904,
+      "residual_label": "DOWN",
+      "residual_seconds": 6.498919705,
+      "later_pass": false,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.8,
+      "full_path_down_usd_oz": 9.0,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 16.499219904,
+          "confirm_seconds": 19.499219904
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 45.311442327,
+          "confirm_seconds": 55.311442327
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 58.20229887,
+          "confirm_seconds": 61.20229887
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 85.952677308,
+          "confirm_seconds": 88.952677308
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-25_06",
+      "synthetic": false,
+      "origin_id": "2026-08-25:40001000001:4681000000000:1787648423406152727:3726198",
+      "approach_side": 1,
+      "position_in_zone": 0.9,
+      "first_label": "ACCEPT_IN",
+      "observed_first": "ACCEPT_IN",
+      "first_seconds": 25.27760993,
+      "residual_label": "UP",
+      "residual_seconds": 47.060686743,
+      "later_pass": false,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": true,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 2.3,
+      "full_path_down_usd_oz": 1.7,
+      "shadow_transitions": [
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 15.27760993,
+          "confirm_seconds": 25.27760993
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 63.790692229,
+          "confirm_seconds": 66.790692229
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 70.803386084,
+          "confirm_seconds": 73.803386084
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 79.975196549,
+          "confirm_seconds": 82.975196549
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 122.067558475,
+          "confirm_seconds": 125.067558475
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 181.442469928,
+          "confirm_seconds": 191.442469928
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 204.931703592,
+          "confirm_seconds": 214.931703592
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 257.896095943,
+          "confirm_seconds": 260.896095943
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-25_01",
+      "synthetic": false,
+      "origin_id": "2026-08-25:40001000001:4686000000000:1787650412892700876:3874320",
+      "approach_side": -1,
+      "position_in_zone": 0.0,
+      "first_label": "ACCEPT_IN",
+      "observed_first": "ACCEPT_IN",
+      "first_seconds": 10.0,
+      "residual_label": "DOWN",
+      "residual_seconds": 29.975256933,
+      "later_pass": true,
+      "later_reject": false,
+      "first_accept_then_pass": true,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 9.0,
+      "full_path_down_usd_oz": 1.4,
+      "shadow_transitions": [
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 0.0,
+          "confirm_seconds": 10.0
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 35.089176076,
+          "confirm_seconds": 38.089176076
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-25_04",
+      "synthetic": false,
+      "origin_id": "2026-08-25:40001000001:4695000000000:1787655442316721843:4320933",
+      "approach_side": 1,
+      "position_in_zone": 0.9,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 12.12674078,
+      "residual_label": "UP",
+      "residual_seconds": 4.628143167,
+      "later_pass": true,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 1.3,
+      "full_path_down_usd_oz": 2.8,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 9.12674078,
+          "confirm_seconds": 12.12674078
+        },
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 90.259709347,
+          "confirm_seconds": 100.259709347
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 200.435176329,
+          "confirm_seconds": 203.435176329
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 222.647841709,
+          "confirm_seconds": 225.647841709
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 233.011579607,
+          "confirm_seconds": 236.011579607
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-25_05",
+      "synthetic": false,
+      "origin_id": "2026-08-25:40001000001:4674000000000:1787664910341461593:5586950",
+      "approach_side": 1,
+      "position_in_zone": 0.8,
+      "first_label": "PASS",
+      "observed_first": "PASS",
+      "first_seconds": 42.260253614,
+      "residual_label": "DOWN",
+      "residual_seconds": 25.341700821,
+      "later_pass": true,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.6,
+      "full_path_down_usd_oz": 10.6,
+      "shadow_transitions": [
+        {
+          "event": "PASS",
+          "onset_seconds": 39.260253614,
+          "confirm_seconds": 42.260253614
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 56.371537618,
+          "confirm_seconds": 59.371537618
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 256.137546138,
+          "confirm_seconds": 259.137546138
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 267.068843608,
+          "confirm_seconds": 270.068843608
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-25_02",
+      "synthetic": false,
+      "origin_id": "2026-08-25:40001000001:4685000000000:1787668412755815648:6616819",
+      "approach_side": -1,
+      "position_in_zone": 0.1,
+      "first_label": "PASS",
+      "observed_first": "PASS",
+      "first_seconds": 127.462329759,
+      "residual_label": "UP",
+      "residual_seconds": 8.776633422,
+      "later_pass": true,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 5.8,
+      "full_path_down_usd_oz": 0.8,
+      "shadow_transitions": [
+        {
+          "event": "PASS",
+          "onset_seconds": 124.462329759,
+          "confirm_seconds": 127.462329759
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 152.481233606,
+          "confirm_seconds": 155.481233606
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 165.043375527,
+          "confirm_seconds": 168.043375527
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 176.330398916,
+          "confirm_seconds": 179.330398916
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 187.208796382,
+          "confirm_seconds": 190.208796382
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 210.508582503,
+          "confirm_seconds": 213.508582503
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 235.527634987,
+          "confirm_seconds": 238.527634987
+        },
+        {
+          "event": "PASS",
+          "onset_seconds": 244.250396255,
+          "confirm_seconds": 247.250396255
+        }
+      ]
+    },
+    {
+      "id": "poi_2026-08-25_03",
+      "synthetic": false,
+      "origin_id": "2026-08-25:40001000001:4710000000000:1787673604466021783:7703837",
+      "approach_side": -1,
+      "position_in_zone": 0.0,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 14.666777216,
+      "residual_label": "DOWN",
+      "residual_seconds": 6.447055568,
+      "later_pass": false,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.1,
+      "full_path_down_usd_oz": 5.8,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 11.666777216,
+          "confirm_seconds": 14.666777216
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 70.607322688,
+          "confirm_seconds": 73.607322688
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 74.733575392,
+          "confirm_seconds": 77.733575392
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 107.421152505,
+          "confirm_seconds": 110.421152505
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 154.109592743,
+          "confirm_seconds": 157.109592743
+        }
+      ]
+    },
+    {
+      "id": "control_01",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "REJECT",
+      "observed_first": "REJECT",
+      "first_seconds": 6.0,
+      "residual_label": "UP",
+      "residual_seconds": 1.0,
+      "later_pass": false,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 1.7,
+      "full_path_down_usd_oz": 0.0,
+      "shadow_transitions": [
+        {
+          "event": "REJECT",
+          "onset_seconds": 3.0,
+          "confirm_seconds": 6.0
+        }
+      ]
+    },
+    {
+      "id": "control_02",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "PASS",
+      "observed_first": "PASS",
+      "first_seconds": 6.0,
+      "residual_label": "DOWN",
+      "residual_seconds": 1.0,
+      "later_pass": false,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.0,
+      "full_path_down_usd_oz": 1.7,
+      "shadow_transitions": [
+        {
+          "event": "PASS",
+          "onset_seconds": 3.0,
+          "confirm_seconds": 6.0
+        }
+      ]
+    },
+    {
+      "id": "control_03",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "ACCEPT_IN",
+      "observed_first": "ACCEPT_IN",
+      "first_seconds": 10.0,
+      "residual_label": "UP",
+      "residual_seconds": 20.0,
+      "later_pass": false,
+      "later_reject": true,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": true,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 1.7,
+      "full_path_down_usd_oz": 0.0,
+      "shadow_transitions": [
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 0.0,
+          "confirm_seconds": 10.0
+        },
+        {
+          "event": "REJECT",
+          "onset_seconds": 20.0,
+          "confirm_seconds": 23.0
+        }
+      ]
+    },
+    {
+      "id": "control_04",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "NONE",
+      "observed_first": "NONE",
+      "first_seconds": 300.0,
+      "residual_label": "NONE",
+      "residual_seconds": 300.0,
+      "later_pass": false,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.7,
+      "full_path_down_usd_oz": 0.7,
+      "shadow_transitions": []
+    },
+    {
+      "id": "control_05",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "UNKNOWN",
+      "observed_first": "UNKNOWN",
+      "first_seconds": null,
+      "residual_label": "UNKNOWN",
+      "residual_seconds": null,
+      "later_pass": false,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": false,
+      "censor_reason": "INVALID_QUOTE",
+      "full_path_up_usd_oz": null,
+      "full_path_down_usd_oz": null,
+      "shadow_transitions": []
+    },
+    {
+      "id": "control_06",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "UNKNOWN",
+      "observed_first": "ACCEPT_IN",
+      "first_seconds": 10.0,
+      "residual_label": "UNKNOWN",
+      "residual_seconds": null,
+      "later_pass": false,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": false,
+      "censor_reason": "INVALID_QUOTE",
+      "full_path_up_usd_oz": null,
+      "full_path_down_usd_oz": null,
+      "shadow_transitions": [
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 0.0,
+          "confirm_seconds": 10.0
+        }
+      ]
+    },
+    {
+      "id": "control_07",
+      "synthetic": true,
+      "origin_id": "2026-08-24:1:100000000000:1787554860000000000:30",
+      "approach_side": 1,
+      "position_in_zone": 0.5,
+      "first_label": "ACCEPT_IN",
+      "observed_first": "ACCEPT_IN",
+      "first_seconds": 11.0,
+      "residual_label": "DOWN",
+      "residual_seconds": 0.0,
+      "later_pass": false,
+      "later_reject": false,
+      "first_accept_then_pass": false,
+      "first_accept_then_reject": false,
+      "full_horizon_known": true,
+      "censor_reason": null,
+      "full_path_up_usd_oz": 0.0,
+      "full_path_down_usd_oz": 1.7,
+      "shadow_transitions": [
+        {
+          "event": "ACCEPT_IN",
+          "onset_seconds": 1.0,
+          "confirm_seconds": 11.0
+        }
+      ]
+    }
+  ],
+  "source_code_sha256": {
+    "experiments/poi_interaction_v1/__init__.py": "6484fff40c2814b999a8a1d7ec1bfa1f10304eeb3d9edfff450bbb2772919aeb",
+    "experiments/poi_interaction_v1/challenges.py": "9c63cac6b63263d2218762a64a3dc353fafb0df34131b6fa85dab44c034d2856",
+    "experiments/poi_interaction_v1/config.json": "0eaaedfb9ca00d3b077ca203b0720d768530f521aa5c453f9273f31dce5219a2",
+    "experiments/poi_interaction_v1/game.py": "22ff2e7be19705d447804768e8384a068397d18eaa590d44ac50df7a485d3c8a",
+    "experiments/poi_interaction_v1/plot_jump_control.py": "7fd685f0466b7f4a017a82a310b44c5a199f9881b8c970569813b55d74b81563",
+    "experiments/poi_interaction_v1/prepare.py": "372602427d4be9282d68ca1b49c047afa14eb6578d0e1cd77bddf50152915cbc",
+    "experiments/poi_interaction_v1/server.py": "a20137f3005d7b4de472633fea27f804c1c253d800bf62d96a34f3f3fb7433a4",
+    "experiments/poi_interaction_v1/static/app.css": "1c96995e820b9424fa0d2aeab3821faf675bf79f906ac76c74d364e8d38e9205",
+    "experiments/poi_interaction_v1/static/app.js": "776ccddf5393587cfc902da55dc22f95d8466749ad4d1203f5b7490d09e41aab",
+    "experiments/poi_interaction_v1/static/index.html": "9e87e5f309cd6ec0adb03a1a2f939acde5f723fb14344882d1cef02f60f1f179",
+    "experiments/poi_interaction_v1/targets.py": "dbd7a8f48c223f2eb463de927c3fc4e9ff3651eed334b89f7b43227af145c908",
+    "experiments/poi_interaction_v1/verify.py": "19447d429dc23fef292743c00bf8b5702af03573571e8f0e8083119bd8aee0c8",
+    "experiments/zone_episode_lab/episodes.py": "b2e5423b6158f7f258a4ae2089d52285207c2b9d08eadbf9a6c784e79a717e3c"
+  },
+  "boundaries": [
+    "No model or learning run.",
+    "Native counts exclude seven constructed controls.",
+    "Previously researched dates; no untouched holdout.",
+    "Native support admission does not reuse prior feature entry_allowed certification.",
+    "Four exact native prefixes test all X fields; this is not exhaustive prefix testing.",
+    "Later PASS/REJECT after ACCEPT_IN are overlapping future path descriptions, not profits."
+  ],
+  "verification_receipt_sha256": "a1837ca3fb9c50fa0a6d3d3a0281b52a49da0ab4c760552d77a3d9633b99ae4f",
+  "runtime_scene_checks": [
+    {
+      "scene_id": "poi_2026-08-24_06",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-24_02",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-24_04",
+      "label": "ACCEPT_IN",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-24_05",
+      "label": "PASS",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-24_03",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-24_01",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-25_06",
+      "label": "ACCEPT_IN",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-25_01",
+      "label": "ACCEPT_IN",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-25_04",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-25_05",
+      "label": "PASS",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-25_02",
+      "label": "PASS",
+      "loss_available": true
+    },
+    {
+      "scene_id": "poi_2026-08-25_03",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "control_01",
+      "label": "REJECT",
+      "loss_available": true
+    },
+    {
+      "scene_id": "control_02",
+      "label": "PASS",
+      "loss_available": true
+    },
+    {
+      "scene_id": "control_03",
+      "label": "ACCEPT_IN",
+      "loss_available": true
+    },
+    {
+      "scene_id": "control_04",
+      "label": "NONE",
+      "loss_available": true
+    },
+    {
+      "scene_id": "control_05",
+      "label": "UNKNOWN",
+      "loss_available": false
+    },
+    {
+      "scene_id": "control_06",
+      "label": "UNKNOWN",
+      "loss_available": false
+    },
+    {
+      "scene_id": "control_07",
+      "label": "ACCEPT_IN",
+      "loss_available": true
+    }
+  ],
+  "tests": {
+    "passed": 86,
+    "failed": 0,
+    "scope": "Six selected test modules; not the full repository suite",
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_poi_interaction_admission.py tests/test_poi_interaction_game.py tests/test_poi_interaction_targets.py tests/test_poi_ledger_basis.py tests/test_zone_episodes.py tests/test_zone_candidates.py -q --basetemp=.tmp/pytest-poi-final"
+  },
+  "visual_review": {
+    "report": "docs/research/poi_interaction_review_20261106.md",
+    "manually_inspected_native": [
+      "poi_2026-08-24_06",
+      "poi_2026-08-24_05",
+      "poi_2026-08-25_01",
+      "poi_2026-08-25_06"
+    ],
+    "manually_inspected_controls": [
+      "control_04",
+      "control_05",
+      "control_06",
+      "control_07"
+    ],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "mobile_document_scroll_width": 375,
+    "mobile_document_client_width": 375,
+    "console_errors_observed": [],
+    "screenshots": {
+      "research_results/poi_interaction_v1/visual_review/01_native_blind.jpg": "2068c8ae0a1eca113c96a1a28a40945d1108ba1ac0f1fa6bcfca187d2850bfdb",
+      "research_results/poi_interaction_v1/visual_review/02_native_reject_loss.jpg": "081b6070fb2f193babdba155934afff5e381b4d33d54903b4051656f490a91c5",
+      "research_results/poi_interaction_v1/visual_review/03_acceptance_early.jpg": "5c46ca8a4fe41e10edec3f55d84cfb89ec5f9726ca8a04faf63af16a2f0c856c",
+      "research_results/poi_interaction_v1/visual_review/04_native_accept_then_pass.jpg": "531ced0bcb66e7133adfc5b6863d4da8c4f27e6aae667132f588dc09558805b2",
+      "research_results/poi_interaction_v1/visual_review/05_gap_recovered.jpg": "3d42705c499efd19276267471f34d234b26195eb3d354aaed6c08f1c916f7a7e",
+      "research_results/poi_interaction_v1/visual_review/06_same_ns_after.jpg": "b290b35b47e62c02fb93761c24901262d64590add75b5a22291f7354178a2b77",
+      "research_results/poi_interaction_v1/visual_review/07_none.jpg": "9951e94e40e9e0e9f5dc3eb76e996773ffe501dc27c7d9c45e3182ea58839c8f",
+      "research_results/poi_interaction_v1/visual_review/08_unknown_before.jpg": "b409d6bfb41fe2371721128a5605a39e43acd35b3427620130955be0895d9db4",
+      "research_results/poi_interaction_v1/visual_review/09_native_pass.jpg": "407f7fe25749e3ab53f7121770bd4a85d5c565a7c45cf64a4bac1d4ba29830ed",
+      "research_results/poi_interaction_v1/visual_review/10_native_accept_then_reject.jpg": "c48adc062c390b20b41ec0da00298fe2147d6e0b7d8bf3261bf8437225bbdc1d",
+      "research_results/poi_interaction_v1/visual_review/11_mobile.jpg": "51a826de8c3b4b2948116d4ed67a36289f18cd143d68bc25c4ac2bb599a07db1",
+      "research_results/poi_interaction_v1/visual_review/12_mobile_viewport.jpg": "80c5593aea954441b51bfeb1fae8e6003bfc91527cd9f6071be44f5df172cfe7",
+      "research_results/poi_interaction_v1/visual_review/13_native_sequence_final.jpg": "6465e9de7ba052afc1a69c772fe97edc27e14919869221de2b620dd676c439cc",
+      "research_results/poi_interaction_v1/visual_review/13_native_sequence_viewport.jpg": "d152f87ce9554ab96bc6f3af5f891eda6a6f0201812ef65d3849b8b588232fdf",
+      "research_results/poi_interaction_v1/visual_review/14_unknown_final.jpg": "f1e46e4e6bd915fefafe4d5296277952ee952b3fa8f0018b3982bae1154413d6"
+    },
+    "jump_control": {
+      "scope": "SYNTHETIC_CONTROL_NOT_MARKET_EVIDENCE",
+      "price_basis": "BID",
+      "poi_low": 100,
+      "poi_high_exclusive": 101,
+      "publications": [
+        {
+          "available_ns": "1787554800000000000",
+          "available_utc": "2026-08-24T07:00:00+00:00",
+          "source_ordinal": 0,
+          "bid": 99.8,
+          "ask": 99.9
+        },
+        {
+          "available_ns": "1787554801000000000",
+          "available_utc": "2026-08-24T07:00:01+00:00",
+          "source_ordinal": 1,
+          "bid": 101.2,
+          "ask": 101.3
+        }
+      ],
+      "crossed_cell_jump_over_count": 1,
+      "crossed_cell_arrival_count": 0,
+      "crossed_cell_episode_count": 0,
+      "origin_created": false,
+      "target_created": false,
+      "assertions_passed": true,
+      "ledger": "experiments.zone_episode_lab.episodes.build_episodes",
+      "note": "The jump is a change of supported published BID. No intermediate-price contact is inferred."
+    },
+    "jump_figure_sha256": "f6856c223bdd3445b2dd9612675b6d977850bfe0e2174630d29d82bec62a5cc0"
+  }
+}

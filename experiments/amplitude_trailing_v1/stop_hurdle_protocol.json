@@ -1,0 +1,14 @@
+{
+  "version": "first_stop_hurdle_v1",
+  "question": "When rare later recoveries dominate the mean reward of stop grace, does explicitly estimating their probability and consequence improve transfer?",
+  "observation": "The same causal first originally scheduled-stop breach used by first_stop_v1. No subsequent mark, hard fill price, outcome label or action-trigger result is in X.",
+  "plans": "Immediate hard close vs primary 8s / 0.50 USD/oz guard; fixed centre TP, same filled entry. Grace-minus-hard after-cost cash is measured including adverse moves.",
+  "models": ["unclipped_direct_R","win_probability_only","three_outcome_value","target_recovery_value"],
+  "geometry_gain": "Remaining executable-side mark-to-centre distance at the stop instant. For target recovery, estimate its historical slippage/residual conditional on hit. For all other exits directly estimate normalized signed payoff. Every term is trained on prior mature dates.",
+  "risk_measure": "Additional MAE versus hard is a separate adverse-risk diagnostic, not a proxy reward or target censor.",
+  "model": {"max_iter":80,"max_leaf_nodes":5,"min_samples_leaf":45,"l2_regularization":10.0,"learning_rate":0.06,"early_stopping":false,"random_state":553},
+  "thresholds_R": [0.0,0.05],
+  "selection": "Date-blocked 5-session expanding walk-forward; February selects mean daily incremental net minus 1 SE on hash-canonical one-entry slots. Evaluate March-April as seen development, separate prior nine vs other dates. No clipping of path outcomes.",
+  "placebo": "Same day and side exact number of GRACE choices, 200 draws. Positive-control synthetic teacher plants a known signal into target-hit probability, with equal MFE opportunity and a bounded loss in both states. No synthetic result is market evidence.",
+  "synthetic": {"risk_signals_R":[0.0,0.05,0.15,0.30],"gain_R":1.5,"loss_R":0.5,"seeds":[312,989,2047]}
+}

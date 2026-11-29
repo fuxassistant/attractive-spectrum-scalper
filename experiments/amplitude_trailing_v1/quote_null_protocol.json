@@ -1,0 +1,22 @@
+{
+  "study":"Native GC quote block-sign worlds and a planted trailing sensitivity assay",
+  "dates":"All 143 admitted available GC captures from 2025-10-01 to 2026-04-30",
+  "selection_cut":"2026-03-01",
+  "dev_months":["2025-12","2026-01","2026-02"],
+  "block_seconds":[15,60,300],
+  "seeds":[7,11,19,29,43,59,73,89],
+  "null":"Per UTC block independently choose +1/-1 then multiply all original half-tick midpoint increments in that block by its sign. Re-anchor on every new native support segment. Spread, epoch, publication/admission clocks and gaps are preserved. Rebuild all levels and fills from each world's quotes. No MBO flow/book inputs.",
+  "lookback_s":360,"grid_s":720,"start":"00:15","end":"20:15",
+  "minimum_width":0.50,"tick":0.10,"risk_floor":0.50,"risk_fraction":0.25,
+  "edge_fraction":0.15,"reclaim_fraction":0.12,"stop_fraction":0.10,
+  "target_fractions":[0.50,1.50],
+  "entry_modes":["touch","reclaim"],
+  "side":"Nearest structural edge at the known origin; tie LONG. Ex-ante single order choice. No overlapping games.",
+  "hold_s":540,"entry_ttl_s":120,"fee":0.30,"latencies_ms":[100,250],"max_gap_s":5.0,
+  "management":[["hard",-1,0,null,0],["fast",0.5,0.35,null,0],["balanced",0.75,0.75,null,0],["breakeven",1.0,0.75,0.0,0],["delayed",0.75,0.75,null,30]],
+  "primary":"Locked reclaim entry to nearest edge, extended target 1.5 W, balanced trailing minus hard, per enrolled grid origin, paired known outcomes, 100ms. Repeat at 250ms, alternate clock blocks and target distances as sensitivities.",
+  "selection":"For each world, same development budget. Fixed and contextual choices from four entry-target contracts and five exits, or cash. Score common nonoverlapping starts; unknown hypothetically charged -R in selection. Fit on earlier months; select simple fixed vs conditional using December, January, February out-of-fold average; seal settings and fit through February before scoring March and April.",
+  "context":"Prior range cycles, price position, path efficiency and width in ticks. Only past quote-history variables; regularized leaf means with fallback to pooled means.",
+  "bootstrap":{"seed":1811,"resamples":3000,"method":"Resample paired evaluation dates across worlds. For real-minus-mean-null CI additionally sample 8 world seeds with replacement within each block length. Report all seeds separately; 8 seeds are not an exact significance test."},
+  "positive":"Two synthetic worlds of bounded tick trajectories, one seeded visible cycle count predicts subsequent reversal-vs-continuation after profit, the other permutes this relation. Same executor and thresholds. Score extended-target paired trailing-minus-hard by planted regime and conditional policy against global fixed policy. These worlds test detectability at the planted effect size."
+}

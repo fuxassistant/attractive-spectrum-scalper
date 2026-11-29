@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC · Разбор торгового сигнала</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#202e31;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:22px clamp(12px,3vw,36px) 42px}h1{font-size:clamp(23px,4vw,36px);margin:0 0 4px;letter-spacing:-.035em}
+h2{font-size:19px;margin:14px 0 4px}p{margin:0 0 12px}header{margin-bottom:20px}
+label{display:grid;gap:2px;color:#445657;font-size:13px}.menu select,.menu button{min-height:42px;padding:8px 10px;font:inherit;border:1px solid #c5cbc4;border-radius:6px;background:#fff;color:#192e32}
+.menu button{cursor:pointer;border-color:#1b605b;color:white;background:#225f58;font-weight:600}.menu{display:flex;align-items:end;flex-wrap:wrap;gap:9px}
+#meta,#scores,#verdict,.legend{font-variant-numeric:tabular-nums}#meta{margin:12px 0 0}#scores{margin:4px 0 8px;color:#375756}
+.chart{background:white;width:100%;min-width:0;border-radius:8px}.chartgrid{display:grid;gap:8px}.legend{margin:4px 0 8px;font-size:13px;color:#4b605e}
+#price{height:285px}#effort{height:180px}#equity{height:250px}.layers{display:flex;flex-wrap:wrap;gap:4px 14px;margin:3px 0 8px}.layers label{display:flex;gap:4px;align-items:center}.layers input{accent-color:#226e5d}
+.fact{margin:12px 0 0;font-size:14px}details{margin:14px 0;font-size:14px}summary{cursor:pointer}
+@media(max-width:620px){main{padding-top:14px}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.menu select,.menu button{width:100%;min-width:0}header{margin-bottom:10px}}
+</style></head><body><main>
+<header><h1>GC · Разбор торгового сигнала</h1><p>Восемь эпизодов недельной проверки. Откройте исход после того, как оцените доступный вход.</p></header>
+<div class="menu">
+<label>Сигнал<select id="example"></select></label>
+<label>Видимые кирпичи<select id="scale"><option>50</option><option>100</option><option>150</option><option>200</option><option>500</option></select></label>
+<label>Прошлое<select id="window"><option value="15">15 минут</option><option value="30" selected>30 минут</option><option value="60">60 минут</option></select></label>
+<label>Прогноз<select id="net"><option value="mamba">Mamba‑2</option><option value="lstm">LSTM</option></select></label>
+<label>Позиция<select id="side"><option value="0">Сторона механики</option><option value="1">Инверсия</option></select></label>
+<label>Штраф отрицательной площади<select id="alpha"><option value="1.5">×1,5</option><option value="2">×2</option></select></label>
+<button type="button" id="reveal" aria-pressed="false">Показать исход</button>
+</div>
+<p id="meta"></p><p id="scores" aria-live="polite"></p>
+<div class="layers" aria-label="Слои цены"><label><input type="checkbox" id="showrenko" checked>Кирпичи</label><label><input type="checkbox" id="showvwap" checked>VWAP</label><label><input type="checkbox" id="showpoi" checked>POI</label></div>
+<div class="chartgrid"><div id="price" class="chart" aria-label="Котировки, закрытия кирпичей, VWAP и исторические уровни"></div><div id="effort" class="chart" aria-label="Объём исполненных контрактов на доллар фактического движения"></div></div>
+<p class="legend">Тёмная линия — mid, зелёные ступени — закрытия Renko. Полупрозрачные линии — VWAP за 5 и 30 минут и дневное значение на сигнале. Пунктир — уровни с двумя и более подтверждёнными реакциями. На графике показаны выборочные котировки, метка использует весь поддержанный поток.</p>
+<section id="outcome" hidden><h2>Что произошло после входа</h2><p id="verdict"></p><div id="equity" class="chart" aria-label="Исполнимая переоценка позиции и фактический выход"></div></section>
+<details><summary>Как читать метку и выборку</summary><p class="fact">Вход предлагает исходная механика на втором или третьем теле Re200 либо Re500. Поле «Видимые кирпичи» меняет масштаб наблюдения. Прогнозы сделаны в момент исходного входа с весами, замороженными перед проверочной неделей. Для каждого исполнения заложена задержка 100 мс после соответствующего решения, дополнительная комиссия равна нулю.</p>
+<p class="fact">Голова направления оценивает сторону первого касания ±4 USD/oz при условии, что касание случится. Показатель пути интегрирует время с исполнимым плюсом и минусом до механического выхода. Ниже одного доллара амплитуда имеет квадратичный вес, выше шести — постоянный. У недонаблюдаемого исхода метка отсутствует. Эпизоды подобраны для разбора обычного исхода, крайних выигрышей и потерь, пропуска данных и расхождения целей. Их среднее не характеризует стратегию.</p></details>
+</main>
+<script>/*__PLOTLY__*/</script>
+<script type="application/json" id="data">__CASES__</script>
+<script>
+const cases=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const fmt=(v,n=2)=>v===null||!Number.isFinite(v)?'неизвестно':v.toLocaleString('ru-RU',{maximumFractionDigits:n,minimumFractionDigits:n});
+const pct=v=>fmt(100*v,1)+'%';
+const profit=v=>v===null?'неизвестно':(v>0?'+':'')+fmt(v);
+const fc='#164e61', brick='#226e5d', violet='rgba(130,78,150,.52)', gold='#985b20';
+let opened=false;
+for(const c of cases){const o=document.createElement('option');o.value=c.id;o.textContent=c.id+' · '+c.date;el('example').append(o)}
+const item=()=>cases.find(c=>c.id===el('example').value);
+const modeCfg={responsive:true,displaylogo:false,scrollZoom:false,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d']};
+function layout(title,height,range,legend){
+  const narrow=window.innerWidth<610;
+  return {height,margin:{l:narrow?44:54,r:8,t:10,b:44},
+    font:{family:'Segoe UI,Arial,sans-serif',size:narrow?11:13,color:'#23363a'},paper_bgcolor:'#fff',plot_bgcolor:'#fff',
+    hovermode:'closest',dragmode:'zoom',showlegend:false,
+    xaxis:{title:{text:'Минуты от сигнала'},range,gridcolor:'#edf0ef',zeroline:true,zerolinecolor:'#8b9996'},
+    yaxis:{title:{text:title},gridcolor:'#ebeeeb',fixedrange:false,automargin:true}}
+}
+function series(name,x,y,color,extra={}){
+  return {type:'scatter',mode:'lines',name,x,y,line:{color,width:1.5},hovertemplate:'%{x:.2f} мин · %{y:.2f}<extra>'+name+'</extra>',...extra}
+}
+function rule(name,y,r,color,dash){
+  return series(name,r,[y,y],color,{line:{color,width:1.3,dash},hoverinfo:'skip'})
+}
+function draw(){
+  const c=item(),scale=el('scale').value,b=c.ticks[scale],look=Number(el('window').value),model=c.models[el('net').value];
+  const right=opened?Math.min(30,c.h[c.h.length-1]):0, range=[-look,right];
+  const hi=c.h.map((v,i)=>v>=-look&&v<=right&&(opened||c.past[i])?i:-1).filter(i=>i>=0);
+  const xx=hi.map(i=>c.h[i]), yy=hi.map(i=>c.p[i]);
+  const bars=b.b.filter(z=>z[0]>=-look&&z[0]<=right&&(opened||z[7]));
+  const seriesPrice=[series('Mid',xx,yy,fc)];
+  if(el('showrenko').checked)seriesPrice.push(series('Закрытия Re'+scale,bars.map(z=>z[0]),bars.map(z=>z[1]),brick,{line:{color:brick,width:1.2,shape:'hv'}}));
+  if(el('showvwap').checked)seriesPrice.push(series('VWAP 5 мин',xx,hi.map(i=>c.v5[i]),violet),
+    series('VWAP 30 мин',xx,hi.map(i=>c.v30[i]),'rgba(97,115,167,.55)'));
+  const min=Math.min(...yy),max=Math.max(...yy),margin=Math.max(1,(max-min)*.45);
+  function nearby(v){return v!==null&&v>=min-margin&&v<=max+margin}
+  if(el('showvwap').checked&&nearby(c.daily))seriesPrice.push(rule('VWAP дня на сигнале',c.daily,range,'rgba(112,76,140,.50)','solid'));
+  if(el('showpoi').checked)for(let j=0;j<2;j++)if(nearby(b.lines[j]))seriesPrice.push(rule((j?'POI позади':'POI впереди')+' · '+b.tests[j]+' реакц.',b.lines[j],range,j?'#526d77':gold,'dash'));
+  seriesPrice.push({type:'scatter',mode:'markers',x:[0],y:[c.source[1]],marker:{color:fc,size:8,symbol:'diamond'},name:'Сигнал'});
+  Plotly.react(el('price'),seriesPrice,layout('USD/oz',285,range,false),modeCfg);
+  Plotly.react(el('effort'),[{type:'scatter',mode:'markers',x:bars.map(b=>b[0]),y:bars.map(b=>b[4]),
+    customdata:bars.map(b=>[b[2],b[3],b[5],b[6]]),marker:{size:5,color:brick,opacity:.68},
+    hovertemplate:'%{y:.1f} контр./USD<br>%{customdata[0]} тел, %{customdata[1]} контр.<br>ранний / поздний поток %{customdata[2]:.2f} / %{customdata[3]:.2f}<extra></extra>'}],
+    layout('Контр./USD',180,range,false),modeCfg);
+  el('meta').textContent=c.symbol+' · '+c.date+' '+c.utc+' UTC · '+(c.side===1?'Лонг':'Шорт')+' '+c.base+' · bid / ask '+fmt(c.source[2])+' / '+fmt(c.source[3])+' · '+c.minutes+'/60 минут истории';
+  el('scores').textContent='Слом к 15 минутам '+pct(model[0])+' · касание ±4 '+pct(model[1])+' · первая сторона по механике при касании '+pct(model[2]);
+  el('outcome').hidden=!opened;
+  el('reveal').textContent=opened?'Скрыть исход':'Показать исход';el('reveal').setAttribute('aria-pressed',String(opened));
+  if(!opened)return;
+  const side=Number(el('side').value),alpha=Number(el('alpha').value),path=side?c.i:c.f;
+  const live=c.h.map((x,i)=>x>=c.entry&&x<=right?i:-1).filter(i=>i>=0);
+  const stop=c.end;
+  const act=live.filter(i=>stop===null||c.h[i]<=stop),later=live.filter(i=>stop!==null&&c.h[i]>=stop);
+  const plot=[series('Позиция открыта',act.map(i=>c.h[i]),act.map(i=>path[i]),fc)];
+  if(later.length)plot.push(series('После выхода',later.map(i=>c.h[i]),later.map(i=>path[i]),'#8b9694',{line:{color:'#8b9694',width:1,dash:'dot'}}));
+  if(stop!==null)plot.push({type:'scatter',mode:'markers',x:[stop],y:[c.cash[side]],name:'Исходный выход',marker:{color:gold,size:8,symbol:'x'}});
+  const eqLayout=layout('USD/oz',250,[0,Math.max(1,right)],false);
+  if(c.first_time!==null)eqLayout.shapes=[{type:'line',xref:'x',x0:c.first_time,x1:c.first_time,yref:'paper',y0:0,y1:1,line:{color:violet,width:1,dash:'dash'}}];
+  Plotly.react(el('equity'),plot,eqLayout,modeCfg);
+  const mapped={none:'без касания',up:'вверх',down:'вниз',unknown:'неизвестно'},reasons={timer15:'таймер',reverse:'встречный кирпич',unknown:'неизвестно'};
+  const area=c.gain[side]===null?null:c.gain[side]-alpha*c.loss[side];
+  el('verdict').textContent='Первое касание '+mapped[c.first]+(c.first_time!==null?' через '+fmt(c.first_time,2)+' мин':'')+
+    ' · выход '+reasons[c.stop]+(stop!==null?' через '+fmt(stop,2)+' мин':'')+
+    ' · результат '+profit(c.cash[side])+' USD/oz · оценка пути '+profit(area);
+}
+el('example').onchange=()=>{opened=false;el('scale').value=String(item().primary);draw()};
+for(const id of ['scale','window','net','side','alpha','showrenko','showvwap','showpoi'])el(id).onchange=draw;
+el('reveal').onclick=()=>{opened=!opened;draw()};
+el('scale').value=String(item().primary);draw();
+</script></body></html>

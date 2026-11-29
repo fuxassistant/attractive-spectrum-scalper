@@ -1,0 +1,9 @@
+{
+  "declared_at_utc": "2026-11-18T07:40:00Z",
+  "purpose": "Pre-March development challenge prompted by exact physical audit: seven stop options correspond to only 3.13 distinct exits per gate on average. All-arm cash optimum ties occur on 73.37% of complete gates; a hard-first one-hot hindsight label is frequently arbitrary.",
+  "teacher_inputs": "Chronological prefixes, frozen setup and live gate, structural feasibility mask from venue constraints. Future exit classes and payouts are only labels.",
+  "targets": ["hard-first one-hot best feasible action", "any exact cash-optimal feasible action", "any feasible action within 0.10R of the best", "counterfactual USD regret plus the 0.10R acceptable set"],
+  "optimizers": "Matched summary MLP and CNN, same architecture settings, three initializations, same train/early-stop/outer dates, hard-biased tie handling and small 0.02 KL to a 50% hard prior when alternatives are feasible.",
+  "evaluation": "Session-balanced exact and tolerant set hit rate, hits separately when hard was optimal versus when an improvement existed, USD/oz increment versus the original hard exit and true attained regret. Histories containing a censored action do not supply a complete teacher set.",
+  "admission": "New target diagnostic after discovery. Excluded from March-April model selection."
+}

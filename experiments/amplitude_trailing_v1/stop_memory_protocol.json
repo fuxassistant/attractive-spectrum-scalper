@@ -1,0 +1,15 @@
+{
+  "version": "stopped_price_life_v1",
+  "population": "First initial-stop breaches and active 3-second post-breach choices only; unchanged cohorts, action alternatives and development dates from stop_v1/stop_delay_v1.",
+  "place": "Absolute five-GC-tick half-open bin (0.50 USD/oz) containing the originally fixed protective stop, separately per selected contract. Reuse price_level_memory_v1._snapshots on native final BBO at each publication nanosecond: hysteresis 1 tick, support age <=5s, reset on segment/contract/session changes. Jump-over is separate from arrival.",
+  "origins": "Price-level features at gate use strictly earlier causal windows, excluding the last 20 minutes. A visit becomes pass/reject only at its later hysteresis exit. A completed exit is counted by resolution time; unresolved contacts are not outcomes.",
+  "windows": {"near":[5400,1200],"prior":[172800,5400]},
+  "counterplaces": "Use two distinct, disjoint absolute bins two bins/1.00 USD per oz toward and away from the intended target. Compare the same-clock observations on the same windows. Stable-support subgroup predeclared as >=90% covered near wall-clock seconds and >=50% covered prior seconds. Equal observed occupancy subgroup requires all 3 locations to have an observed visit/dwell in near or prior; no recorded contact in observed time is not proof of absence in missing periods.",
+  "known": "Absolute native source support integrated per same contract and per source day; prevent rolls from propagating place statistics. Market closures/holidays reduce wall-clock coverage rather than silently filling missing periods. Missing window support is masked. Historical exposures before the current contract's same-day selection are already observable by the stop gate.",
+  "features": "Dwell of midpoint/bid/ask; arrivals and present at restart; resolved oriented pass/reject; jump-over and censored counts; last observed age and partially observed window seconds. Normalize active rates by observed time; passage/rejection conditional on action-compatible resolved visits only.",
+  "hypotheses": "At a live hard-stop breach, does earlier distinct history at that same price improve grace versus hard compared with current geometry/book, raw current address measures, coverage-only and both neighboring places? Also test at +3s after paying for delayed observation.",
+  "models": ["generic","coverage","recent_address","true_near","true_prior","true_life","inner","outer","life_plus_address","inner_plus_address","outer_plus_address"],
+  "model": {"max_iter":90,"max_leaf_nodes":6,"min_samples_leaf":45,"l2_regularization":10.0,"learning_rate":0.055,"early_stopping":false,"random_state":1009},
+  "margins_usd": [0.0,0.12],
+  "selection": "Five-session expanding walk forwards on prior mature dates; choose February daily mean-minus-SE. Evaluate March/April disclosed development on canonical single sibling per slot. Keep all confidence intervals, stable coverage and equal observed-visit subgroups, actual vs decoy transfer, previous nine vs remaining, matched action frequency."
+}

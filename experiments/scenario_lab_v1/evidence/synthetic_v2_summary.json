@@ -1,0 +1,126 @@
+{
+  "regime": {
+    "manager": {
+      "trades": 235,
+      "net": 176.0000000000045,
+      "positive_days": 19,
+      "negative_days": 15,
+      "kills": 71
+    },
+    "manager_no_kill": {
+      "trades": 234,
+      "net": 178.40000000000487,
+      "positive_days": 19,
+      "negative_days": 15,
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 2828,
+      "net": -1186.8999999999955,
+      "positive_days": 4,
+      "negative_days": 36,
+      "kills": 71
+    },
+    "manager_slow": {
+      "trades": 192,
+      "net": 208.10000000000298,
+      "positive_days": 19,
+      "negative_days": 14,
+      "kills": 0
+    }
+  },
+  "null": {
+    "manager": {
+      "trades": 2,
+      "net": -5.500000000000091,
+      "positive_days": 0,
+      "negative_days": 2,
+      "kills": 68
+    },
+    "manager_no_kill": {
+      "trades": 0,
+      "net": 0.0,
+      "positive_days": 0,
+      "negative_days": 0,
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 2702,
+      "net": -1507.100000000001,
+      "positive_days": 4,
+      "negative_days": 36,
+      "kills": 68
+    },
+    "manager_slow": {
+      "trades": 0,
+      "net": 0.0,
+      "positive_days": 0,
+      "negative_days": 0,
+      "kills": 0
+    }
+  },
+  "weak_regime": {
+    "manager": {
+      "trades": 201,
+      "net": 67.60000000000328,
+      "positive_days": 16,
+      "negative_days": 14,
+      "kills": 99
+    },
+    "manager_no_kill": {
+      "trades": 187,
+      "net": 54.90000000000318,
+      "positive_days": 16,
+      "negative_days": 13,
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 2899,
+      "net": -1887.400000000004,
+      "positive_days": 1,
+      "negative_days": 39,
+      "kills": 99
+    },
+    "manager_slow": {
+      "trades": 165,
+      "net": 23.899999999999636,
+      "positive_days": 11,
+      "negative_days": 13,
+      "kills": 0
+    }
+  },
+  "switch_regime_to_null": {
+    "manager": {
+      "trades": 141,
+      "net": 28.999999999998828,
+      "positive_days": 14,
+      "negative_days": 17,
+      "kills": 94
+    },
+    "manager_no_kill": {
+      "trades": 141,
+      "net": 28.999999999998828,
+      "positive_days": 14,
+      "negative_days": 17,
+      "kills": 0
+    },
+    "gambler": {
+      "trades": 2933,
+      "net": -1753.2000000000048,
+      "positive_days": 1,
+      "negative_days": 39,
+      "kills": 94
+    },
+    "manager_slow": {
+      "trades": 166,
+      "net": 4.999999999999288,
+      "positive_days": 12,
+      "negative_days": 21,
+      "kills": 0
+    },
+    "null_half_manager": {
+      "trades": 35,
+      "net": 4.9999999999995515
+    }
+  }
+}

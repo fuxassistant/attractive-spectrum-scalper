@@ -1,0 +1,14 @@
+{
+  "version": "stop_address_v1",
+  "dates": "All 143 chronology-approved GC source days before May only. Same 5,719 first-stop branches. Post-breach clocks only while entry's incumbent protective order has not been triggered.",
+  "events": "From raw GC MBO read T buy/sell/unknown contract quantity, reported F/A/C side quantities, and M count. Exclude snapshot rows; publish each event at its F_LAST group time. Never sum T and F as traded volume. No inference of hidden trader identities or cancel intent.",
+  "addresses": ["stop","inner","outer","mirror"],
+  "band": "Measured within one GC tick of the fixed original stop; controls 4 ticks toward original target and 4 ticks away from it, and its equal-distance reflection across current midpoint, tick-rounded.",
+  "windows": "5s and 20s ending at the gate including exact gate groups; stale 20s ending 40s before gate. Separate last-packet-excluded extraction at the stop to check sensitivity to simultaneous messages. Price support continuous across each window.",
+  "denominators": "Per-band quote-midpoint dwell fraction (exact BBO time integral), signed against/with quantities, separate log totals. No-activity counts remain observed zeros only in supported windows.",
+  "tests": "Predeclare 0s (close immediately vs grace end) and 3s (only while grace still active, close now vs honor grace). Both include all initial branches in total score; action labels and reports use signed after-cost differences. MBO global-only vs dwell controls vs stop trades vs stop order messages vs combined vs stale/inner/outer/mirror vs packet-excluded stop.",
+  "walkforward": "Identical 5 trading-day walk-forward through February and March-April, all four alternatives for training with inverse sibling weight and canonical single-branch stream for reporting. February determines family and threshold. March-April is disclosed development. Report all true-vs-decoy increments, orders prior-9/remaining dates, month and local NY hour group. 200 same-day and side random choices by gate eligibility.",
+  "model": {"max_iter":100,"max_leaf_nodes":6,"min_samples_leaf":40,"l2_regularization":10,"learning_rate":0.055,"early_stopping":false,"random_state":911},
+  "margins_usd": [0,0.12],
+  "selection": "Peak February mean daily net gain relative to immediate hard minus one standard error, including fixed hard/always grace/close at observation. Price-only and generic depth-flow are explicit baselines. Absolute PnL and transfer diagnostics kept separately from relative value."
+}

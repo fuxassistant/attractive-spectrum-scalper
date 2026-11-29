@@ -1,0 +1,10 @@
+{
+  "controller_classes":["base","pooled","cycles32","cycles128","shape32","shape128"],
+  "full_space":"CASH plus twenty mutually exclusive (touch/reclaim × centre/1.50W target × five exits) at each origin",
+  "exit_space":"Fixed nearest-side reclaim entry with 1.50W target; choose one of five exit policies. Learn payoff difference versus hard. Base option is hard.",
+  "grouping":"Cycle categories 0,1,2,3+. Shape adds width <=2, <=6, >6 USD/oz and distance from mid <=0.30W / beyond 0.30W.",
+  "shrinkage":"Within-cell mean reward, shrunk toward world-local pooled mean by 32 or 128 equivalent episodes. Training target is net payoff divided by risk, winsorized to [-4,4]; unknown action values charged -1R in development sensitivity only. Base policy is always available and has zero relative value.",
+  "fit_selection":"Each family has identical six-controller search in each real, null, planted, and placebo world. For Dec/Jan/Feb chronological folds, choose highest equal-fold mean net USD/oz per scheduled origin. Tie order as listed. Refit on history through February and freeze then apply on March/April. Use base 100ms training; same decisions also evaluated at 250ms stress. Unadmitted origins have no order.",
+  "synthetic_gate":"At extended target on March/April, balanced minus hard should have positive mean on reversal and negative mean on continuation in planted data. Difference grouped on observable busy history should exceed placebo. Report both worlds; no repair against evaluation.",
+  "frozen_transfer":"Additionally apply the real-world frozen controller to each null world and each null-world frozen controller to real quotes without any adaptation. Repeat planted versus placebo on synthetic paths. All transfer actions are sealed before reading evaluation outcomes; full cross-product of null worlds omitted."
+}
