@@ -18,7 +18,7 @@ def tape(seconds, bids, asks=None, valid=None, epoch=None, deadline=1000):
 
 
 def cfg(**kwargs):
-    return dict(deadline_seconds=3, **kwargs)
+    return {"deadline_seconds": 3, "fee_roundtrip": .3, **kwargs}
 
 
 def compare(q, origins, risks, config):
@@ -262,7 +262,7 @@ def test_portable_fixed_barriers_match_mechanical_engine_at_exact_and_adjacent_p
                 for offset in (-100_000_000, -1, 0, 1, 100_000_000):
                     q = boundary_tape(side, exact_barrier_nano(risk, .3, 1., reason)+offset)
                     ours = simulate_tape(q, np.array([0], np.int64), [risk],
-                                         dict(deadline_seconds=5., gain_multiple=1.))
+                                         dict(deadline_seconds=5., gain_multiple=1., fee_roundtrip=.3))
                     ints, values = _kernel(q.quote_t, q.bid, q.ask, q.valid, q.epoch,
                         q.coverage_end_ns, q.entry_start_ns, q.deadline_ns,
                         np.array([0], np.int64), np.array([risk]), .3, 0.,

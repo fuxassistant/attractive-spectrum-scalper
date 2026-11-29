@@ -94,7 +94,7 @@ def trend_tape(deadline=10_000):
 
 
 def test_sibling_branches_share_origin_and_do_not_mutate_base():
-    tape = trend_tape(); config = ExecutionConfig(plans=MENU_PLANS)
+    tape = trend_tape(); config = ExecutionConfig(plans=MENU_PLANS, fee_roundtrip_per_oz=.3)
     base = ExecutionReplay(tape, config); base.advance_until(10 * NS)
     before = base.snapshot()
     mid = (tape.bid[100] + tape.ask[100]) / (2 * TICK)

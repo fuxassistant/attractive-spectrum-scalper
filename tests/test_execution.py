@@ -27,6 +27,7 @@ def tape(seconds, bids=None, asks=None, valid=None, epoch=None, end=None, cutoff
 
 
 def replay(t, **kwargs):
+    kwargs.setdefault("fee_roundtrip_per_oz", .3)
     return ExecutionReplay(t, ExecutionConfig(plans=((100000, 100000, 10000),), **kwargs))
 
 
@@ -35,6 +36,15 @@ def enter(r, side=1, qty=1):
     r.advance_until(int(.2 * NS))
     assert r.state.side == side
     return r
+
+
+def test_native_default_pays_the_executable_spread_once():
+    q = tape([0, .2, .4, .6], [2000.] * 4, asks=[2000.2] * 4)
+    r = enter(ExecutionReplay(q))
+    assert r.request_close(int(.2 * NS))
+    r.advance_until(int(.4 * NS))
+    assert r.state.total_fees == 0.
+    assert r.state.cash == pytest.approx(r.config.initial_capital - .2)
 
 
 def test_schema_kernel_indices():
@@ -297,7 +307,7 @@ def test_mechanical_reference_matches_legacy_numba_kernel(side, plan_id):
     seconds = np.arange(0, 1001) / 1.
     prices = 2000 + np.cumsum(rng.choice([-.1, 0., .1], len(seconds)))
     t = tape(seconds, prices, end=1100)
-    r = ExecutionReplay(t)
+    r = ExecutionReplay(t, ExecutionConfig(fee_roundtrip_per_oz=.3))
     assert r.open_at(0, side, plan_id)
     r.reference_exit(1000 * NS)
     s = np.zeros(21, np.int64)
