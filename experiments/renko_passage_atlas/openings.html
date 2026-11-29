@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC · Журнал открытий</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#243235;font:15px/1.5 "Source Sans 3",Segoe UI,sans-serif}
+main{max-width:1560px;margin:auto;padding:30px clamp(12px,3vw,42px)}a{color:#0f646c}h1{font-size:clamp(27px,4vw,42px);margin:14px 0 4px}
+p{margin:5px 0 15px;max-width:980px}.filters,.pages{display:flex;align-items:end;flex-wrap:wrap;gap:10px 15px;margin:16px 0}.filters label{font-size:13px;font-weight:600}
+input,select,button{display:block;border:1px solid #a7b4af;border-radius:4px;padding:7px 9px;background:white;color:inherit;font:inherit}button{cursor:pointer}button:disabled{opacity:.4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #478f98}
+.pages{align-items:center}.pages strong{margin-right:auto}.scroll{overflow:auto;max-height:65vh;border:1px solid #ccd2ce;background:white}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;width:100%}th,td{text-align:right;padding:7px 10px;white-space:nowrap;border-bottom:1px solid #e1e6e1}th{background:#eaf0ed;position:sticky;top:0;font-size:13px}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#f3f7f4}.hit{color:#006b63;font-weight:650}.missing{color:#965c21}summary{cursor:pointer;color:#13555d}details{margin-top:14px;max-width:980px}
+</style><main>
+<a href="../visual/index.html">← Атлас разворотов</a>
+<h1>Два времени от одного входа</h1>
+<p>Фьючерс GC. До первого достижения цели считаются секунды от исполнения. Лонг открыт по ask, шорт по bid. Просадка показывает наибольший исполнимый убыток до наблюдаемого достижения цели, USD/oz.</p>
+<section class="filters" aria-label="Выбор открытий">
+<label>Цель, USD/oz<select id="target"><option>4</option><option selected>8</option><option>12</option></select></label>
+<label>Окно, мин<select id="horizon"><option>5</option><option selected>15</option><option>30</option></select></label>
+<label>Шаг часов Renko, USD/oz<select id="clockScale"><option value="own">Шаг открытия</option><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
+<label>История<select id="period"><option value="test">44 проверочные недели</option><option value="all">Вся история</option><option value="warm">Начальный период</option></select></label>
+<label>Механика<select id="mechanic"><option value="">Все</option></select></label>
+<label>Контркирпич перед возобновлением<select id="single"><option value="">Все открытия</option><option value="any">Одиночный</option><option value="full">Одиночный, тренд наблюдался полностью</option></select></label>
+<label>Исход<select id="result"><option value="">Все</option><option>LONG первым</option><option>SHORT первым</option><option>Обе достигли</option><option>Ни одна</option><option>Неполное наблюдение</option></select></label>
+<label>Дата UTC или ID<input id="search" type="search" placeholder="2026-05 или #4026"></label>
+<label>Порядок<select id="order"><option value="utc">По времени входа</option><option value="long">Быстрые LONG</option><option value="short">Быстрые SHORT</option></select></label></section>
+<div class="pages"><strong id="count" aria-live="polite"></strong><button id="prev">Назад</button><span id="position"></span><button id="next">Дальше</button></div>
+<p>В столбцах Renko три числа указывают пакеты публикаций, тела кирпичей и подтверждённые смены направления от исполнения до цели.</p>
+<div class="scroll"><table><thead><tr><th>Сигнал, UTC</th><th>ID</th><th>Механика</th><th>Сторона механики</th><th>Bid входа</th><th>Ask входа</th><th>LONG, с</th><th>Renko до LONG</th><th>Убыток до LONG</th><th>SHORT, с</th><th>Renko до SHORT</th><th>Убыток до SHORT</th><th>Прежних кирпичей</th><th>Чистый ход, $</th><th>До последней публикации, $</th><th>Последняя публикация, $</th><th>Кирпичей разворота</th><th>Прежний ход, с</th><th>Подтверждение, с</th><th>До POI ↑, $</th><th>До POI ↓, $</th><th>До одиночного контркирпича, тел</th><th>До него, USD/oz</th><th>До него, с</th></tr></thead><tbody id="body"></tbody></table></div>
+<details><summary>Как читать отметки и пробелы</summary><p>«Не достигнута» означает, что покрытие полное до конца выбранного окна. «Нет покрытия» означает, что исход этой стороны остался неизвестным. Одна сторона может достичь цели до разрыва. Наблюдение пути продолжается после виртуального стопа и после достижения цели другой стороной. Касание исполнимой отметки и цена исполнения торгового приказа с задержкой учитываются отдельно в денежном опыте.</p><p>Звёздочка у числа прежних кирпичей означает, что начальный поворот прежней серии остался за границей ленты. Ход и время серии в такой строке измерены от первой привязки сетки. На 44 проверочных неделях таких строк 1 179. В начальном учебном периоде эта диагностика отсутствует. Несколько предложений могут относиться к одному времени.</p></details>
+<details><summary>Когда видны часы и предыстория контркирпича</summary><p>Часы показаны для той стороны, которая успела достичь цели в выбранном окне. При достижении с ещё не привязанной сеткой показано «Нет привязки». Один пакет может закрыть несколько тел, последнее касание включено целиком. Ноль означает, что событие за интервал ни разу не произошло.</p><p>Три последних столбца описывают тренд, который предшествовал движению в один кирпич против него. Значения показаны при наблюдавшихся начале и конце этого тренда. Фильтр «Одиночный» сохраняет также случаи с укороченной предысторией.</p></details>
+</main><script src="records.js"></script><script>
+const el=id=>document.getElementById(id),cols=Object.fromEntries(openingColumns.map((v,i)=>[v,i]));
+const value=(row,key)=>row[cols[key]], fmt=n=>n==null?"—":Number(n).toLocaleString("ru-RU",{maximumFractionDigits:3});
+const tag=r=>"Re"+value(r,"scale")+" / "+value(r,"family");
+for(const m of [...new Set(openingRows.map(tag))].sort()){el("mechanic").add(new Option(m,m))}
+let page=0,rows=[],limit,goal;const pageSize=60;
+function state(r,s){const t=value(r,s+goal);return t>=0&&t<=limit?t:(value(r,"support")>=limit?-1:-2)}
+function populate(){
+ goal=+el("target").value;limit=+el("horizon").value*60e9;
+ const query=el("search").value.trim(),period=el("period").value,m=el("mechanic").value,filter=el("result").value;
+ const single=el("single").value;
+ rows=openingRows.filter(r=>{
+   if((period==="test"&&value(r,"fold_id")<0)||(period==="warm"&&value(r,"fold_id")>=0)||(m&&tag(r)!==m))return false;
+   if(single==="any"&&!value(r,"single_coverage")||single==="full"&&value(r,"single_coverage")!=="full")return false;
+   if(query&&!(query.startsWith("#")?String(value(r,"origin_id"))===query.slice(1):value(r,"utc").startsWith(query)))return false;
+   const a=state(r,"long"),b=state(r,"short");
+   switch(filter){case "LONG первым":return a>=0&&(b<0||a<b);case "SHORT первым":return b>=0&&(a<0||b<a);case "Обе достигли":return a>=0&&b>=0;case "Ни одна":return a===-1&&b===-1;case "Неполное наблюдение":return a===-2||b===-2;default:return true}
+ });
+ const sort=el("order").value;
+ if(sort!=="utc"){const rank=r=>state(r,sort)<0?Infinity:state(r,sort);rows.sort((a,b)=>rank(a)-rank(b))}
+ else rows.sort((a,b)=>value(a,"utc").localeCompare(value(b,"utc"))||value(a,"origin_id")-value(b,"origin_id"));
+ page=0;render()
+}
+function render(){
+ const n=Math.ceil(rows.length/pageSize),body=el("body");body.replaceChildren();
+ for(const r of rows.slice(page*pageSize,(page+1)*pageSize)){
+  const tr=body.insertRow(),add=(text,cls)=>{const td=tr.insertCell();td.textContent=text;if(cls)td.className=cls};
+  add(value(r,"utc"));add(value(r,"origin_id"));add(tag(r));add(value(r,"side")==1?"LONG":"SHORT");add(fmt(value(r,"bid")));add(fmt(value(r,"ask")));
+  const selectedScale=el("clockScale").value,step=selectedScale==="own"?value(r,"scale"):selectedScale;
+  for(const s of ["long","short"]){
+    const t=state(r,s);
+    add(t>=0?fmt(t/1e9):t===-1?"Не достигнута":"Нет покрытия",t>=0?"hit":t===-2?"missing":"");
+    const prefix=s+goal+"_s"+step+"_";
+    const clocks=["packets","bodies","reversals"].map(unit=>value(r,prefix+unit));
+    add(t<0?"—":clocks[0]==null?"Нет привязки":clocks.join(" / "));
+    add(t>=0?fmt(value(r,s+"_risk"+goal)):"—")
+  }
+  add(fmt(value(r,"prior_bricks"))+(value(r,"left_limited")?" *":""));
+  for(const f of ["prior_net","net_before_last_print","last_print_net","confirm_batch","prior_seconds","confirm_seconds","poi_up_distance","poi_down_distance","trend_bodies","trend_net","trend_seconds"])add(fmt(value(r,f)));
+ }
+ el("count").textContent="Открытий: "+rows.length.toLocaleString("ru-RU");
+ el("position").textContent=n?(page+1)+" / "+n:"0 / 0";el("prev").disabled=page===0;el("next").disabled=page+1>=n;
+}
+for(const e of document.querySelectorAll("select,input"))e.addEventListener(e.tagName==="INPUT"?"input":"change",populate);
+el("prev").onclick=()=>{page--;render()};el("next").onclick=()=>{page++;render()};populate()
+</script></html>

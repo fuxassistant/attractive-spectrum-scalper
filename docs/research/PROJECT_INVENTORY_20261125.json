@@ -1,0 +1,3334 @@
+{
+  "date": "2026-11-25",
+  "units": "Bytes are physical file lengths. Directories, rows, alternatives and independent trading days count different things. Paths are relative to the main worktree unless absolute. Local-only data and worktrees must be present to open those paths.",
+  "decision_time_review": {
+    "overall": "Прибыльные отрезки и технически воспроизводимые решения найдены. Независимое преимущество торгового счёта GC над WAIT и доступным механическим контролем пока не установлено.",
+    "scope": "Опись веток и артефактов. Время доступности и исполнения проверено у перечисленных здесь механизмов на ранее изученной истории. Для остальных исследований каталог указывает тип результата, вывод и первичный материал.",
+    "replay_command": "tools/audit_inventory_timing.py",
+    "arena_smart_trader_v1": {
+      "verdict": "confirmed post-signal model input",
+      "decision_time": "sig_ns",
+      "unavailable_at_signal": [
+        "p_spread_e",
+        "p_entry_ns"
+      ],
+      "model_input": "p_spread_e",
+      "additional_selection_in_code": "smart_trader v1 also filters on recorded entry and nonmissing future net before choosing the best exit. Four nonrandom proposals have no recorded patient entry. For the remaining 854498, all six candidate net labels are present, so the second filter removed no action in this particular ledger.",
+      "source": ".worktrees/arena-v1/arena/smart_trader.py",
+      "execution": ".worktrees/arena-v1/arena/mechanics.py",
+      "ledger": "data/research/arena_v1/mech/ledger_v4/ledger.parquet",
+      "comparison": "Nonrandom generators with recorded patient entry. Last same-symbol published native BBO at or before sig_ns, valid, epoch >= 0, uncrossed and age <= 30 seconds. The ten remaining rows have no admitted comparison. Rows across generators can overlap.",
+      "measurements": {
+        "all_offers": 895658,
+        "nonrandom_patient_fills": 854498,
+        "later_than_signal": 854498,
+        "signal_to_fill_ms_median": 182.604,
+        "signal_to_fill_ms_p95": 9732.622,
+        "spread": {
+          "comparable": 854488,
+          "unavailable": 10,
+          "changed_value": 706898,
+          "changed_side_of_050": 420107
+        },
+        "wide_fallback_entries": 47491,
+        "wide_entries_over_1us_before_wait_expires": 47485,
+        "patient_example_fill_second": {
+          "silent_until_11": 4,
+          "narrow_at_8": 8
+        },
+        "sessions_last_quote_over_one_hour_before_nominal_close": [
+          "2025-12-24",
+          "2026-01-19",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "ny_fade": {
+          "cell": "clk_nyo_fade|p_h60",
+          "accepted": 248,
+          "net_usd_per_oz": 1241.4,
+          "timer_exits": 248,
+          "wide_entries": 0,
+          "wide_exits": 1
+        }
+      },
+      "source_sha256": {
+        "ledger.parquet": "5d5e46e4c1503c89028c8422a8b417a3543252162dcb395ae7c300fea15256c1",
+        "accounts_tagged.parquet": "dfbcb35e55c484766434ec6cb90490d85d32f9cd102667b7412a3f75ad441401",
+        "summaries.parquet": "ffeb44d51e2c80fed5f0b0c73a59832e8e4042e4674db2148c4ba74c071f7e8c",
+        "smart_trader.py": "8be7c4feec68493c4304b5efdeb1150e687b641bdd3deb879775ac5e45dfea82",
+        "mechanics.py": "3f35fa419700068759385ec90b92ded7162859b3e942e1c8cad065aabd443028"
+      },
+      "affects": "Admission of smart_trader v1 as a signal-time policy. Monthly v2 experts and the published vol_hgb_L2 runs use different inputs."
+    },
+    "mechanical_execution": {
+      "verdict": "noncausal fallback and end-of-tape clock",
+      "source": ".worktrees/arena-v1/arena/mechanics.py",
+      "scope": "Mode p_ of mechanical ledger v4. A wide quote can be selected retrospectively before the ten-second deadline. Session flattening uses min(scheduled close, final recorded quote + 1ns).",
+      "money_effect": "Unmeasured. For the selected NY fade the 248 hourly exits include one wide exit and no wide entries. The same trades occur under a second generator name."
+    },
+    "retrospective_fields": {
+      "source": ".worktrees/arena-v1/arena/spectral_map.py",
+      "wave_rows": 983638,
+      "waves_available": "After the next crossing, at i + dur. Durations are positive on all materialized rows.",
+      "waves_known_only_after": [
+        "dur",
+        "amp",
+        "zmax",
+        "sd",
+        "t_peak"
+      ],
+      "bricks_known_only_after": [
+        "next_dir",
+        "next_dur",
+        "cont"
+      ],
+      "minutes_known_only_after": [
+        "f<horizon>",
+        "frng<horizon>"
+      ],
+      "touches_known_only_after": [
+        "res",
+        "res_s"
+      ],
+      "scope": "Label semantics. No model use of these fields as signal-time observations was established."
+    },
+    "hindsight_benchmark": {
+      "source": "research_results/gc_weekly_sequence_20261124/contact/REPORT_RU.md",
+      "total_common_known_exits": 19602,
+      "known_first_touches": 18896,
+      "hindsight_first_touch_profitable_pct": 99.4,
+      "mamba_first_touch_exit_net_usd_per_oz": -14677.7,
+      "verdict": "Oracle benchmarks are excluded from evidence of a selectable trade."
+    },
+    "controls": {
+      "arena_matched_time": ".worktrees/arena-v1/arena/lab.py",
+      "weekly_controls": "research_results/gc_weekly_sequence_20261124/allocation/session_controls.py",
+      "interpretation": "A retrospective within-day permutation or volatility terciles based on the full test day can test a conditional null. Online competitors must set their quota or acceptance probability using available history."
+    },
+    "synthetic_ablation": {
+      "source": ".worktrees/arena-v1/tests/test_arena.py",
+      "generator": ".worktrees/arena-v1/arena/sources.py",
+      "check": "synthetic",
+      "level": 4,
+      "only_removed": "store.syn_flow",
+      "days_per_world": 12,
+      "test_days_per_world": 4,
+      "training_base_seed": 3,
+      "world_seeds": [
+        5,
+        6,
+        7
+      ],
+      "results": [
+        {
+          "seed": 5,
+          "edge": 0.03,
+          "show_flow": true,
+          "test_days": 4,
+          "trades": 160,
+          "net_usd_per_oz": 40.1
+        },
+        {
+          "seed": 5,
+          "edge": 0.03,
+          "show_flow": false,
+          "test_days": 4,
+          "trades": 144,
+          "net_usd_per_oz": 6.1
+        },
+        {
+          "seed": 5,
+          "edge": 0,
+          "show_flow": true,
+          "test_days": 4,
+          "trades": 0,
+          "net_usd_per_oz": 0
+        },
+        {
+          "seed": 5,
+          "edge": 0,
+          "show_flow": false,
+          "test_days": 4,
+          "trades": 1,
+          "net_usd_per_oz": 0.1
+        },
+        {
+          "seed": 6,
+          "edge": 0.03,
+          "show_flow": true,
+          "test_days": 4,
+          "trades": 160,
+          "net_usd_per_oz": 31.7
+        },
+        {
+          "seed": 6,
+          "edge": 0.03,
+          "show_flow": false,
+          "test_days": 4,
+          "trades": 160,
+          "net_usd_per_oz": 1.2
+        },
+        {
+          "seed": 6,
+          "edge": 0,
+          "show_flow": true,
+          "test_days": 4,
+          "trades": 37,
+          "net_usd_per_oz": -7.5
+        },
+        {
+          "seed": 6,
+          "edge": 0,
+          "show_flow": false,
+          "test_days": 4,
+          "trades": 16,
+          "net_usd_per_oz": -3.3
+        },
+        {
+          "seed": 7,
+          "edge": 0.03,
+          "show_flow": true,
+          "test_days": 4,
+          "trades": 160,
+          "net_usd_per_oz": 35.9
+        },
+        {
+          "seed": 7,
+          "edge": 0.03,
+          "show_flow": false,
+          "test_days": 4,
+          "trades": 160,
+          "net_usd_per_oz": -3.6
+        },
+        {
+          "seed": 7,
+          "edge": 0,
+          "show_flow": true,
+          "test_days": 4,
+          "trades": 0,
+          "net_usd_per_oz": 0
+        },
+        {
+          "seed": 7,
+          "edge": 0,
+          "show_flow": false,
+          "test_days": 4,
+          "trades": 0,
+          "net_usd_per_oz": 0
+        }
+      ],
+      "verdict": "Simulator positive control. The persistent internal drift driver is observable by design. Hiding it measures its contribution with endogenous account activity. These are three synthetic paths, not GC sessions."
+    },
+    "weekly_candidate": {
+      "source": "research_results/gc_weekly_sequence_20261124/allocation/frozen_candidate.json",
+      "replay": "research_results/gc_weekly_sequence_20261124/race/portable/verify.py",
+      "matched_global": "research_results/gc_weekly_sequence_20261124/allocation/session_paired.csv",
+      "known": 1705,
+      "unknown_open_positions": 47,
+      "known_net_usd_per_oz": 293.3,
+      "global_known_net_usd_per_oz": 269.6,
+      "paired_increment_usd_per_oz": 23.7,
+      "paired_four_week_bootstrap_interval_95": [
+        -221.9,
+        249.8
+      ],
+      "verdict": "A bounded prefix replication passes on the historical two-day fixture. Incremental value and net P&L across all openings remain unresolved."
+    }
+  },
+  "git": {
+    "current_branch": "codex/context-adaptive-risk-v1",
+    "current_head": "9ef4fa2d57e8d83091e43791199bd72947d5dc05",
+    "all_reachable_commits": 185,
+    "origin_heads_checked_live": 14,
+    "branches": [
+      {
+        "branch": "claude/arena-v1",
+        "head": "ce07d2cfe289584bb24863e21bae7cbd5c9a98fc",
+        "time": "2026-11-24T23:09:41+01:00",
+        "subject": "Собрать арену: торговая система как конфигурация модулей",
+        "origin_head": null,
+        "main_only_commits": 0,
+        "branch_only_commits": 2,
+        "worktree": ".worktrees/arena-v1"
+      },
+      {
+        "branch": "codex/context-adaptive-risk-v1",
+        "head": "9ef4fa2d57e8d83091e43791199bd72947d5dc05",
+        "time": "2026-11-24T18:49:10+01:00",
+        "subject": "Проверить детектор встречного Renko на 44 недельных шагах GC",
+        "origin_head": null,
+        "main_only_commits": 0,
+        "branch_only_commits": 0,
+        "worktree": "."
+      },
+      {
+        "branch": "claude/range-inspector-v1",
+        "head": "c5578fef9d068086d08bfb052de64e86a96ffdcf",
+        "time": "2026-11-17T02:47:20+01:00",
+        "subject": "Range inspector v1: audit corrections (no candidate cap, censor across daily break, NFP removed, equal-weighted VR vs real baseline); disclosed rerun; report rewritten",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 90,
+        "worktree": ".worktrees/level-life-v1"
+      },
+      {
+        "branch": "claude/level-life-v1",
+        "head": "8832716cc67ff71a3235fb3582ad5e6d4396db83",
+        "time": "2026-11-16T03:08:31+01:00",
+        "subject": "Level life v1: report on train + validation, gates G1-G3 not met; audit corrections; evaluation sealed",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 85,
+        "worktree": null
+      },
+      {
+        "branch": "claude/channel-skill-v1",
+        "head": "fdcdd8e99c6bbfd96ee01a97227ebfebc89d53a2",
+        "time": "2026-11-15T12:10:27+01:00",
+        "subject": "Addendum 3: volume-profile hypothesis closed on train+validation; evaluation stays sealed",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 81,
+        "worktree": ".worktrees/channel-skill-v1"
+      },
+      {
+        "branch": "claude/causal-map-v1",
+        "head": "54abb05fe54c3452b7b098d5c8c4df2b8c4dc4ec",
+        "time": "2026-11-13T17:54:17+01:00",
+        "subject": "Addendum 5: second blind review, readability verdict and map acceptance as description",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 67,
+        "worktree": ".worktrees/causal-map-v1"
+      },
+      {
+        "branch": "claude/vwap-excursion-v1",
+        "head": "4243f7804ceff57bce0131e67b29f49f9152ba0a",
+        "time": "2026-11-13T05:39:07+01:00",
+        "subject": "Report: VWAP excursion v1 stages 1-2, gate verdicts V0-V5 and V1b, audit addendum folded in",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 39,
+        "worktree": ".worktrees/vwap-excursion-v1"
+      },
+      {
+        "branch": "claude/place-memory-v1",
+        "head": "6e7bea7cac367cc758239bca127a8d700d1966eb",
+        "time": "2026-11-12T06:38:23+01:00",
+        "subject": "Report title covers stages A-C and addenda 1-3",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 26,
+        "worktree": ".worktrees/place-memory-v1"
+      },
+      {
+        "branch": "codex/favorable-risk-v1",
+        "head": "5afa089aa2486e5489ab0cc536968980e5818fbd",
+        "time": "2026-11-11T17:03:05+01:00",
+        "subject": "Document verified risk study and sealed visual counterexamples",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 9,
+        "worktree": ".worktrees/favorable-risk-v1"
+      },
+      {
+        "branch": "codex/exit-assistant-v1",
+        "head": "2f2c007c9d51a344045d07a975e757756aea863f",
+        "time": "2026-11-11T14:46:23+01:00",
+        "subject": "Build reproducible exit assistant with causal execution and blind visual review",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 6,
+        "worktree": ".worktrees/exit-assistant-v1"
+      },
+      {
+        "branch": "claude/sequence-representation-v1",
+        "head": "8a5244a8c504a49116c4e5026a3e814914590359",
+        "time": "2026-11-11T10:32:31+01:00",
+        "subject": "Probe whether the order of past legs carries information beyond volatility",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 5,
+        "worktree": "D:/scalper-mini/asc-v14"
+      },
+      {
+        "branch": "claude/opening-competition-v1",
+        "head": "c95c701013f5ea762544e426b98237c2e221dcd5",
+        "time": "2026-11-11T03:03:12+01:00",
+        "subject": "Train opening-competition models with side ladders, action priors and nulls",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 4,
+        "worktree": null
+      },
+      {
+        "branch": "claude/scenario-lab-v1.4",
+        "head": "3e9cdecfc59f0277f4286d1b737f7d87bf93db89",
+        "time": "2026-11-11T02:00:29+01:00",
+        "subject": "Plan opening-competition training: side ladders, action priors and a 7-hour run",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 3,
+        "worktree": null
+      },
+      {
+        "branch": "claude/scenario-lab-v1",
+        "head": "649065eb251caa3b003f3d9c3ae2ed3512b5982d",
+        "time": "2026-11-10T03:48:33+01:00",
+        "subject": "Add scenario lab: readable scenarios, shadow portfolio and sleeping-expert manager",
+        "origin_head": null,
+        "main_only_commits": 7,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/poi-null-calibration-v1",
+        "head": "b20cf1aed25f1776e4329c405d33dc9de89762ad",
+        "time": "2026-11-09T18:37:58+01:00",
+        "subject": "Add causal POI null controls, sensitivity calibration and source audit",
+        "origin_head": null,
+        "main_only_commits": 8,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/poi-mechanical-trader-v1",
+        "head": "2670d575dd3967ab03ef91e44e1785a525f449ad",
+        "time": "2026-11-07T02:09:04+01:00",
+        "subject": "Add auditable mechanical POI trader and replay controls",
+        "origin_head": null,
+        "main_only_commits": 9,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/poi-interaction-v1",
+        "head": "b5b2963f92a210912b6add930d4024b98a7463ab",
+        "time": "2026-11-06T23:14:38+01:00",
+        "subject": "Build causal POI retest audit and visual semantic replay",
+        "origin_head": null,
+        "main_only_commits": 10,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/trader-object-roadmap",
+        "head": "9fb206d7141c6818f309a967f425cf2c62b294c0",
+        "time": "2026-11-06T18:33:40+01:00",
+        "subject": "Document POI trader questions and research roadmap",
+        "origin_head": null,
+        "main_only_commits": 11,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/trader-replay-game",
+        "head": "0ed818d4c088cf37db0acfd0688bf169c5f9246b",
+        "time": "2026-11-05T22:18:02+01:00",
+        "subject": "Add causal trader replay game and practical target-loss review standard",
+        "origin_head": null,
+        "main_only_commits": 12,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opening-potential-machine",
+        "head": "5cf5b48226134d602459b65032f48fa708f50e50",
+        "time": "2026-11-05T20:17:53+01:00",
+        "subject": "Build opening-potential machine with price memory and coherent analogues",
+        "origin_head": null,
+        "main_only_commits": 13,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/adaptive-day-learning",
+        "head": "7c17f0f1eefbf91bd89fc2b3792ff3d84613b51e",
+        "time": "2026-11-05T16:59:06+01:00",
+        "subject": "Study causal previous and current session adaptation",
+        "origin_head": null,
+        "main_only_commits": 14,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/relative-episode-target-lab",
+        "head": "371cc6b39545028d625e1ffc846014a77862aa5a",
+        "time": "2026-11-05T16:05:29+01:00",
+        "subject": "Add causal relative-episode target and probability study",
+        "origin_head": null,
+        "main_only_commits": 15,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/loser-five-week-study",
+        "head": "8b28eba372306abd97ac72059cc3ecd28b06c165",
+        "time": "2026-11-02T01:34:19+01:00",
+        "subject": "research: extend loser study by five weeks and test causal adaptation",
+        "origin_head": "8b28eba372306abd97ac72059cc3ecd28b06c165",
+        "main_only_commits": 16,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/loser-target-lab",
+        "head": "e6a6dca82432f354732ebd59e09800df0bea1e5d",
+        "time": "2026-11-02T00:57:33+01:00",
+        "subject": "research: test directional loser targets and separate paper risk experiments",
+        "origin_head": null,
+        "main_only_commits": 17,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/two-day-strategy-lab",
+        "head": "2f2b1dc9f27ed3c4c180acc1fc3d12f6f5671fc1",
+        "time": "2026-11-01T23:59:22+01:00",
+        "subject": "research: evaluate two-day entry strategy selection and market interpretation",
+        "origin_head": null,
+        "main_only_commits": 18,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/hypothesis-atlas-v1",
+        "head": "e194c3b98ec682f4f312ab314933933cbab21768",
+        "time": "2026-11-01T22:42:10+01:00",
+        "subject": "research: add visual atlas of causal local hypotheses",
+        "origin_head": null,
+        "main_only_commits": 19,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/feature-readiness-v2",
+        "head": "54dfad9f9cb11874b0948eef154fdc81960540d5",
+        "time": "2026-11-01T12:52:27+01:00",
+        "subject": "docs: audit representation readiness and preserve reproducible evidence",
+        "origin_head": "54dfad9f9cb11874b0948eef154fdc81960540d5",
+        "main_only_commits": 20,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/research-topn-crossing-labels",
+        "head": "b6a6bab60cef8a62855f20a6284e27d8e934d430",
+        "time": "2026-10-27T02:17:01+01:00",
+        "subject": "research: build and audit weekly top-N first-crossing labels",
+        "origin_head": null,
+        "main_only_commits": 24,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/baseline-0.3.0",
+        "head": "b36e7cdb88c89414d4ecc6149c148829f19e7926",
+        "time": "2026-10-27T00:54:45+01:00",
+        "subject": "chore: freeze pre-learning 0.3.0 baseline and data provenance",
+        "origin_head": null,
+        "main_only_commits": 25,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/library-foundation-v1",
+        "head": "54398158b87964289ad4fc7d1ad0fc2259cf5186",
+        "time": "2026-10-26T23:45:58+01:00",
+        "subject": "feat: unify market library contracts and guard causal inputs",
+        "origin_head": null,
+        "main_only_commits": 26,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/archive/research-2026-10-26",
+        "head": "59f2fde203ad6129beb7bed58b9bbf87caa634c8",
+        "time": "2026-10-26T18:17:37+01:00",
+        "subject": "archive: preserve complete research state before library extraction",
+        "origin_head": null,
+        "main_only_commits": 28,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/crossing-path-target-v6",
+        "head": "10540ba2ca66deb0aba2cfcff9d7f1b05ac2f849",
+        "time": "2026-10-22T23:38:18+02:00",
+        "subject": "Preserve historical audit probes and exclude local run scratch files",
+        "origin_head": null,
+        "main_only_commits": 29,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/market-representation-v1",
+        "head": "10540ba2ca66deb0aba2cfcff9d7f1b05ac2f849",
+        "time": "2026-10-22T23:38:18+02:00",
+        "subject": "Preserve historical audit probes and exclude local run scratch files",
+        "origin_head": null,
+        "main_only_commits": 29,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opportunity-risk-filter-v5",
+        "head": "10540ba2ca66deb0aba2cfcff9d7f1b05ac2f849",
+        "time": "2026-10-22T23:38:18+02:00",
+        "subject": "Preserve historical audit probes and exclude local run scratch files",
+        "origin_head": "10540ba2ca66deb0aba2cfcff9d7f1b05ac2f849",
+        "main_only_commits": 29,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opportunity-soft-id-v4",
+        "head": "3915ef77968ca480a52c169b6c58cfa887b5156b",
+        "time": "2026-10-22T21:25:16+02:00",
+        "subject": "Record four-run bounded-ID results and Sol 6.1 visual audit",
+        "origin_head": "3915ef77968ca480a52c169b6c58cfa887b5156b",
+        "main_only_commits": 33,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opportunity-context-v3",
+        "head": "5753f942dff166365a20ecfc562837d770ec97db",
+        "time": "2026-10-22T20:41:18+02:00",
+        "subject": "Record eight-run context experiment and Sol 6.1 visual audit",
+        "origin_head": "5753f942dff166365a20ecfc562837d770ec97db",
+        "main_only_commits": 37,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opportunity-pipeline-v2",
+        "head": "feacd84385f70d13df08124e7b30df2ebca5cd11",
+        "time": "2026-10-22T19:04:58+02:00",
+        "subject": "Record 36-session experiment, context bottleneck and Sol 6.1 visual audit",
+        "origin_head": "feacd84385f70d13df08124e7b30df2ebca5cd11",
+        "main_only_commits": 43,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opportunity-pipeline-v1",
+        "head": "7483ebd792b46de7c1a661717a13fd988ccda32d",
+        "time": "2026-10-22T17:32:55+02:00",
+        "subject": "Record opportunity pipeline fits, diagnostics and Sol visual audit",
+        "origin_head": "7483ebd792b46de7c1a661717a13fd988ccda32d",
+        "main_only_commits": 46,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/crossing-map-target-v1",
+        "head": "73343a9dca0bdbdfb07bb9975d56c3893077aa91",
+        "time": "2026-10-22T14:47:16+02:00",
+        "subject": "Record opportunity loss research, analytical figures and Sol audit",
+        "origin_head": "73343a9dca0bdbdfb07bb9975d56c3893077aa91",
+        "main_only_commits": 49,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/vwap-bands-week-v1",
+        "head": "cb32abfceb55cc854ccc5c4b89526fa663ec26e4",
+        "time": "2026-10-22T12:52:26+02:00",
+        "subject": "results: record weekly VWAP geometry, scale matching and Sol visual audit",
+        "origin_head": "cb32abfceb55cc854ccc5c4b89526fa663ec26e4",
+        "main_only_commits": 53,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/bb-crossing-bank-v1",
+        "head": "6997552e1d94239e875e807c42e5e9b6467214c7",
+        "time": "2026-10-22T08:32:55+02:00",
+        "subject": "results: audit Bollinger targets, event dependence and negative account controls",
+        "origin_head": "6997552e1d94239e875e807c42e5e9b6467214c7",
+        "main_only_commits": 55,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/flow-response-context-v2",
+        "head": "925bb44d914bc5827d706df8a4ada80e27b71d23",
+        "time": "2026-10-22T06:57:12+02:00",
+        "subject": "results: hard first-hit targets are rougher than learned probabilities",
+        "origin_head": "925bb44d914bc5827d706df8a4ada80e27b71d23",
+        "main_only_commits": 58,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/opportunity-episodes-v1",
+        "head": "386e35d4d0fd4a6860da77d29a80791b8bb308d5",
+        "time": "2026-10-22T03:44:14+02:00",
+        "subject": "results: record opportunity episode experiment and independent Sol visual audit",
+        "origin_head": "386e35d4d0fd4a6860da77d29a80791b8bb308d5",
+        "main_only_commits": 65,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "claude/cognition-v1",
+        "head": "ab748619f6b363648287a91be9881dafe38488e7",
+        "time": "2026-10-21T03:02:46+02:00",
+        "subject": "results: scalper mind stage 1 on A2 and B",
+        "origin_head": "ab748619f6b363648287a91be9881dafe38488e7",
+        "main_only_commits": 72,
+        "branch_only_commits": 0,
+        "worktree": null
+      },
+      {
+        "branch": "codex/repository-foundation",
+        "head": "0c2c848b9228d370782c0badeb79b657d067b944",
+        "time": "2026-10-19T13:33:26+02:00",
+        "subject": "Gym and playground update",
+        "origin_head": "0c2c848b9228d370782c0badeb79b657d067b944",
+        "main_only_commits": 86,
+        "branch_only_commits": 0,
+        "worktree": null
+      }
+    ],
+    "recent_commits": [
+      {
+        "date": "2026-11-24T23:09:41+01:00",
+        "hash": "ce07d2cfe289584bb24863e21bae7cbd5c9a98fc",
+        "parents": "ad011716ca3b744ff53053c57bc98d749817e870",
+        "subject": "Собрать арену: торговая система как конфигурация модулей"
+      },
+      {
+        "date": "2026-11-24T22:38:09+01:00",
+        "hash": "ad011716ca3b744ff53053c57bc98d749817e870",
+        "parents": "9ef4fa2d57e8d83091e43791199bd72947d5dc05",
+        "subject": "Сохранить исходники исследований research_results под Git"
+      },
+      {
+        "date": "2026-11-24T18:49:10+01:00",
+        "hash": "9ef4fa2d57e8d83091e43791199bd72947d5dc05",
+        "parents": "87befce979fbe86b2b64a231b73fb89ae5802774",
+        "subject": "Проверить детектор встречного Renko на 44 недельных шагах GC"
+      },
+      {
+        "date": "2026-11-24T18:48:17+01:00",
+        "hash": "87befce979fbe86b2b64a231b73fb89ae5802774",
+        "parents": "25f7596a794b10fd23fae42d9f02c9daa2c2bf31",
+        "subject": "Сохранить эксперименты сопровождения амплитуды и контроля прибыли"
+      },
+      {
+        "date": "2026-11-24T18:48:13+01:00",
+        "hash": "25f7596a794b10fd23fae42d9f02c9daa2c2bf31",
+        "parents": "65fe6359b4c8b35f269c6408f244388947f1879a",
+        "subject": "Разделить потенциал амплитуды и результат исполнимых действий"
+      },
+      {
+        "date": "2026-11-24T18:48:09+01:00",
+        "hash": "65fe6359b4c8b35f269c6408f244388947f1879a",
+        "parents": "c34633f2b89486390f48fd67fc9284df660497c3",
+        "subject": "Разделить контакт с уровнем, удержание и управление риском"
+      },
+      {
+        "date": "2026-11-24T18:48:05+01:00",
+        "hash": "c34633f2b89486390f48fd67fc9284df660497c3",
+        "parents": "5d4c298958e82d7e9cc0eece7a31617b83779706",
+        "subject": "Расширить сценарные проверки управления позицией"
+      },
+      {
+        "date": "2026-11-24T18:48:02+01:00",
+        "hash": "5d4c298958e82d7e9cc0eece7a31617b83779706",
+        "parents": "f5e0d51c098c7a86dca47833133065c17396e1ff",
+        "subject": "Представить движение цены кирпичами Renko с объёмом"
+      },
+      {
+        "date": "2026-11-24T18:47:59+01:00",
+        "hash": "f5e0d51c098c7a86dca47833133065c17396e1ff",
+        "parents": "649065eb251caa3b003f3d9c3ae2ed3512b5982d",
+        "subject": "Учесть спред GC в ценах исполнения и обнулить дополнительную комиссию"
+      },
+      {
+        "date": "2026-11-17T02:47:20+01:00",
+        "hash": "c5578fef9d068086d08bfb052de64e86a96ffdcf",
+        "parents": "1a8f605fd651d191e11cba661d5d02b4b5f0979e",
+        "subject": "Range inspector v1: audit corrections (no candidate cap, censor across daily break, NFP removed, equal-weighted VR vs real baseline); disclosed rerun; report rewritten"
+      },
+      {
+        "date": "2026-11-17T02:41:43+01:00",
+        "hash": "1a8f605fd651d191e11cba661d5d02b4b5f0979e",
+        "parents": "4e786799731f5813f562c555fcff6b7aa2c7d856",
+        "subject": "Range inspector v1: volume-shuffle control — viscosity is time at price, not volume"
+      },
+      {
+        "date": "2026-11-17T02:41:13+01:00",
+        "hash": "4e786799731f5813f562c555fcff6b7aa2c7d856",
+        "parents": "da723f5413dcf0f90efd3518757c6425917b9355",
+        "subject": "Range inspector v1: clocks, GC tape viscosity, XAU replication, visuals, report (pre-audit)"
+      },
+      {
+        "date": "2026-11-17T02:35:34+01:00",
+        "hash": "da723f5413dcf0f90efd3518757c6425917b9355",
+        "parents": "3e0b9afe84b65b4478f505eccf87c7b781a93bba",
+        "subject": "Range inspector v1: builder and analysis; strata frozen from state only"
+      },
+      {
+        "date": "2026-11-17T02:34:07+01:00",
+        "hash": "3e0b9afe84b65b4478f505eccf87c7b781a93bba",
+        "parents": "8832716cc67ff71a3235fb3582ad5e6d4396db83",
+        "subject": "Range inspector v1: contract and config (before any outcome)"
+      },
+      {
+        "date": "2026-11-16T03:08:31+01:00",
+        "hash": "8832716cc67ff71a3235fb3582ad5e6d4396db83",
+        "parents": "62a0cf066db7438db874e0cdb977e4fe1dbce3fd",
+        "subject": "Level life v1: report on train + validation, gates G1-G3 not met; audit corrections; evaluation sealed"
+      },
+      {
+        "date": "2026-11-16T02:53:33+01:00",
+        "hash": "62a0cf066db7438db874e0cdb977e4fe1dbce3fd",
+        "parents": "4b18ce3f926db9f884bed0647f54a74c9754078d",
+        "subject": "Level life v1: analysis code; strata frozen from state only (before outcomes)"
+      },
+      {
+        "date": "2026-11-16T02:50:00+01:00",
+        "hash": "4b18ce3f926db9f884bed0647f54a74c9754078d",
+        "parents": "ff1c3ad05192888333ba2edf7fc422ac34e472d1",
+        "subject": "Level life v1, addendum 1 (after a 2-day smoke, no outcomes read): box = last contracting swing with lineage; detector, measures, visual"
+      },
+      {
+        "date": "2026-11-16T02:43:03+01:00",
+        "hash": "ff1c3ad05192888333ba2edf7fc422ac34e472d1",
+        "parents": "fdcdd8e99c6bbfd96ee01a97227ebfebc89d53a2",
+        "subject": "Level life v1: contract and config before the first run"
+      },
+      {
+        "date": "2026-11-15T12:10:27+01:00",
+        "hash": "fdcdd8e99c6bbfd96ee01a97227ebfebc89d53a2",
+        "parents": "a8fae7c8eb14984957c97a91137327d61be37936",
+        "subject": "Addendum 3: volume-profile hypothesis closed on train+validation; evaluation stays sealed"
+      },
+      {
+        "date": "2026-11-15T12:08:37+01:00",
+        "hash": "a8fae7c8eb14984957c97a91137327d61be37936",
+        "parents": "da15a983a2316754ce7ee53dbcf5ee2e4fdb4f15",
+        "subject": "Report: volume profile v1 on train + validation, gate P1 not met by any variant; evaluation sealed"
+      },
+      {
+        "date": "2026-11-15T11:43:16+01:00",
+        "hash": "da15a983a2316754ce7ee53dbcf5ee2e4fdb4f15",
+        "parents": "c0fa47a6537bc460e0cd86cb021712f4e6d2551f",
+        "subject": "Volume profile v1 (ADDENDUM_2): raw-MBO trades, causal R/D/P profiles, intents V1-V4, sign-null / dwell / shifted controls, sealed evaluation, native verification, visuals, tests"
+      },
+      {
+        "date": "2026-11-15T07:28:12+01:00",
+        "hash": "c0fa47a6537bc460e0cd86cb021712f4e6d2551f",
+        "parents": "d7bcbd61a1dfffcc84e7b13815c79ec40d211368",
+        "subject": "Addendum 2: final channel verdicts recorded; declare volume-profile hypothesis V1-V4"
+      },
+      {
+        "date": "2026-11-15T07:26:24+01:00",
+        "hash": "d7bcbd61a1dfffcc84e7b13815c79ec40d211368",
+        "parents": "29205fa53440cce70db3bc4ec249b20366f80efe",
+        "subject": "Report: channel skill final answer, links 5-6 and the single evaluation opening, gates C2/C3/C5/C6 failed"
+      },
+      {
+        "date": "2026-11-15T07:26:24+01:00",
+        "hash": "29205fa53440cce70db3bc4ec249b20366f80efe",
+        "parents": "07141226da05ff7fa78a31204d945c0bd0b8944c",
+        "subject": "Link 5 correction v1b (audit): E2/E3 pivot along the trade must have its extreme after the entry; verify checks it"
+      }
+    ],
+    "arena_worktree_changes_at_inspection": [
+      {
+        "status": "M",
+        "path": ".worktrees/arena-v1/arena/account.py",
+        "sha256": "ea32c8bc9a10665bae7174a42d9e76bbc4bb3fd1356312c6ce998a8da5745df4"
+      },
+      {
+        "status": "M",
+        "path": ".worktrees/arena-v1/arena/report.py",
+        "sha256": "65a342b6440cc5a36ae6f54afbc874d61bda9faca382a3bc606f8be8e32275ad"
+      },
+      {
+        "status": "M",
+        "path": ".worktrees/arena-v1/tests/test_barrier_simulation.py",
+        "sha256": "d707553213868669cf00203184de7dfe8dcf6c85e8008647417322e4007c5cf9"
+      },
+      {
+        "status": "M",
+        "path": ".worktrees/arena-v1/tests/test_execution.py",
+        "sha256": "9f8a01f09b6c168171f145fd15d3021565dd39a4033fe3b586f52c548abc56c5"
+      },
+      {
+        "status": "M",
+        "path": ".worktrees/arena-v1/tests/test_opportunity.py",
+        "sha256": "2c4d51d9f942742fbaa3db1c58f0a2b11a4d25725c9fd629d2ee201ba5d3d5af"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/clock_pulse.py",
+        "sha256": "7e8c993de2e3fa610894c579866306d88b636a348b62e62bd783e1fc7397b6a9"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/context_experts.py",
+        "sha256": "b0639bca23632a3e0837582979dab0abadff3884b2c85f9191b439ba6c043c55"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/mech_analysis.py",
+        "sha256": "22ba9a665dfabe76ff069a405526e629ae62e0f0cd3023b7d09a230638b7bdf0"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/mech_horizons.py",
+        "sha256": "68e8f1df5f761febef6f4184adb9afe6ec5e7455a5bcf611f23b994dc142d8cb"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/mech_report.py",
+        "sha256": "8ab63fc9a9025cfcc5453c1700d2240f6a7c906879fcdfcf6677f3b165cdfe61"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/mech_run.py",
+        "sha256": "4f8cf8e1b3244b7f2262b8dbf0a00a165bfb8e8f2d94cc2728fd424ba804b6c0"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/mechanics.py",
+        "sha256": "3f35fa419700068759385ec90b92ded7162859b3e942e1c8cad065aabd443028"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/nyo_surface.py",
+        "sha256": "ec243416c615d4fe1524620950328c7b82bb539b560123f7d856ab4c754ab255"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/prequential.py",
+        "sha256": "9b4892fc89e1904575eca8df93abf74398888a9a3b23eeffbd6c19cce66ab587"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/smart_trader.py",
+        "sha256": "8be7c4feec68493c4304b5efdeb1150e687b641bdd3deb879775ac5e45dfea82"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/spectral_map.py",
+        "sha256": "1ead456437caad3ea134fc8fc0747d5c36888ab3bd7b456e29f42faf96bf72cc"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/arena/spectral_run.py",
+        "sha256": "d3e26ca1c447b1f2af8d548c5bae7f470936665da1f6f5b3d631ca134f18bc38"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/docs/MECH_BASELINE_RU.md",
+        "sha256": "ba4a3410fd5a34f712ccd836301fe3dcc197597689aa3238fdd1d021d278d171"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/tests/test_mechanics.py",
+        "sha256": "d1c279069b8002086598f0d469ee019734d1e456eecdea80421aa293ad61a2d2"
+      },
+      {
+        "status": "??",
+        "path": ".worktrees/arena-v1/tests/test_spectral_map.py",
+        "sha256": "005e7de7c01bfdf12d814fed66b944f3e18fe16ff557f5225ef9bd27ad56b374"
+      }
+    ],
+    "origin_checked_with": "git ls-remote --heads origin"
+  },
+  "raw_files": [
+    {
+      "path": "data/raw/ctrader/L2_DOM/01 08 26/merge_manifest.json",
+      "bytes": 1427
+    },
+    {
+      "path": "data/raw/ctrader/L2_DOM/01 08 26/merged_depth_quotes_2026-07-27_to_2026-07-31.parquet",
+      "bytes": 469172054,
+      "rows": 71451892,
+      "schema": [
+        "timestamp",
+        "quote_id",
+        "bid",
+        "ask",
+        "size",
+        "type"
+      ]
+    },
+    {
+      "path": "data/raw/ctrader/L2_DOM/05 09 26/merge_manifest.json",
+      "bytes": 1424
+    },
+    {
+      "path": "data/raw/ctrader/L2_DOM/05 09 26/merged_depth_quotes_2026-08-31_to_2026-09-04.parquet",
+      "bytes": 496688214,
+      "rows": 75921622,
+      "schema": [
+        "timestamp",
+        "quote_id",
+        "bid",
+        "ask",
+        "size",
+        "type"
+      ]
+    },
+    {
+      "path": "data/raw/ctrader/L2_DOM/08 08 26/merge_manifest.json",
+      "bytes": 1424
+    },
+    {
+      "path": "data/raw/ctrader/L2_DOM/08 08 26/merged_depth_quotes_2026-08-03_to_2026-08-07.parquet",
+      "bytes": 443404337,
+      "rows": 67052209,
+      "schema": [
+        "timestamp",
+        "quote_id",
+        "bid",
+        "ask",
+        "size",
+        "type"
+      ]
+    },
+    {
+      "path": "data/raw/ctrader/L2_DOM/dataset2.rar",
+      "bytes": 763506998
+    },
+    {
+      "path": "data/raw/ctrader/OHLC/xauusd_m1_full.csv",
+      "bytes": 541073522,
+      "rows": 4983415,
+      "first_utc": "2012-06-19T22:24:00+00:00",
+      "last_utc": "2026-09-10T14:48:00+00:00",
+      "volume_field": "tick_volume"
+    },
+    {
+      "path": "data/raw/GC_MBO_2026-05-03_to_2026-05-15.dbn.manifest.json",
+      "bytes": 577,
+      "interval_utc": [
+        "2026-05-03T00:00:00Z",
+        "2026-05-16T00:00:00Z"
+      ],
+      "selected_records": 45103379
+    },
+    {
+      "path": "data/raw/GC_MBO_2026-05-03_to_2026-05-15.dbn.zst",
+      "bytes": 864351139
+    },
+    {
+      "path": "data/raw/GC_MBO_2026-05-04_to_2026-05-09.dbn.manifest.json",
+      "bytes": 347,
+      "interval_utc": [
+        "2026-05-04T00:00:00Z",
+        "2026-05-10T00:00:00Z"
+      ],
+      "selected_records": 21583913
+    },
+    {
+      "path": "data/raw/GC_MBO_2026-05-04_to_2026-05-09.dbn.zst",
+      "bytes": 413331351
+    },
+    {
+      "path": "data/raw/GC_MBO_2026-05-10_to_2026-05-16.dbn.manifest.json",
+      "bytes": 347,
+      "interval_utc": [
+        "2026-05-10T00:00:00Z",
+        "2026-05-17T00:00:00Z"
+      ],
+      "selected_records": 23275892
+    },
+    {
+      "path": "data/raw/GC_MBO_2026-05-10_to_2026-05-16.dbn.zst",
+      "bytes": 446534929
+    },
+    {
+      "path": "data/raw/GLBX-20260805-FTTJQEK3T3.README.md",
+      "bytes": 4553
+    },
+    {
+      "path": "data/raw/GLBX-20260805-FTTJQEK3T3.zip",
+      "bytes": 25528081861,
+      "dataset": "GLBX.MDP3",
+      "schema": "mbo",
+      "symbols": [
+        "GC.FUT"
+      ],
+      "query_utc_half_open": [
+        "2025-10-01",
+        "2026-07-31"
+      ],
+      "dbn_members": 10,
+      "first_member": "glbx-mdp3-20251001-20251031.mbo.dbn.zst",
+      "last_member": "glbx-mdp3-20260701-20260730.mbo.dbn.zst"
+    },
+    {
+      "path": "data/raw/GLBX-20260902-AHVTK4GAWB-Aug-1-Sep-2_2026.zip",
+      "bytes": 3331832209,
+      "dataset": "GLBX.MDP3",
+      "schema": "mbo",
+      "symbols": [
+        "GC.FUT"
+      ],
+      "query_utc_half_open": [
+        "2026-08-01",
+        "2026-09-02"
+      ],
+      "dbn_members": 27,
+      "first_member": "glbx-mdp3-20260802.mbo.dbn.zst",
+      "last_member": "glbx-mdp3-20260901.mbo.dbn.zst"
+    },
+    {
+      "path": "data/raw/GLBX-20261124-34MFR88BP5.zip",
+      "bytes": 759971517,
+      "dataset": "GLBX.MDP3",
+      "schema": "mbo",
+      "symbols": [
+        "GC.FUT"
+      ],
+      "query_utc_half_open": [
+        "2026-09-07",
+        "2026-09-12"
+      ],
+      "dbn_members": 5,
+      "first_member": "glbx-mdp3-20260907.mbo.dbn.zst",
+      "last_member": "glbx-mdp3-20260911.mbo.dbn.zst"
+    },
+    {
+      "path": "data/raw/GLBX-20261124-WEVYPW8KX8.zip",
+      "bytes": 524863539,
+      "dataset": "GLBX.MDP3",
+      "schema": "mbo",
+      "symbols": [
+        "GC.FUT"
+      ],
+      "query_utc_half_open": [
+        "2026-09-02",
+        "2026-09-05"
+      ],
+      "dbn_members": 3,
+      "first_member": "glbx-mdp3-20260902.mbo.dbn.zst",
+      "last_member": "glbx-mdp3-20260904.mbo.dbn.zst"
+    }
+  ],
+  "external_raw_candidates": [
+    {
+      "path": "C:/Users/New/Downloads/GLBX-20261124-LT66WYFYG8.zip",
+      "bytes": 857158150,
+      "dataset": "GLBX.MDP3",
+      "schema": "mbo",
+      "symbols": [
+        "GC.FUT"
+      ],
+      "query_utc_half_open": [
+        "2026-09-21",
+        "2026-09-26"
+      ],
+      "dbn_members": 5,
+      "first_member": "glbx-mdp3-20260921.mbo.dbn.zst",
+      "last_member": "glbx-mdp3-20260925.mbo.dbn.zst"
+    }
+  ],
+  "human_label_archives": [
+    {
+      "path": "data/labels/TRADER_1-kingmaster_trade_labels_v1.zip",
+      "bytes": 5854674,
+      "member_count": 95,
+      "summary_members": [
+        "TRADER_1-kingmaster/summary.json",
+        "TRADER_1-kingmaster/manifest.json"
+      ]
+    },
+    {
+      "path": "data/labels/TRADER_2-fazal-king_broad_trade_labels_v2.zip",
+      "bytes": 469179,
+      "member_count": 19,
+      "summary_members": [
+        "TRADER_2-fazal-king_broad_v2/summary.json",
+        "TRADER_2-fazal-king_broad_v2/manifest.json"
+      ]
+    },
+    {
+      "path": "data/labels/TRADER_3-aitrader_trade_labels_v1.zip",
+      "bytes": 1917631,
+      "member_count": 74,
+      "summary_members": [
+        "TRADER_3-aitrader_trade_labels_v1/summary.json"
+      ]
+    },
+    {
+      "path": "data/labels/TRADER_6_KUMAR_LABEL_FAVORABLE_PATH_RESEARCH_V1_20260819_FULL.zip",
+      "bytes": 1930789,
+      "member_count": 63,
+      "summary_members": [
+        "TRADER_6_KUMAR_LABEL_FAVORABLE_PATH_RESEARCH_V1_20260819/manifests/INPUT_LINEAGE.json",
+        "TRADER_6_KUMAR_LABEL_FAVORABLE_PATH_RESEARCH_V1_20260819/outputs/claim_summary.json",
+        "TRADER_6_KUMAR_LABEL_FAVORABLE_PATH_RESEARCH_V1_20260819/outputs/style_summary.json"
+      ]
+    }
+  ],
+  "gc_admission": {
+    "manifest": "data/derived/full_mbo_v1/manifest.json",
+    "catalog": "data/derived/full_mbo_v1/training_catalog.json",
+    "audit_overlay": ".local_archive/research-2026-10-26/reports/full_mbo_v1/audit_20261016/training_admission_overlay.json",
+    "trade_manifest": "data/derived/trades_v1/trades_manifest.json",
+    "source_members": 37,
+    "feature_rows": 21937619,
+    "entry_allowed_rows": 10803255,
+    "source_gaps": [
+      {
+        "start_utc": "2026-07-31 00:00:00+00:00",
+        "end_utc": "2026-08-01 00:00:00+00:00"
+      }
+    ],
+    "weeks": 49,
+    "captures_by_status": {
+      "COMPLETE": 288,
+      "EXCLUDED": 3
+    },
+    "catalog_rows": 291,
+    "catalog_distinct_dates": 287,
+    "catalog_eligible_captures": 231,
+    "audit_overlay_eligible_captures": 230,
+    "complete_noncontext_unique_dates": 236,
+    "audited_unique_dates": 229,
+    "trade_files": 229,
+    "trade_events": 27359666,
+    "audited_with_trades_dates": 228,
+    "audited_without_trades": [
+      "2026-07-03"
+    ],
+    "trades_without_audited_unique_capture": [
+      "2026-02-25"
+    ],
+    "audited_with_trades_first_last": [
+      "2025-10-01",
+      "2026-09-01"
+    ],
+    "verified_trade_file_sha256": 229
+  },
+  "derived_datasets": [
+    {
+      "name": "arena_v1",
+      "path": "data/derived/arena_v1",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 444,
+      "bytes": 1084901071,
+      "extensions": {
+        ".parquet": 440,
+        ".json": 4
+      },
+      "entry": "data/derived/arena_v1"
+    },
+    {
+      "name": "basket_multimonth_v1",
+      "path": "data/derived/basket_multimonth_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 2397,
+      "bytes": 5497985700,
+      "extensions": {
+        ".npy": 1904,
+        ".json": 493
+      },
+      "entry": "data/derived/basket_multimonth_v1/catalog.json"
+    },
+    {
+      "name": "bb_crossing_bank_v2",
+      "path": "data/derived/bb_crossing_bank_v2",
+      "category": "события, альтернативы и цели",
+      "files": 715,
+      "bytes": 2143098748,
+      "extensions": {
+        ".parquet": 476,
+        ".json": 239
+      },
+      "entry": "data/derived/bb_crossing_bank_v2/manifest.json"
+    },
+    {
+      "name": "bb_crossing_bank_v3",
+      "path": "data/derived/bb_crossing_bank_v3",
+      "category": "события, альтернативы и цели",
+      "files": 715,
+      "bytes": 2228786740,
+      "extensions": {
+        ".parquet": 476,
+        ".json": 239
+      },
+      "entry": "data/derived/bb_crossing_bank_v3/manifest.json"
+    },
+    {
+      "name": "cluster_v3",
+      "path": "data/derived/cluster_v3",
+      "category": "признаки, сделки и представление рынка",
+      "files": 1,
+      "bytes": 14537,
+      "extensions": {
+        ".json": 1
+      },
+      "entry": "data/derived/cluster_v3/manifest.json"
+    },
+    {
+      "name": "crossing_map_target_v1",
+      "path": "data/derived/crossing_map_target_v1",
+      "category": "события, альтернативы и цели",
+      "files": 27,
+      "bytes": 16895236,
+      "extensions": {
+        ".parquet": 21,
+        ".json": 6
+      },
+      "entry": "data/derived/crossing_map_target_v1/manifest.json"
+    },
+    {
+      "name": "crossing_map_target_v1_superseded_ids",
+      "path": "data/derived/crossing_map_target_v1_superseded_ids",
+      "category": "события, альтернативы и цели",
+      "files": 27,
+      "bytes": 16894477,
+      "extensions": {
+        ".parquet": 21,
+        ".json": 6
+      },
+      "entry": "data/derived/crossing_map_target_v1_superseded_ids/manifest.json"
+    },
+    {
+      "name": "crossing_path_target_v6",
+      "path": "data/derived/crossing_path_target_v6",
+      "category": "события, альтернативы и цели",
+      "files": 61,
+      "bytes": 244859764,
+      "extensions": {
+        ".parquet": 40,
+        ".json": 21
+      },
+      "entry": "data/derived/crossing_path_target_v6/manifest.json"
+    },
+    {
+      "name": "favorable_series_v1",
+      "path": "data/derived/favorable_series_v1",
+      "category": "события, альтернативы и цели",
+      "files": 31,
+      "bytes": 249948742,
+      "extensions": {
+        ".parquet": 25,
+        ".joblib": 4,
+        ".json": 1,
+        ".npy": 1
+      },
+      "entry": "data/derived/favorable_series_v1/2026-07-30_cells.parquet"
+    },
+    {
+      "name": "feature_week_v1",
+      "path": "data/derived/feature_week_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 170,
+      "bytes": 4503785747,
+      "extensions": {
+        ".parquet": 118,
+        ".json": 47,
+        ".png": 4,
+        ".html": 1
+      },
+      "entry": "data/derived/feature_week_v1/parallel2/manifest.json"
+    },
+    {
+      "name": "feature_week_v2",
+      "path": "data/derived/feature_week_v2",
+      "category": "признаки, сделки и представление рынка",
+      "files": 201,
+      "bytes": 8523955939,
+      "extensions": {
+        ".parquet": 116,
+        ".json": 65,
+        ".npz": 11,
+        ".png": 8
+      },
+      "entry": "data/derived/feature_week_v2/benchmark_serial/manifest.json"
+    },
+    {
+      "name": "features_may_extension_v1",
+      "path": "data/derived/features_may_extension_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 25,
+      "bytes": 559745150,
+      "extensions": {
+        ".json": 13,
+        ".parquet": 12
+      },
+      "entry": "data/derived/features_may_extension_v1/manifest.json"
+    },
+    {
+      "name": "features_may_roll_v1",
+      "path": "data/derived/features_may_roll_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 13,
+      "bytes": 324682443,
+      "extensions": {
+        ".json": 7,
+        ".parquet": 6
+      },
+      "entry": "data/derived/features_may_roll_v1/manifest.json"
+    },
+    {
+      "name": "features_v1",
+      "path": "data/derived/features_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 25,
+      "bytes": 812335944,
+      "extensions": {
+        ".json": 13,
+        ".parquet": 12
+      },
+      "entry": "data/derived/features_v1/manifest.json"
+    },
+    {
+      "name": "features_v2",
+      "path": "data/derived/features_v2",
+      "category": "признаки, сделки и представление рынка",
+      "files": 49,
+      "bytes": 1372080592,
+      "extensions": {
+        ".json": 25,
+        ".parquet": 24
+      },
+      "entry": "data/derived/features_v2/manifest.json"
+    },
+    {
+      "name": "finalized_gym_v2",
+      "path": "data/derived/finalized_gym_v2",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 33,
+      "bytes": 236003018,
+      "extensions": {
+        ".npy": 32,
+        ".json": 1
+      },
+      "entry": "data/derived/finalized_gym_v2/2026-08-03/manifest.json"
+    },
+    {
+      "name": "finalized_market_v2",
+      "path": "data/derived/finalized_market_v2",
+      "category": "обработка MBO, книг и секунд",
+      "files": 80,
+      "bytes": 250335736,
+      "extensions": {
+        ".zst": 56,
+        ".json": 13,
+        ".parquet": 10,
+        ".html": 1
+      },
+      "entry": "data/derived/finalized_market_v2/catalog.json"
+    },
+    {
+      "name": "finalized_market_v2_r2",
+      "path": "data/derived/finalized_market_v2_r2",
+      "category": "обработка MBO, книг и секунд",
+      "files": 82,
+      "bytes": 250340527,
+      "extensions": {
+        ".zst": 56,
+        ".json": 15,
+        ".parquet": 10,
+        ".html": 1
+      },
+      "entry": "data/derived/finalized_market_v2_r2/catalog.json"
+    },
+    {
+      "name": "flow_context_v2",
+      "path": "data/derived/flow_context_v2",
+      "category": "признаки, сделки и представление рынка",
+      "files": 300,
+      "bytes": 415318927,
+      "extensions": {
+        ".parquet": 162,
+        ".json": 110,
+        ".pkl": 28
+      },
+      "entry": "data/derived/flow_context_v2/manifest.json"
+    },
+    {
+      "name": "full_mbo_v1",
+      "path": "data/derived/full_mbo_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 2785,
+      "bytes": 35008238518,
+      "extensions": {
+        ".json": 1623,
+        ".parquet": 1161,
+        ".npy": 1
+      },
+      "entry": "data/derived/full_mbo_v1/manifest.json"
+    },
+    {
+      "name": "hold_close_pilot",
+      "path": "data/derived/hold_close_pilot",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 9,
+      "bytes": 842075,
+      "extensions": {
+        ".json": 7,
+        ".parquet": 1,
+        ".npy": 1
+      },
+      "entry": "data/derived/hold_close_pilot/manifest.json"
+    },
+    {
+      "name": "hold_close_v1",
+      "path": "data/derived/hold_close_v1",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 434,
+      "bytes": 75907125,
+      "extensions": {
+        ".json": 262,
+        ".parquet": 86,
+        ".npy": 86
+      },
+      "entry": "data/derived/hold_close_v1/manifest.json"
+    },
+    {
+      "name": "hotpath_v1",
+      "path": "data/derived/hotpath_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 111,
+      "bytes": 185753158,
+      "extensions": {
+        ".parquet": 110,
+        ".json": 1
+      },
+      "entry": "data/derived/hotpath_v1/2025-10-02.parquet"
+    },
+    {
+      "name": "market_may_extension_v1",
+      "path": "data/derived/market_may_extension_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 73,
+      "bytes": 378643845,
+      "extensions": {
+        ".json": 37,
+        ".parquet": 36
+      },
+      "entry": "data/derived/market_may_extension_v1/manifest.json"
+    },
+    {
+      "name": "market_may_roll_v1",
+      "path": "data/derived/market_may_roll_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 37,
+      "bytes": 171808743,
+      "extensions": {
+        ".json": 19,
+        ".parquet": 18
+      },
+      "entry": "data/derived/market_may_roll_v1/manifest.json"
+    },
+    {
+      "name": "market_representation_v1",
+      "path": "data/derived/market_representation_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 45,
+      "bytes": 259787944,
+      "extensions": {
+        ".parquet": 30,
+        ".json": 11,
+        ".npz": 4
+      },
+      "entry": "data/derived/market_representation_v1/manifest.json"
+    },
+    {
+      "name": "market_v1",
+      "path": "data/derived/market_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 74,
+      "bytes": 542755645,
+      "extensions": {
+        ".json": 38,
+        ".parquet": 36
+      },
+      "entry": "data/derived/market_v1/manifest.json"
+    },
+    {
+      "name": "market_v2",
+      "path": "data/derived/market_v2",
+      "category": "обработка MBO, книг и секунд",
+      "files": 121,
+      "bytes": 921396148,
+      "extensions": {
+        ".parquet": 72,
+        ".json": 49
+      },
+      "entry": "data/derived/market_v2/manifest.json"
+    },
+    {
+      "name": "opportunity_episodes_v1",
+      "path": "data/derived/opportunity_episodes_v1",
+      "category": "события, альтернативы и цели",
+      "files": 276,
+      "bytes": 69250989,
+      "extensions": {
+        ".parquet": 146,
+        ".json": 110,
+        ".pkl": 20
+      },
+      "entry": "data/derived/opportunity_episodes_v1/manifest.json"
+    },
+    {
+      "name": "opportunity_signatures_v1",
+      "path": "data/derived/opportunity_signatures_v1",
+      "category": "события, альтернативы и цели",
+      "files": 435,
+      "bytes": 21781841,
+      "extensions": {
+        ".parquet": 324,
+        ".json": 111
+      },
+      "entry": "data/derived/opportunity_signatures_v1/manifest.json"
+    },
+    {
+      "name": "opportunity_signatures_validation_v1",
+      "path": "data/derived/opportunity_signatures_validation_v1",
+      "category": "события, альтернативы и цели",
+      "files": 175,
+      "bytes": 8835664,
+      "extensions": {
+        ".parquet": 129,
+        ".json": 46
+      },
+      "entry": "data/derived/opportunity_signatures_validation_v1/manifest.json"
+    },
+    {
+      "name": "passive_execution_v1",
+      "path": "data/derived/passive_execution_v1",
+      "category": "очередь и проверка пассивного исполнения",
+      "files": 218,
+      "bytes": 19984219,
+      "extensions": {
+        ".json": 110,
+        ".parquet": 108
+      },
+      "entry": "data/derived/passive_execution_v1/manifest.json"
+    },
+    {
+      "name": "passive_execution_v5",
+      "path": "data/derived/passive_execution_v5",
+      "category": "очередь и проверка пассивного исполнения",
+      "files": 218,
+      "bytes": 19948900,
+      "extensions": {
+        ".json": 110,
+        ".parquet": 108
+      },
+      "entry": "data/derived/passive_execution_v5/manifest.json"
+    },
+    {
+      "name": "passive_execution_validation_v1",
+      "path": "data/derived/passive_execution_validation_v1",
+      "category": "очередь и проверка пассивного исполнения",
+      "files": 88,
+      "bytes": 8281612,
+      "extensions": {
+        ".json": 45,
+        ".parquet": 43
+      },
+      "entry": "data/derived/passive_execution_validation_v1/manifest.json"
+    },
+    {
+      "name": "passive_execution_validation_v5",
+      "path": "data/derived/passive_execution_validation_v5",
+      "category": "очередь и проверка пассивного исполнения",
+      "files": 88,
+      "bytes": 8240365,
+      "extensions": {
+        ".json": 45,
+        ".parquet": 43
+      },
+      "entry": "data/derived/passive_execution_validation_v5/manifest.json"
+    },
+    {
+      "name": "path_v1",
+      "path": "data/derived/path_v1",
+      "category": "события, альтернативы и цели",
+      "files": 326,
+      "bytes": 657294112,
+      "extensions": {
+        ".json": 110,
+        ".npz": 108,
+        ".parquet": 108
+      },
+      "entry": "data/derived/path_v1/manifest.json"
+    },
+    {
+      "name": "player_v1",
+      "path": "data/derived/player_v1",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 122,
+      "bytes": 1646988198,
+      "extensions": {
+        ".npy": 110,
+        ".json": 12
+      },
+      "entry": "data/derived/player_v1/week1/manifest.json"
+    },
+    {
+      "name": "playground_august_1500",
+      "path": "data/derived/playground_august_1500",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 591,
+      "bytes": 1096447780,
+      "extensions": {
+        ".npy": 546,
+        ".json": 45
+      },
+      "entry": "data/derived/playground_august_1500/manifest.json"
+    },
+    {
+      "name": "queue_state_v1",
+      "path": "data/derived/queue_state_v1",
+      "category": "очередь и проверка пассивного исполнения",
+      "files": 217,
+      "bytes": 2740557,
+      "extensions": {
+        ".json": 109,
+        ".parquet": 108
+      },
+      "entry": "data/derived/queue_state_v1/manifest.json"
+    },
+    {
+      "name": "queue_state_validation_v1",
+      "path": "data/derived/queue_state_validation_v1",
+      "category": "очередь и проверка пассивного исполнения",
+      "files": 87,
+      "bytes": 1064464,
+      "extensions": {
+        ".json": 44,
+        ".parquet": 43
+      },
+      "entry": "data/derived/queue_state_validation_v1/manifest.json"
+    },
+    {
+      "name": "raw_may_extension_v1",
+      "path": "data/derived/raw_may_extension_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 13,
+      "bytes": 1555327299,
+      "extensions": {
+        ".bin": 12,
+        ".json": 1
+      },
+      "entry": "data/derived/raw_may_extension_v1/manifest.json"
+    },
+    {
+      "name": "raw_may_roll_v1",
+      "path": "data/derived/raw_may_roll_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 7,
+      "bytes": 706135051,
+      "extensions": {
+        ".bin": 6,
+        ".json": 1
+      },
+      "entry": "data/derived/raw_may_roll_v1/manifest.json"
+    },
+    {
+      "name": "raw_v1",
+      "path": "data/derived/raw_v1",
+      "category": "обработка MBO, книг и секунд",
+      "files": 13,
+      "bytes": 2284641654,
+      "extensions": {
+        ".bin": 12,
+        ".json": 1
+      },
+      "entry": "data/derived/raw_v1/manifest.json"
+    },
+    {
+      "name": "representation_v1",
+      "path": "data/derived/representation_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 217,
+      "bytes": 20051964,
+      "extensions": {
+        ".json": 109,
+        ".parquet": 108
+      },
+      "entry": "data/derived/representation_v1/manifest.json"
+    },
+    {
+      "name": "representation_validation_v1",
+      "path": "data/derived/representation_validation_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 87,
+      "bytes": 8018951,
+      "extensions": {
+        ".json": 44,
+        ".parquet": 43
+      },
+      "entry": "data/derived/representation_validation_v1/manifest.json"
+    },
+    {
+      "name": "scalper_mind_v1",
+      "path": "data/derived/scalper_mind_v1",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 7,
+      "bytes": 435221574,
+      "extensions": {
+        ".parquet": 7
+      },
+      "entry": "data/derived/scalper_mind_v1/knowledge_A2.parquet"
+    },
+    {
+      "name": "scalper_v1",
+      "path": "data/derived/scalper_v1",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 218,
+      "bytes": 1610910878,
+      "extensions": {
+        ".json": 110,
+        ".parquet": 108
+      },
+      "entry": "data/derived/scalper_v1/manifest.json"
+    },
+    {
+      "name": "scientific_pipeline_v1",
+      "path": "data/derived/scientific_pipeline_v1",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 73,
+      "bytes": 4344099,
+      "extensions": {
+        ".json": 53,
+        ".parquet": 13,
+        ".pt": 7
+      },
+      "entry": "data/derived/scientific_pipeline_v1/null_independent/summary.json"
+    },
+    {
+      "name": "scientific_pipeline_v2",
+      "path": "data/derived/scientific_pipeline_v2",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 320,
+      "bytes": 754169163,
+      "extensions": {
+        ".parquet": 187,
+        ".json": 90,
+        ".npy": 36,
+        ".pt": 7
+      },
+      "entry": "data/derived/scientific_pipeline_v2/runs/mlp_geometry_seed17/summary.json"
+    },
+    {
+      "name": "scientific_pipeline_v3",
+      "path": "data/derived/scientific_pipeline_v3",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 345,
+      "bytes": 883208737,
+      "extensions": {
+        ".parquet": 196,
+        ".json": 105,
+        ".npy": 36,
+        ".pt": 8
+      },
+      "entry": "data/derived/scientific_pipeline_v3/runs/tcn_micro_legacy_crossing_id_seed17/summary.json"
+    },
+    {
+      "name": "scientific_pipeline_v4",
+      "path": "data/derived/scientific_pipeline_v4",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 44,
+      "bytes": 166608791,
+      "extensions": {
+        ".json": 32,
+        ".parquet": 8,
+        ".pt": 4
+      },
+      "entry": "data/derived/scientific_pipeline_v4/runs/tcn_micro_restored_soft_crossing_id_seed17/summary.json"
+    },
+    {
+      "name": "scientific_pipeline_v5",
+      "path": "data/derived/scientific_pipeline_v5",
+      "category": "игрок, обучение и экспериментальные наборы",
+      "files": 185,
+      "bytes": 418836931,
+      "extensions": {
+        ".parquet": 106,
+        ".json": 57,
+        ".npy": 20,
+        ".pt": 2
+      },
+      "entry": "data/derived/scientific_pipeline_v5/runs/filter_seed17/summary.json"
+    },
+    {
+      "name": "target_loss_audit_v1",
+      "path": "data/derived/target_loss_audit_v1",
+      "category": "события, альтернативы и цели",
+      "files": 7,
+      "bytes": 139636764,
+      "extensions": {
+        ".parquet": 7
+      },
+      "entry": "data/derived/target_loss_audit_v1/2025-10-01_dense.parquet"
+    },
+    {
+      "name": "telegram_labels_v1",
+      "path": "data/derived/telegram_labels_v1",
+      "category": "внешняя разметка трейдеров",
+      "files": 246,
+      "bytes": 24748899,
+      "extensions": {
+        ".jpg": 137,
+        ".csv": 45,
+        ".json": 17,
+        ".md": 12
+      },
+      "entry": "data/derived/telegram_labels_v1/ohlc_cache_identity.json"
+    },
+    {
+      "name": "trades_v1",
+      "path": "data/derived/trades_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 231,
+      "bytes": 330631226,
+      "extensions": {
+        ".parquet": 229,
+        ".md": 1,
+        ".json": 1
+      },
+      "entry": "data/derived/trades_v1/PROVENANCE_RU.md"
+    },
+    {
+      "name": "volsense_v1",
+      "path": "data/derived/volsense_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 946,
+      "bytes": 1161413691,
+      "extensions": {
+        ".json": 474,
+        ".parquet": 472
+      },
+      "entry": "data/derived/volsense_v1/manifest.json"
+    },
+    {
+      "name": "vwap_bands_week_v1",
+      "path": "data/derived/vwap_bands_week_v1",
+      "category": "признаки, сделки и представление рынка",
+      "files": 11,
+      "bytes": 217278824,
+      "extensions": {
+        ".parquet": 11
+      },
+      "entry": "data/derived/vwap_bands_week_v1/2026-02-01_trades.parquet"
+    }
+  ],
+  "research_stores": [
+    {
+      "name": "arena_v1",
+      "path": "data/research/arena_v1",
+      "files": 40,
+      "bytes": 1203804367,
+      "extensions": {
+        ".parquet": 22,
+        ".json": 8,
+        ".csv": 6,
+        ".md": 2
+      },
+      "entry": "data/research/arena_v1/runs/vol_hgb_L2-5245c30d-20261124-225138/REPORT_RU.md"
+    },
+    {
+      "name": "player_v1",
+      "path": "data/research/player_v1",
+      "files": 800,
+      "bytes": 684545290,
+      "extensions": {
+        ".json": 210,
+        ".npz": 176,
+        ".parquet": 175,
+        ".csv": 175
+      },
+      "entry": "data/research/player_v1/run_001/summary.json"
+    },
+    {
+      "name": "player_v2",
+      "path": "data/research/player_v2",
+      "files": 5277,
+      "bytes": 905691716,
+      "extensions": {
+        ".npz": 2017,
+        ".json": 1014,
+        ".csv": 1011,
+        ".parquet": 1008
+      },
+      "entry": "data/research/player_v2/run_001/summary.json"
+    },
+    {
+      "name": "player_v3",
+      "path": "data/research/player_v3",
+      "files": 813,
+      "bytes": 6557124291,
+      "extensions": {
+        ".npy": 780,
+        ".json": 33
+      },
+      "entry": "data/research/player_v3/memory_001/manifest.json"
+    }
+  ],
+  "legacy_stores": [
+    {
+      "name": "bb_crossing_bank_v1",
+      "path": "data/legacy/bb_crossing_bank_v1",
+      "files": 852,
+      "bytes": 620545416,
+      "extensions": {
+        ".parquet": 595,
+        ".json": 219,
+        ".pkl": 38
+      },
+      "entry": "data/legacy/bb_crossing_bank_v1/manifest.json"
+    },
+    {
+      "name": "bb_crossing_bank_v1_superseded_id",
+      "path": "data/legacy/bb_crossing_bank_v1_superseded_id",
+      "files": 122,
+      "bytes": 57059780,
+      "extensions": {
+        ".parquet": 91,
+        ".json": 31
+      },
+      "entry": "data/legacy/bb_crossing_bank_v1_superseded_id/2025-10-01.json"
+    }
+  ],
+  "studies": [
+    {
+      "name": "adaptive_learning_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/adaptive_learning_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/adaptive_learning_v1",
+      "evidence": "research_results/adaptive_learning_v1/study_v1/report.html",
+      "package_guide": "experiments/adaptive_learning_v1/README.md",
+      "type": "прогноз и память",
+      "finding": "Выпущены 13 119 пятиминутных вопросов на 25 последующих датах, два ответа UNKNOWN. Проверены поправки по прошлым разрешившимся эпизодам и возврат к базовой оценке."
+    },
+    {
+      "name": "amplitude_context_v2",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/amplitude_context_v2",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/amplitude_context_v2",
+      "evidence": "research_results/amplitude_context_v2/cash_ranking.csv",
+      "package_guide": "experiments/amplitude_context_v2/README.md",
+      "type": "сравнение действий",
+      "finding": "Построены сравнения доступных входов внутри амплитуды и отдельный денежный рейтинг. Контекст и действие привязаны к одному состоянию."
+    },
+    {
+      "name": "amplitude_oracle_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/amplitude_oracle_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/amplitude_oracle_v1",
+      "evidence": "research_results/amplitude_oracle_v1/development_v1/analysis/summary.json",
+      "package_guide": "experiments/amplitude_oracle_v1/README.md",
+      "type": "ретроспективный учитель",
+      "finding": "Перебраны планы из одного известного состояния GC с учётом пути и необходимого риска. Лучший вариант при раскрытом будущем даёт верхнюю границу."
+    },
+    {
+      "name": "amplitude_player_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/amplitude_player_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/amplitude_player_v1",
+      "evidence": "research_results/amplitude_player_v1/REPORT_RU.md",
+      "package_guide": "experiments/amplitude_player_v1/README.md",
+      "type": "счёт XAUUSD",
+      "finding": "Калибровка выбрала WAIT. Активная защита дала +22,93 за 52 сделки против +33,91 USD/oz у простого стопа на тех же входах."
+    },
+    {
+      "name": "amplitude_trailing_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/amplitude_trailing_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/amplitude_trailing_v1",
+      "evidence": "research_results/amplitude_trailing_v1/REPORT_RU.md",
+      "package_guide": "experiments/amplitude_trailing_v1/README.md",
+      "type": "риск и перенос",
+      "finding": "История стенок помогала ранжировать следующий оборот, прямой прогноз тяжёлой потери отсекал опасные входы. Перенос прибавки к чистой прибыли не установлен."
+    },
+    {
+      "name": "causal_map_v1",
+      "category": "представление, признаки, будущие события",
+      "implementation": ".worktrees/causal-map-v1/experiments/causal_map_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/causal-map-v1/research_results/causal_map_v1",
+      "evidence": ".worktrees/causal-map-v1/docs/research/causal_map_v1_20261113.md",
+      "package_guide": ".worktrees/causal-map-v1/experiments/causal_map_v1/CONTRACT.md",
+      "type": "описание рынка",
+      "finding": "Построена читаемая карта движения, усилия и остановок. На проверке карта типов остановки не подтвердила различение будущего дрейфа."
+    },
+    {
+      "name": "channel_profile_input_audit_20261115",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": "research_results/channel_profile_input_audit_20261115",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/channel_profile_input_audit_20261115",
+      "evidence": "research_results/channel_profile_input_audit_20261115/index.html",
+      "package_guide": null,
+      "type": "аудит данных",
+      "finding": "Интерактивный аудит показывает, какие входы доступны каналам и профилю и как определено время решения."
+    },
+    {
+      "name": "channel_skill_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": ".worktrees/channel-skill-v1/experiments/channel_skill_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/channel-skill-v1/research_results/channel_skill_v1",
+      "evidence": ".worktrees/channel-skill-v1/docs/research/channel_skill_v1_20261115.md",
+      "package_guide": ".worktrees/channel-skill-v1/experiments/channel_skill_v1/CONTRACT.md",
+      "type": "счёт и проверка правила",
+      "finding": "У каналов проверены касание, заявка и выход. Четыре заключительных критерия не пройдены."
+    },
+    {
+      "name": "contact_player_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/contact_player_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/contact_player_v1",
+      "evidence": "research_results/contact_player_v1/policy_summary.csv",
+      "package_guide": "experiments/contact_player_v1/README_RU.md",
+      "type": "счёт GC",
+      "finding": "На 95 более поздних контактах активное ожидание привело к трём заявкам на −1,50 USD/oz. Выбранный на калибровке режим оставался в WAIT."
+    },
+    {
+      "name": "context_risk_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/context_risk_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/context_risk_v1",
+      "evidence": "research_results/context_risk_v1/study_cost_v4/summary.json",
+      "package_guide": "experiments/context_risk_v1/README.md",
+      "type": "счёт и размер",
+      "finding": "В сохранённой исторической экономике hot2 дал −98,31 против −258,75 у единичного размера на тех же 993 сделках."
+    },
+    {
+      "name": "continuation_lab_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/continuation_lab_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/continuation_lab_v1",
+      "evidence": "research_results/continuation_lab_v1/verified_v1/report.html",
+      "package_guide": "experiments/continuation_lab_v1/README.md",
+      "type": "состояние и replay",
+      "finding": "Построены описания продолжения эпизода. Префиксная сверка по пяти дням и воспроизведение 48 счетов проверяют механику."
+    },
+    {
+      "name": "edge_diagnostics_v1",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": "experiments/edge_diagnostics_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/edge_diagnostics_v1",
+      "evidence": "research_results/edge_diagnostics_v1/cost_audit_v1/report.html",
+      "package_guide": "experiments/edge_diagnostics_v1/README.md",
+      "type": "аудит экономики",
+      "finding": "Выполнена часть по сохранённым исполнениям и стоимости, состояние остальных проверок указано в контракте."
+    },
+    {
+      "name": "episode_context_plan_20261114",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": null,
+      "git_examples_with_package": [],
+      "result_directory": "research_results/episode_context_plan_20261114",
+      "evidence": "research_results/episode_context_plan_20261114/plan.json",
+      "package_guide": "docs/research/EPISODE_CONTEXT_HOLD_PLAN_20261114_RU.md",
+      "type": "план",
+      "finding": "Зафиксированы задачи для локального потока, эпизодов и ведения. Сам план не содержит нового обучения."
+    },
+    {
+      "name": "exit_assistant_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": ".worktrees/exit-assistant-v1/experiments/exit_assistant_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/exit-assistant-v1/research_results/exit_assistant_v1",
+      "evidence": ".worktrees/exit-assistant-v1/docs/research/exit_assistant_v1_20261111.md",
+      "package_guide": ".worktrees/exit-assistant-v1/experiments/exit_assistant_v1/README.md",
+      "type": "счёт GC",
+      "finding": "Обученный помощник выхода не прошёл отбор на замену базового выхода. Validation сохранил baseline."
+    },
+    {
+      "name": "favorable_risk_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": ".worktrees/favorable-risk-v1/experiments/favorable_risk_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/favorable-risk-v1/research_results/favorable_risk_v1",
+      "evidence": ".worktrees/favorable-risk-v1/docs/research/favorable_risk_v1_20261111.md",
+      "package_guide": ".worktrees/favorable-risk-v1/experiments/favorable_risk_v1/README.md",
+      "type": "риск до цели",
+      "finding": "Чистое достижение цели в test наблюдалось в 2 из 13 выбранных случаев. Три равных контроля дали 3/13, 4/13 и 1/13."
+    },
+    {
+      "name": "feature_action_atlas_20261122",
+      "category": "представление, признаки, будущие события",
+      "implementation": "research_results/feature_action_atlas_20261122",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/feature_action_atlas_20261122",
+      "evidence": "research_results/feature_action_atlas_20261122/README_RU.md",
+      "package_guide": null,
+      "type": "атлас событий и действий",
+      "finding": "24 интерактивные карточки связывают признаки, выбор выхода, прогнозы и фактические исполнения."
+    },
+    {
+      "name": "feature_week_v1",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/feature_week_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "data/derived/feature_week_v1",
+      "evidence": "experiments/feature_week_v1/README.md",
+      "package_guide": "experiments/feature_week_v1/README.md",
+      "type": "материализация",
+      "finding": "Подготовлен объявленный недельный профиль признаков и масок по доступным публикациям. Применение к стратегии требует отдельного опыта."
+    },
+    {
+      "name": "feature_week_v2",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/feature_week_v2",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "data/derived/feature_week_v2",
+      "evidence": "experiments/feature_week_v2/README.md",
+      "package_guide": "experiments/feature_week_v2/README.md",
+      "type": "материализация и сверка",
+      "finding": "Проверены точные VWAP по сделкам, спектральные окна, границы полос и инвариантность к перезапуску. Сохранены снимки входа модели."
+    },
+    {
+      "name": "gc_break_risk_20261124",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_break_risk_20261124",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_break_risk_20261124",
+      "evidence": "research_results/gc_break_risk_20261124/REPORT_RU.md",
+      "package_guide": null,
+      "type": "риск и действия",
+      "finding": "Риск встречного кирпича воспроизводимо ранжируется. Проверены отдельные способы применить прогноз до сделки и внутри позиции, экономический эффект зависит от действия и периода."
+    },
+    {
+      "name": "gc_brick_teacher_20261123",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_brick_teacher_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_brick_teacher_20261123",
+      "evidence": "research_results/gc_brick_teacher_20261123/README_RU.md",
+      "package_guide": null,
+      "type": "учитель",
+      "finding": "115 031 предложению соответствуют 81 363 уникальные публикации на пяти масштабах. Получены будущие метки и атлас без обучения политики на них."
+    },
+    {
+      "name": "gc_brick_uplift_20261123",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_brick_uplift_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_brick_uplift_20261123",
+      "evidence": "research_results/gc_brick_uplift_20261123/REPORT_RU.md",
+      "package_guide": null,
+      "type": "перенос GC",
+      "finding": "На следующих 45 датах июньский фильтр Re500/3 разрешал худшие входы. Изменение цели на риск раннего слома улучшило разделение, разрешённая группа осталась убыточной."
+    },
+    {
+      "name": "gc_feature_map_4w_20261123",
+      "category": "представление, признаки, будущие события",
+      "implementation": "research_results/gc_feature_map_4w_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_feature_map_4w_20261123",
+      "evidence": "research_results/gc_feature_map_4w_20261123/REPORT_RU.md",
+      "package_guide": null,
+      "type": "прогноз и выход GC",
+      "finding": "Модель ранжирует достижение порогов признаков. Лучшие выбранные выходы уступили таймеру на последней неделе, фиксированный июньский short-план потерял на всех четырёх следующих неделях."
+    },
+    {
+      "name": "gc_label_inspector_20261123",
+      "category": "представление, признаки, будущие события",
+      "implementation": "research_results/gc_label_inspector_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_label_inspector_20261123",
+      "evidence": "research_results/gc_label_inspector_20261123/index.html",
+      "package_guide": null,
+      "type": "инспектор разметки",
+      "finding": "Сопоставляет время построения признака, появления метки, решения и денежного исхода."
+    },
+    {
+      "name": "gc_multitask_20261123",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_multitask_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_multitask_20261123",
+      "evidence": "research_results/gc_multitask_20261123/REPORT_RU.md",
+      "package_guide": null,
+      "type": "многозадачный прогноз",
+      "finding": "На одинаковых механиках сопоставлены денежная, вероятностная и MAE-цели, специализированные сети и синхронный контекст. Июньский перенос использует знакомые даты."
+    },
+    {
+      "name": "gc_renko100_20261123",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_renko100_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_renko100_20261123",
+      "evidence": "research_results/gc_renko100_20261123/REPORT_RU.md",
+      "package_guide": null,
+      "type": "представление и прогноз",
+      "finding": "Для кирпича сохранены время закрытия, фактический объём, скорость и отдача. Показана разница между наблюдением о пути и его ценностью для действия."
+    },
+    {
+      "name": "gc_session_trend_20261124",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_session_trend_20261124",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_session_trend_20261124",
+      "evidence": "research_results/gc_session_trend_20261124/REPORT_RU.md",
+      "package_guide": null,
+      "type": "перенос GC",
+      "finding": "Контекст сессий и пяти масштабов улучшал отбор против случайного участия на поздних 45 датах, но известный денежный итог оставался отрицательным."
+    },
+    {
+      "name": "gc_weekly_sequence_20261124",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/gc_weekly_sequence_20261124",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/gc_weekly_sequence_20261124",
+      "evidence": "research_results/gc_weekly_sequence_20261124/REPORT_RU.md",
+      "package_guide": null,
+      "type": "недельный прогноз и счёт GC",
+      "finding": "Длительность улучшилась в 43/44 неделях. Сторона первого ±4 около 0,5 AUC. Для отдельного замороженного правила известный результат +293,3 USD/oz, 47 открытых позиций с неизвестным закрытием."
+    },
+    {
+      "name": "hypothesis_atlas_v1",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/hypothesis_atlas_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/hypothesis_atlas_v1",
+      "evidence": "research_results/hypothesis_atlas_v1/initial_v1/report.html",
+      "package_guide": "experiments/hypothesis_atlas_v1/README.md",
+      "type": "атлас местных гипотез",
+      "finding": "Для пяти шаблонов сохранены 2 456 решений и 15 карточек. Измеряется различимость будущего пути и можно проверить контрпримеры."
+    },
+    {
+      "name": "landmark_rules_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/landmark_rules_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/landmark_rules_v1",
+      "evidence": "experiments/landmark_rules_v1/REPORT_RU.md",
+      "package_guide": "experiments/landmark_rules_v1/REPORT_RU.md",
+      "type": "механический replay",
+      "finding": "На GC испробованы решения до касания, при контакте и после перехода между заранее фиксированными ориентирами. Февральская проверка переноса исторически предшествует августовской разработке."
+    },
+    {
+      "name": "level_life_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": ".worktrees/level-life-v1/experiments/level_life_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/level-life-v1/research_results/level_life_v1",
+      "evidence": ".worktrees/level-life-v1/docs/research/level_life_v1_20261116.md",
+      "package_guide": ".worktrees/level-life-v1/experiments/level_life_v1/CONTRACT.md",
+      "type": "уровни и случайный контроль",
+      "finding": "Удержание у границы амплитуды воспроизводится в случайном блуждании. Наблюдение о слабой, мало посещавшейся границе осталось гипотезой после просмотра."
+    },
+    {
+      "name": "loser_lab_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/loser_lab_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/loser_lab_v1",
+      "evidence": "research_results/loser_lab_v1/initial_v1/report.html",
+      "package_guide": "experiments/loser_lab_v1/README.md",
+      "type": "диагностический учитель",
+      "finding": "Прямой прогноз неблагоприятного движения и бумажная игра с размером ставок рассмотрены отдельно. Геометрический проигрыш не равен денежному исходу инверсии."
+    },
+    {
+      "name": "loser_walkforward_v2",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/loser_walkforward_v2",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/loser_walkforward_v2",
+      "evidence": "research_results/loser_walkforward_v2/study_v1/report.html",
+      "package_guide": "experiments/loser_walkforward_v2/README.md",
+      "type": "хронологическая проверка",
+      "finding": "47 дней и 5 229 причинных точек. Для нескольких способов отбора частота первого проигрыша близка к 50%, результаты зависят от окна и поддержки."
+    },
+    {
+      "name": "mechanical_lab",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/mechanical_lab",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/mechanical_lab",
+      "evidence": "research_results/mechanical_lab/verified_v1/REPORT_RU.html",
+      "package_guide": "experiments/mechanical_lab/README.md",
+      "type": "механический replay",
+      "finding": "Лаборатория исполняет рецепт из модулей, хранит отклонённые действия и журналы. Опубликована сверка последовательного счёта и исполнения."
+    },
+    {
+      "name": "meta_player_20261121",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "research_results/meta_player_20261121",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/meta_player_20261121",
+      "evidence": "research_results/meta_player_20261121/REPORT_RU.md",
+      "package_guide": null,
+      "type": "счёт GC",
+      "finding": "Обязательное открытие по советам специалистов дало потери на обоих проверочных периодах. Пересчёт без добавочной комиссии сохранил отрицательный результат."
+    },
+    {
+      "name": "opening_competition_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": ".worktrees/level-life-v1/experiments/opening_competition_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": "research_results/opening_competition_v1",
+      "evidence": "research_results/opening_competition_v1/train_v1/real_result.json",
+      "package_guide": ".worktrees/level-life-v1/experiments/opening_competition_v1/README.md",
+      "type": "сравнение входов",
+      "finding": "В real_result все шесть выбранных на select вариантов ушли в минус на test, в том числе M2-mbo: +282,40 на select и −437,05 на test в исторической экономике."
+    },
+    {
+      "name": "opening_potential_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/opening_potential_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/opening_potential_v1",
+      "evidence": "research_results/opening_potential_v1/study_v1/report.html",
+      "package_guide": "experiments/opening_potential_v1/README.md",
+      "type": "оценка доступного пути",
+      "finding": "Построен замороженный оценщик по памяти цены и сопоставимым прошлым эпизодам. Его решения и случаи доступны для воспроизведения."
+    },
+    {
+      "name": "paired_action_target_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/paired_action_target_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/paired_action_target_v1",
+      "evidence": "research_results/paired_action_target_v1/verified_v1/report.html",
+      "package_guide": "experiments/paired_action_target_v1/README.md",
+      "type": "парные цели",
+      "finding": "Результаты альтернативных действий, срок созревания и стоимость исполнения привязаны к одному состоянию. Независимые строки легко перекрываются во времени."
+    },
+    {
+      "name": "place_memory_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": ".worktrees/place-memory-v1/experiments/place_memory_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/place-memory-v1/research_results/place_memory_v1",
+      "evidence": ".worktrees/place-memory-v1/docs/research/place_memory_v1_20261112.md",
+      "package_guide": ".worktrees/place-memory-v1/experiments/place_memory_v1/CONTRACT.md",
+      "type": "память места",
+      "finding": "В проверенных условиях память посещений не улучшила выбор приемлемого пути относительно контроля."
+    },
+    {
+      "name": "poi_interaction_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/poi_interaction_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/poi_interaction_v1",
+      "evidence": "docs/research/poi_interaction_review_20261106.md",
+      "package_guide": "experiments/poi_interaction_v1/README.md",
+      "type": "событие у уровня",
+      "finding": "Собраны причинный организатор ретестов и семантический replay. Первое касание, приём цены и разрешившийся исход имеют разные моменты доступности."
+    },
+    {
+      "name": "poi_null_audit_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/poi_null_audit_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/poi_null_audit_v1",
+      "evidence": "research_results/poi_null_audit_v1/study_v2/summary.json",
+      "package_guide": "experiments/poi_null_audit_v1/README.md",
+      "type": "контрольные миры",
+      "finding": "Есть явно разграниченные модели нуля и повторное построение событий на нулевых путях. Статус основного опыта COMPLETE_EXPOSED_NULL_PILOT."
+    },
+    {
+      "name": "poi_scalper_study_20261120",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "research_results/poi_scalper_study_20261120",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/poi_scalper_study_20261120",
+      "evidence": "research_results/poi_scalper_study_20261120/RESEARCH_RU.md",
+      "package_guide": null,
+      "type": "риск, вход и перенос",
+      "finding": "Поздние группы риска стопа различались от 20,6% до 64,5%. Вход к центру оставался в среднем убыточным даже в спокойной группе."
+    },
+    {
+      "name": "poi_trader_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/poi_trader_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/poi_trader_v1",
+      "evidence": "research_results/poi_trader_v1/study_v1/summary.json",
+      "package_guide": "experiments/poi_trader_v1/README.md",
+      "type": "механический replay",
+      "finding": "Фиксированные правила воспроизведены на двух знакомых UTC-датах, с отдельной BBO-экономикой и диагностикой bid."
+    },
+    {
+      "name": "price_level_memory_v1",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/price_level_memory_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/price_level_memory_v1",
+      "evidence": "research_results/price_level_memory_v1/mbo_scenes/manifest.json",
+      "package_guide": "experiments/price_level_memory_v1/README.md",
+      "type": "состояние рынка",
+      "finding": "Реализована карта прошлых взаимодействий по абсолютной цене, с поддержкой и границами эпох. Это наблюдаемая история места."
+    },
+    {
+      "name": "price_time_volume_review_20261114",
+      "category": "представление, признаки, будущие события",
+      "implementation": "research_results/price_time_volume_review_20261114",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/price_time_volume_review_20261114",
+      "evidence": "research_results/price_time_volume_review_20261114/index.html",
+      "package_guide": null,
+      "type": "визуальный обзор",
+      "finding": "В нескольких разрешениях показаны цена, время и объём. Можно сопоставлять смысл отображаемых признаков с лентой."
+    },
+    {
+      "name": "project_state_20261029",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": null,
+      "git_examples_with_package": [],
+      "result_directory": "research_results/project_state_20261029",
+      "evidence": "research_results/project_state_20261029/STATE_AND_LEARNING_TASK_RU.md",
+      "package_guide": null,
+      "type": "археология",
+      "finding": "Снимок библиотеки, целей, очереди и игроков на 29 октября. Его оценка готовности относится к той версии дерева."
+    },
+    {
+      "name": "range_game_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/range_game_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/range_game_v1",
+      "evidence": "research_results/range_game_v1/legal_summary.csv",
+      "package_guide": "experiments/range_game_v1/README.md",
+      "type": "игра в диапазоне",
+      "finding": "На общем счёте воспроизводятся открытие, удержание, закрытие, возможный новый вход, разворот и завершение игры. Сохранён отдельный контроль фильтра допуска."
+    },
+    {
+      "name": "range_inspector_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": ".worktrees/level-life-v1/experiments/range_inspector_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/level-life-v1/research_results/range_inspector_v1",
+      "evidence": ".worktrees/level-life-v1/docs/research/range_inspector_v1_20261117.md",
+      "package_guide": ".worktrees/level-life-v1/experiments/range_inspector_v1/CONTRACT.md",
+      "type": "проверка диапазонов",
+      "finding": "После исправлений данные поддерживают время пребывания у цены как гипотезу отражения в отдельных периодах. Перемешивание объёма внутри часа сохранило меру, поздняя оценка в этой ветке оставалась закрыта."
+    },
+    {
+      "name": "range_protection_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/range_protection_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/range_protection_v1",
+      "evidence": "research_results/range_protection_v1/protection.csv",
+      "package_guide": "experiments/range_protection_v1/gc_sequence.py",
+      "type": "управление позицией",
+      "finding": "Сохранены таблицы для выбора защиты и последовательная проверка GC. Это отдельная развилка относительно базового выхода."
+    },
+    {
+      "name": "re50_june",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/re50_june",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/re50_june",
+      "evidence": "research_results/re50_june/Re50_VWAP_POI.html",
+      "package_guide": null,
+      "type": "визуальный атлас",
+      "finding": "Есть июньские Renko, VWAP и посещения зон, с журналом попыток и интерактивным просмотром."
+    },
+    {
+      "name": "re50_policy_lab_20261123",
+      "category": "Renko, порядок событий и последовательности",
+      "implementation": "research_results/re50_policy_lab_20261123",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/re50_policy_lab_20261123",
+      "evidence": "research_results/re50_policy_lab_20261123/REPORT_RU.md",
+      "package_guide": null,
+      "type": "счёт GC",
+      "finding": "Общая очередь разыгрывает выбор из 15 действий по 115 031 возможности в десяти сессиях. События разных механик могут совпадать по времени."
+    },
+    {
+      "name": "readiness_audit_20261101",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": null,
+      "git_examples_with_package": [],
+      "result_directory": "research_results/readiness_audit_20261101",
+      "evidence": "docs/REPRESENTATION_READINESS_20261101_RU.md",
+      "package_guide": null,
+      "type": "аудит представления",
+      "finding": "Проверена недельная материализация 480 каналов и зафиксированы границы допуска входов к обучению."
+    },
+    {
+      "name": "regime_language_v1",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/regime_language_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/regime_language_v1",
+      "evidence": "research_results/regime_language_v1/verified_v1/report.html",
+      "package_guide": "experiments/regime_language_v1/README.md",
+      "type": "описание режима",
+      "finding": "Прошедшая нога, профиль времени у цены и VWAP разных часов дают разные контекстные вопросы. Отдельные пороговые слова почти постоянны на рассмотренных примерах."
+    },
+    {
+      "name": "relative_episode_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/relative_episode_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/relative_episode_v1",
+      "evidence": "research_results/relative_episode_v1/study_v4/report.html",
+      "package_guide": "experiments/relative_episode_v1/README.md",
+      "type": "цели будущего пути",
+      "finding": "Построено согласование исходов внутри горизонта. В исходном полном прогнозе обнаружены 493 из 39 357 нарушений вложенности между горизонтами 5 и 15 минут."
+    },
+    {
+      "name": "scalper_adapter_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/scalper_adapter_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/scalper_adapter_v1",
+      "evidence": "research_results/scalper_adapter_v1/verified_v4/report.html",
+      "package_guide": "experiments/scalper_adapter_v1/README.md",
+      "type": "представление решения",
+      "finding": "Строятся наблюдения и сходство для трейдерского просмотра. Денежная политика в этом модуле не обучалась."
+    },
+    {
+      "name": "scalper_view_audit_v1",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": "experiments/scalper_view_audit_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/scalper_view_audit_v1",
+      "evidence": "research_results/scalper_view_audit_v1/verified_v2/report.html",
+      "package_guide": "experiments/scalper_view_audit_v1/README.md",
+      "type": "визуальный аудит",
+      "finding": "Проверена задержка от последнего наблюдаемого события до подтверждения, отдельно от будущего экстремума и результата сделки."
+    },
+    {
+      "name": "scenario_lab_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/scenario_lab_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/scenario_lab_v1",
+      "evidence": "research_results/scenario_lab_v1/real_mid_cost_v4/summary.json",
+      "package_guide": "experiments/scenario_lab_v1/README.md",
+      "type": "сценарии и теневой счёт",
+      "finding": "Построены интерпретируемые сценарии, теневые позиции и менеджер активности. У версий этого опыта разные модели стоимости, в том числе mid с явным вычетом."
+    },
+    {
+      "name": "sequence_probe_v1",
+      "category": "представление, признаки, будущие события",
+      "implementation": ".worktrees/level-life-v1/experiments/sequence_probe_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": "research_results/sequence_probe_v1",
+      "evidence": "research_results/sequence_probe_v1/probe_v2/results.json",
+      "package_guide": ".worktrees/level-life-v1/experiments/sequence_probe_v1/README.md",
+      "type": "порядок прошлых ног",
+      "finding": "На реальном probe_v2 упорядоченное представление по ladder log loss не превзошло вариант с перемешанным порядком."
+    },
+    {
+      "name": "spread_audit_v1",
+      "category": "инвентаризация, готовность и диагностика",
+      "implementation": "research_results/spread_audit_v1/code",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/spread_audit_v1",
+      "evidence": "research_results/spread_audit_v1/STATUS.json",
+      "package_guide": null,
+      "type": "частичный аудит",
+      "finding": "Проведены выборочные сверки GC BBO и длительности спреда, также исследованы брокерские котировки. Работа остановлена по изменению задачи, как записано в STATUS.json."
+    },
+    {
+      "name": "story_similarity_v2",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/story_similarity_v2",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/story_similarity_v2",
+      "evidence": "research_results/story_similarity_v2/age_aligned_v1/report.html",
+      "package_guide": "experiments/story_similarity_v2/README.md",
+      "type": "память эпизода",
+      "finding": "Визуальная сверка выявила ошибочные аналоги противоположных движений. Сохранены варианты выравнивания по возрасту эпизода."
+    },
+    {
+      "name": "take_reverse_v1",
+      "category": "план, управление позицией и риском",
+      "implementation": "experiments/take_reverse_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/take_reverse_v1",
+      "evidence": "research_results/take_reverse_v1/results.csv",
+      "package_guide": "experiments/take_reverse_v1/README.md",
+      "type": "управление после тейка",
+      "finding": "Учебные цели задают стоимость альтернативных продолжений после тейка. Реальный переключатель и его исполнения вынесены в отдельный журнал."
+    },
+    {
+      "name": "topn_crossings",
+      "category": "представление, признаки, будущие события",
+      "implementation": "experiments/topn_crossings",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/topn_crossings",
+      "evidence": "research_results/topn_crossings/week_20260504_v2/REPORT.md",
+      "package_guide": "experiments/topn_crossings/README.md",
+      "type": "будущие события",
+      "finding": "Построены метки будущих первых пересечений и задача сопоставления альтернатив. Ретроспективный отбор top-N не является доступным в момент решения входом."
+    },
+    {
+      "name": "trader_replay_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/trader_replay_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/trader_replay_v1",
+      "evidence": "docs/research/trader_replay_review_20261105.md",
+      "package_guide": "experiments/trader_replay_v1/README.md",
+      "type": "человеческий replay",
+      "finding": "Сцену можно пройти по причинному префиксу, выбрать решение и затем раскрыть метки, ход цены и исход. Это средство проверки смысла действий."
+    },
+    {
+      "name": "two_day_strategy_v1",
+      "category": "правила, отбор, память и общий счёт",
+      "implementation": "experiments/two_day_strategy_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/two_day_strategy_v1",
+      "evidence": "research_results/two_day_strategy_v1/verified_v3/report.html",
+      "package_guide": "experiments/two_day_strategy_v1/README.md",
+      "type": "счёт и выбор по недавней истории",
+      "finding": "В verified_v3 ни одна стратегия не прошла основной критерий на девяти парах дней. Все восемь решений на следующий день были WAIT."
+    },
+    {
+      "name": "volume_profile_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": ".worktrees/channel-skill-v1/experiments/volume_profile_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/channel-skill-v1/research_results/volume_profile_v1",
+      "evidence": ".worktrees/channel-skill-v1/docs/research/volume_profile_v1_20261115.md",
+      "package_guide": null,
+      "type": "профиль цены и объёма",
+      "finding": "На train/validation 0 из 16 вариантов превысили заданную геометрическую планку. Итоговая оценка этой ветки осталась закрыта."
+    },
+    {
+      "name": "vwap_excursion_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": ".worktrees/vwap-excursion-v1/experiments/vwap_excursion_v1",
+      "git_examples_with_package": [
+        "claude/range-inspector-v1"
+      ],
+      "result_directory": ".worktrees/vwap-excursion-v1/research_results/vwap_excursion_v1",
+      "evidence": ".worktrees/vwap-excursion-v1/docs/research/vwap_excursion_v1_20261113.md",
+      "package_guide": ".worktrees/vwap-excursion-v1/experiments/vwap_excursion_v1/CONTRACT.md",
+      "type": "геометрия VWAP",
+      "finding": "В этапах 1–2 объявленные сценарии возврата не дали требуемого преимущества. Частота возврата зависит от исходной геометрии."
+    },
+    {
+      "name": "vwap_meta_map_review_20261114",
+      "category": "представление, признаки, будущие события",
+      "implementation": "research_results/vwap_meta_map_review_20261114",
+      "git_examples_with_package": [],
+      "result_directory": "research_results/vwap_meta_map_review_20261114",
+      "evidence": "research_results/vwap_meta_map_review_20261114/index.html",
+      "package_guide": null,
+      "type": "визуальный обзор",
+      "finding": "Подготовлены многомасштабные карты VWAP по конкретным дням с возможностью разбора локальных взаимодействий."
+    },
+    {
+      "name": "zone_conditional_v1",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/zone_conditional_v1",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/zone_conditional_v1",
+      "evidence": "research_results/zone_conditional_v1/verified_v1/report.html",
+      "package_guide": "experiments/zone_conditional_v1/README.md",
+      "type": "условие у зоны",
+      "finding": "Все механические ветви убыточны. На основной последующей неделе ни одна не превысила 95-й перцентиль своего случайного контроля."
+    },
+    {
+      "name": "zone_episode_lab",
+      "category": "место, границы, контекст и контроли",
+      "implementation": "experiments/zone_episode_lab",
+      "git_examples_with_package": [
+        "codex/context-adaptive-risk-v1",
+        "claude/arena-v1"
+      ],
+      "result_directory": "research_results/zone_episode_lab",
+      "evidence": "research_results/zone_episode_lab/execution_oracle.json",
+      "package_guide": "experiments/zone_episode_lab/README.md",
+      "type": "зона и альтернативный путь",
+      "finding": "Проверены описания зон и ставки на возврат. В опубликованных механических вариантах затраты оставили отрицательный итог."
+    }
+  ],
+  "study_scope": {
+    "root_research_results_directories": 57,
+    "additional_materialized_branch_result_directories": 9,
+    "distinct_package_names_in_local_git_heads": 47,
+    "tracked_packages_on_current_head": 36,
+    "archive_report_directories": 54,
+    "root_local_cache_only": "experiments/spread_audit_v1 contains only __pycache__ on the current checkout. Source snapshots are in research_results/spread_audit_v1/code. D:/scalper-mini/asc-v14/research_results is a junction to the main results. The arena branch also tracks selected research sources."
+  },
+  "archive_families": [
+    {
+      "key": "sources_and_replay",
+      "title": "Сырьё, доступность, покрытие и скорость replay",
+      "members": [
+        "audit_v1",
+        "audit_v2",
+        "capacity_v1",
+        "data_properties_full_001",
+        "data_properties_pilot_001",
+        "finalized_market_v2",
+        "full_mbo_v1",
+        "hotpath_v1",
+        "may_extension_v1",
+        "may_roll_v1",
+        "playground_august_1500"
+      ],
+      "finding": "В полном архиве восстановлены публикации GC и их часы. Исторический аудит выдаёт ограничение допуска по захватам. Сводки покрытия и пропускной способности служат проверками источника и исполнения.",
+      "evidence": ".local_archive/research-2026-10-26/reports/full_mbo_v1/audit_20261016/audit.json"
+    },
+    {
+      "key": "observations_and_labels",
+      "title": "Описание рынка, мест и человеческих наблюдений",
+      "members": [
+        "behavior_research_20261019",
+        "event_landmarks_v1",
+        "market_representation_v1",
+        "market_representation_v1_plan",
+        "opportunity_signatures_v1",
+        "poi_research_review_20261018",
+        "telegram_labels_v1"
+      ],
+      "finding": "Карта событий и размеченные человеком идеи помогают сформулировать вопрос до входа. Для денег нужен журнал всех возможностей, включая молчание источника и случаи без подтверждённого исполнения.",
+      "evidence": ".local_archive/research-2026-10-26/reports/telegram_labels_v1/INDEPENDENT_AUDIT_SOL61_RU.md"
+    },
+    {
+      "key": "future_events",
+      "title": "Цели движения, волатильность, пересечения и альтернативы",
+      "members": [
+        "bb_crossing_bank_v1",
+        "crossing_map_target_v1",
+        "crossing_path_target_v6",
+        "favorable_series_v1",
+        "flow_context_v2",
+        "opportunity_episodes_v1",
+        "opportunity_loss_research_v1",
+        "race_v1",
+        "response_lab_v1",
+        "spectral_response_research_20261017",
+        "target_loss_audit_v1",
+        "volatility_vwap_v1",
+        "volsense_v1",
+        "vwap_bands_week_v1"
+      ],
+      "finding": "Исход фиксированной заявки меняется с порядком пробоя барьеров и исполнением. Ранний детектор волатильности в основном узнавал время и кластеризацию активности. Учитель с будущим исходом пригоден для проверки прогноза после созревания.",
+      "evidence": ".local_archive/research-2026-10-26/reports/target_loss_audit_v1/REPORT_RU.md"
+    },
+    {
+      "key": "players_and_execution",
+      "title": "Игроки, память, очередь и ведение позиции",
+      "members": [
+        "cognition_audit_20261019",
+        "context_memory_v1",
+        "hold_close_v1",
+        "passive_learn_v1",
+        "player_v1",
+        "player_v2",
+        "player_v3",
+        "scalper_mind_v1",
+        "scalper_v1",
+        "scalper_v2",
+        "schemas_passive_v1",
+        "schemas_queue_v1",
+        "schemas_v1",
+        "validation_v1"
+      ],
+      "finding": "В архивном scalper_v2 пассивный тейк, стоп и реальное освобождение позиции дали −69,4 USD за 426 сделок блока B, у случайных входов −94,1 USD. Библиотеки схем содержат и опыты с подсказкой генератора. Отдельный аудит очереди документирует исправления до версии V5.",
+      "evidence": ".local_archive/research-2026-10-26/reports/scalper_v2/LIVE_RU.md"
+    },
+    {
+      "key": "account_risk",
+      "title": "Корзины и совокупный риск серии",
+      "members": [
+        "basket_multimonth_v1",
+        "basket_search_august_1500",
+        "margintale_review"
+      ],
+      "finding": "Фиксированная long-корзина дала положительный результат на ранее просмотренном августе. Из 12 отдельных месячных счетов 10 завершены, 6 положительны, 4 отрицательны, 2 цензурированы. Сентябрь содержит один день. Капитал перезапускался по месяцам.",
+      "evidence": ".local_archive/research-2026-10-26/reports/basket_multimonth_v1/summary.json"
+    },
+    {
+      "key": "opportunity_filters",
+      "title": "Пять версий конвейера предложений и фильтров",
+      "members": [
+        "scientific_pipeline_v1",
+        "scientific_pipeline_v2",
+        "scientific_pipeline_v3",
+        "scientific_pipeline_v4",
+        "scientific_pipeline_v5"
+      ],
+      "finding": "В V5 аудитор воспроизвёл расчёт счёта, но заданный фильтр не показал устойчивой денежной прибавки на двух seed и пяти тестовых днях.",
+      "evidence": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v5/decision_findings.json"
+    }
+  ],
+  "archive_report_index": [
+    {
+      "path": ".local_archive/research-2026-10-26/reports/audit_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/audit_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/audit_v2",
+      "entry": ".local_archive/research-2026-10-26/reports/audit_v2/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/basket_multimonth_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/basket_multimonth_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/basket_search_august_1500",
+      "entry": ".local_archive/research-2026-10-26/reports/basket_search_august_1500/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/bb_crossing_bank_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/bb_crossing_bank_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/behavior_research_20261019",
+      "entry": ".local_archive/research-2026-10-26/reports/behavior_research_20261019/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/capacity_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/capacity_v1/august_day_probe.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/cognition_audit_20261019",
+      "entry": ".local_archive/research-2026-10-26/reports/cognition_audit_20261019/AUDIT_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/context_memory_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/context_memory_v1/run_002/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/crossing_map_target_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/crossing_map_target_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/crossing_path_target_v6",
+      "entry": ".local_archive/research-2026-10-26/reports/crossing_path_target_v6/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/data_properties_full_001",
+      "entry": ".local_archive/research-2026-10-26/reports/data_properties_full_001/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/data_properties_pilot_001",
+      "entry": ".local_archive/research-2026-10-26/reports/data_properties_pilot_001/member_007_capture_017014.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/event_landmarks_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/event_landmarks_v1/run_002/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/favorable_series_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/favorable_series_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/finalized_market_v2",
+      "entry": ".local_archive/research-2026-10-26/reports/finalized_market_v2/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/flow_context_v2",
+      "entry": ".local_archive/research-2026-10-26/reports/flow_context_v2/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/full_mbo_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/full_mbo_v1/launch_receipt.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/hold_close_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/hold_close_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/hotpath_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/hotpath_v1/check_B.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/margintale_review",
+      "entry": ".local_archive/research-2026-10-26/reports/margintale_review/comparison_metrics.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/market_representation_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/market_representation_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/market_representation_v1_plan",
+      "entry": ".local_archive/research-2026-10-26/reports/market_representation_v1_plan/planning_receipt.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/may_extension_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/may_extension_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/may_roll_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/may_roll_v1/daily_instrument_activity.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/opportunity_episodes_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/opportunity_episodes_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/opportunity_loss_research_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/opportunity_loss_research_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/opportunity_signatures_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/opportunity_signatures_v1/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/passive_learn_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/passive_learn_v1/passive_learn_PQ_30.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/player_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/player_v1/run_001/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/player_v2",
+      "entry": ".local_archive/research-2026-10-26/reports/player_v2/run_001/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/player_v3",
+      "entry": ".local_archive/research-2026-10-26/reports/player_v3/LATEST.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/playground_august_1500",
+      "entry": ".local_archive/research-2026-10-26/reports/playground_august_1500/aug28_independent_book.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/poi_research_review_20261018",
+      "entry": ".local_archive/research-2026-10-26/reports/poi_research_review_20261018/capsule_index.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/race_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/race_v1/AUDIT_MAPS_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/response_lab_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/response_lab_v1/run_001/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scalper_mind_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/scalper_mind_v1/hedge_weights.csv"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scalper_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/scalper_v1/SCALPER_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scalper_v2",
+      "entry": ".local_archive/research-2026-10-26/reports/scalper_v2/LIVE_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/schemas_passive_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/schemas_passive_v1/PASSIVE_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/schemas_queue_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/schemas_queue_v1/PQ_30/schema_summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/schemas_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/schemas_v1/library_assimilate_only.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v2",
+      "entry": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v2/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v3",
+      "entry": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v3/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v4",
+      "entry": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v4/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v5",
+      "entry": ".local_archive/research-2026-10-26/reports/scientific_pipeline_v5/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/spectral_response_research_20261017",
+      "entry": ".local_archive/research-2026-10-26/reports/spectral_response_research_20261017/pilot.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/target_loss_audit_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/target_loss_audit_v1/REPORT_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/telegram_labels_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/telegram_labels_v1/index.html"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/validation_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/validation_v1/library_assimilate_only.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/volatility_vwap_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/volatility_vwap_v1/pilot_002/summary.json"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/volsense_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/volsense_v1/AUDIT_VOLSENSE_RU.md"
+    },
+    {
+      "path": ".local_archive/research-2026-10-26/reports/vwap_bands_week_v1",
+      "entry": ".local_archive/research-2026-10-26/reports/vwap_bands_week_v1/index.html"
+    }
+  ],
+  "arena_results": {
+    "runs": [
+      {
+        "report": "data/research/arena_v1/runs/vol_hgb_L2-5245c30d-20261124-225138/REPORT_RU.md",
+        "manifest": "data/research/arena_v1/runs/vol_hgb_L2-5245c30d-20261124-225138/manifest.json",
+        "metrics": "data/research/arena_v1/runs/vol_hgb_L2-5245c30d-20261124-225138/metrics.json"
+      },
+      {
+        "report": "data/research/arena_v1/runs/vol_hgb_L2-ae2e3ff8-20261124-230315/REPORT_RU.md",
+        "manifest": "data/research/arena_v1/runs/vol_hgb_L2-ae2e3ff8-20261124-230315/manifest.json",
+        "metrics": "data/research/arena_v1/runs/vol_hgb_L2-ae2e3ff8-20261124-230315/metrics.json"
+      }
+    ],
+    "mechanical_ledgers": [
+      "data/research/arena_v1/mech/ledger_v3/manifest.json",
+      "data/research/arena_v1/mech/ledger_v4/manifest.json"
+    ],
+    "cell_scores": "data/research/arena_v1/mech/ledger_v4/cells_scored.csv",
+    "context_experts": "data/research/arena_v1/mech/ledger_v4/experts_summary.json",
+    "spectral_tables": {
+      "bricks.parquet": 1507904,
+      "clock_pulse.parquet": 13740,
+      "frames.parquet": 294120,
+      "minutes.parquet": 294120,
+      "touches.parquet": 588800,
+      "waves.parquet": 983638
+    }
+  },
+  "methods_outside_git": [
+    {
+      "path": "C:/Users/New/Downloads/Gold_Feature_Policy_Atlas_v4.pdf",
+      "topic": "атлас решений и сопровождения, с. 2–4, 9–16, 38–40",
+      "sha256": "2a4bbc94d1754c4aa4afb19f404e5aa8d771d0db3c186df2c207d2571ab1a9e5"
+    },
+    {
+      "path": "C:/Users/New/Downloads/Orientiers in XAUUSD on hours.md",
+      "topic": "часы, сессии, контроли",
+      "sha256": "6a8c7e97cab847a55d1553301bf6361de0d6c61f9b39b88d655b17ed0a02c97c"
+    },
+    {
+      "path": "C:/Users/New/Downloads/Предмет обучения скальпера GC от угадывания к использованию сигнала.pdf",
+      "topic": "правило, зеркало, пропуск, с. 6–13",
+      "sha256": "83483fca3f06b128524420de5e11b48d03d3c0b66d7a1f22867565a9980ed302"
+    },
+    {
+      "path": "C:/Users/New/Downloads/Спектральный взгляд на рынок STFT для признаков и нормализации (GC).md",
+      "topic": "полосы масштаба и доступность",
+      "sha256": "0a612441d9afb84184dcf31c6cd14ab1eba5b3b950cc416f2932730f5157a600"
+    },
+    {
+      "path": "C:/Users/New/Downloads/От сделок к схемам ресерч когнитивной архитектуры торгового агента.pdf",
+      "topic": "ожидание, опровержение и обновление схемы, с. 2–10",
+      "sha256": "89372a1be44453199bf099f53279920e42a8d9c837157acdb2abae6144cb0897"
+    },
+    {
+      "path": "C:/Users/New/Downloads/Methods for economical patterns.md",
+      "topic": "перечень методов и план пяти сравнений",
+      "sha256": "b8164b6594af3b769b12ca2a2e5e0f2c7df8cf60971c01f49f6adb7fb014b23c"
+    }
+  ],
+  "evidence_checks": {
+    "scope": "ZIP metadata and DBN member names only for new GC archives after 2026-09-01. No new GC training or forward evaluation on those archives. The checked-in synthetic test and the 2026-08-31/09-01 portable replay were executed.",
+    "frozen_candidate_files_sha256_matched": 10,
+    "frozen_candidate_file_list": "research_results/gc_weekly_sequence_20261124/allocation/frozen_candidate.json",
+    "weekly_candidate_known_exits": 1705,
+    "weekly_candidate_unresolved_exits": 47,
+    "mechanics_v4_scored_sessions": 206,
+    "mechanics_v4_cells": 768,
+    "mechanics_v4_cells_with_familywise_p": 732,
+    "mechanics_v4_min_familywise_p": 0.148,
+    "ny_fade_equivalent_cell_ledgers": {
+      "cells": [
+        "clk_nyo_fade|p_h60",
+        "orb_nyo_buf0_fade|p_h60"
+      ],
+      "matched_trades": 248,
+      "columns_compared": [
+        "session",
+        "entry_t",
+        "side",
+        "x",
+        "net"
+      ]
+    },
+    "portable_historical_replay": {
+      "verifier": "research_results/gc_weekly_sequence_20261124/race/portable/verify.py",
+      "args": [
+        "--prefixes"
+      ],
+      "files_verified": 30,
+      "raw_opportunities": 249,
+      "mechanical_slots": 247,
+      "requests": 6,
+      "admitted": 5,
+      "known_cash": 5,
+      "net_usd_per_oz": -13.0,
+      "max_probability_difference": 0.0,
+      "prefix_checks": 6
+    },
+    "synthetic_positive_control": {
+      "file": ".worktrees/arena-v1/tests/test_arena.py",
+      "sha256": "a5ef9a8b02aab635faffe590de1cc9d43c603745e680fca19061fbd7fc8b40f8",
+      "test": "TestLab::test_finds_a_planted_edge_only_when_it_can_see_it",
+      "seed": 5,
+      "synthetic_days": 12,
+      "test_days": 4,
+      "passed": true,
+      "L4": {
+        "trades": 160,
+        "net_usd_per_oz": 40.1,
+        "day_t": 4.20554825363557,
+        "random_side_percentile": 1.0
+      },
+      "L0": {
+        "trades": 17,
+        "net_usd_per_oz": 1.8,
+        "day_t": 0.6467181814331598,
+        "random_side_percentile": 0.625
+      },
+      "scope": "Engineering positive control only. The generator exposes its own persistent drift driver as syn_flow. The L4 and L0 comparison also changes other features and activity.",
+      "leakage": "Privileged information about the synthetic data-generating process. The feature is lagged; this mechanism does not directly read a future price or outcome label.",
+      "evidence_of_trading_edge": false
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GC · Атлас разворотов и первых достижений</title>
+<style>
+:root{color-scheme:light;--ink:#132b32;--muted:#4e6268;--teal:#08665e;--rule:#c7d1cb;--paper:#fafaf6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1480px,95%);margin:auto}header{background:#133b3e;color:#fff;padding:26px 0 24px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(28px,4vw,49px)/1.1 Georgia,serif;letter-spacing:-.035em}
+header p{margin-top:8px;color:#daeae5;font-size:15px}h2{font:600 28px/1.2 Georgia,serif;margin-bottom:12px}
+h3{font-size:17px;margin-bottom:6px}section{padding:26px 0;border-bottom:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:20px;align-items:start}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.card{background:#fff;border:1px solid var(--rule);padding:14px;min-width:0}
+figure{margin:0}img{width:100%;height:auto;display:block}figcaption,.note{font-size:14px;color:var(--muted);margin-top:8px}
+a{color:var(--teal)}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}button{font:inherit;cursor:pointer;padding:8px 13px;border:1px solid #8fa4a0;color:var(--teal);background:white;border-radius:3px}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.facts{display:flex;gap:7px 14px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:8px}.facts span{white-space:nowrap}
+dl{margin:10px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:14px}dt{color:var(--muted)}dd{margin:0}
+td,th{text-align:right;padding:4px 7px;border-bottom:1px solid #e7ece8;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+table{border-collapse:collapse;width:100%;font-size:14px}caption{text-align:left;font-size:14px;color:var(--muted);margin-bottom:7px}
+.selectors{display:flex;align-items:center;gap:10px;margin:12px 0 8px}select{color:var(--ink);background:#fff;border:1px solid #9caea9;padding:6px;font:inherit}
+.hide{display:none!important}footer{padding:16px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:800px){.cols,.cases{grid-template-columns:1fr}.card{padding:8px}h2{font-size:24px}table{font-size:13px}header{padding:18px 0}section{padding:18px 0}.buttons button{padding:8px 11px}}
+</style>
+<header><div><h1>Золото GC. Атлас разворотов Renko</h1><p>44 200 механических открытий за 44 проверочные недели · bid/ask в USD/oz · время в UTC</p></div></header>
+<main>
+<section><h2>Первое достижение LONG и SHORT</h2><div class="cols">
+<figure><a href="overview.png"><img src="overview.png" alt="Частоты первого достижения по трём целям и горизонтам"></a><figcaption>Каждое открытие запускает два независимых отсчёта от исполнения. Для LONG исполнимая отметка равна текущему bid минус ask входа. Для SHORT — bid входа минус текущий ask.</figcaption></figure>
+<div class="card"><label class="selectors">Горизонт <select id="horizon"><option value="5">5 минут</option><option value="15" selected>15 минут</option><option value="30">30 минут</option></select></label>
+<table><caption>Доля всех открытий, %. Колонка «Обе» учитывает также более позднее второе достижение.</caption><thead><tr><th>Цель</th><th>LONG¹</th><th>SHORT¹</th><th>Ни одна</th><th>?</th><th>Обе</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="note">¹ Первая достигшая сторона. Знак ? означает обрыв ленты до установления порядка. Все проценты используют один знаменатель. «Обе» может пересекаться с двумя первыми колонками.</p></div></div></section>
+<section><h2>Карта подтверждённых разворотов при открытии</h2>
+<p>Треугольник отмечает цену прежнего разворота в момент его подтверждения. На карте справа каждая колонка соответствует одному масштабу Renko. Размер точки растёт с числом подтверждений по той же цене за текущую сессию и предыдущий будний день, если для него есть история того же контракта. Короткие штрихи в правом краю ценового графика отмечают ближайшие POI по обе стороны цены на сигнале.</p>
+<nav id="pick" class="buttons" aria-label="Выбор примера"></nav>
+<div class="cases"><div class="card"><h3>До решения</h3><div class="facts" id="facts"></div><a id="prelink"><img id="pre" alt="Нативные котировки и подтверждённые развороты до сигнала"></a>
+<dl id="details"></dl></div>
+<div class="card"><h3>После исполнения</h3><button class="primary" id="toggle" aria-expanded="false">Раскрыть путь обеих сторон</button>
+<div id="future" class="hide"><p class="note" id="origin"></p><a id="postlink"><img id="post" alt="Исполнимый путь двух сторон и точки достижения целей"></a>
+<table><caption>Время первого наблюдаемого достижения от исполнения на горизонте 30 минут</caption><thead><tr><th>Цель</th><th>LONG</th><th>SHORT</th></tr></thead><tbody id="hits"></tbody></table>
+<div id="renko"><table><caption>До первого +8. Пакеты публикации / тела кирпичей / подтверждённые развороты</caption><thead><tr><th>Шаг</th><th>LONG</th><th>SHORT</th></tr></thead><tbody id="bricks"></tbody></table></div>
+<p class="note" id="risks"></p><p class="note" id="cash"></p></div>
+<p class="note" id="ask">Какую сторону позволили бы взять видимые уровни, темп и предыдущий ход? Какое развитие оправдывает пропуск?</p></div></div></section>
+<section><h2>Как предыдущий ход связан с исходом разворота</h2><figure><a href="../reversal_types.png"><img src="../reversal_types.png" loading="lazy" alt="Достижение цели +8 за 15 минут и время до первого касания для ходов разной длины и длительности"></a><figcaption><a href="../reversal_types.png">Открыть график типов разворотов</a></figcaption></figure></section>
+<section><h2>Сколько кирпичей прошло до +8</h2><figure><a href="../clock/atlas.png"><img src="../clock/atlas.png" loading="lazy" alt="Медиана и квартильный интервал числа тел Renko для пяти интервалов времени до первого касания"></a><figcaption>Учтены открытия, у которых соответствующая сторона достигла +8 за 30 минут. <a href="../clock/REPORT_RU.md">Метод и проверка</a> · <a href="../clock/summary.csv">Все три цели и четыре масштаба</a></figcaption></figure></section>
+<section><h2>Проходимость ценовых ориентиров</h2><figure><a href="../permeability/atlas.png"><img src="../permeability/atlas.png" loading="lazy" alt="Сравнение прохода цены у настоящих и сдвинутых уровней разворотов"></a><figcaption><a href="../permeability/summary.csv">Числа проверки прохода и отбоя у POI</a></figcaption></figure></section>
+<section><h2>Какие исходы различает модель при открытии</h2><figure><a href="../models/predictability.png"><img src="../models/predictability.png" loading="lazy" alt="Качество прогноза достижения +8 и порядка сторон на следующих неделях, доли попаданий по четвертям прогнозной оценки"></a><figcaption><a href="../models/predictability.png">Открыть график предсказуемости</a></figcaption></figure></section>
+<footer>Примеры включают крайние и противоположные исходы. Их частоты следует смотреть в общей таблице. <a href="../openings/index.html">Все открытия</a> · <a href="overview.csv">Все частоты</a> · <a href="prefix_cases.json">Снимки до решения</a> · <a href="reveal.json">Исполнения и исходы</a></footer></main>
+<script id="bank" type="application/json">/*CASE_DATA*/</script>
+<script>
+const bank=JSON.parse(document.querySelector('#bank').textContent), el=id=>document.getElementById(id);
+const fmt=(x,n=1)=>x==null?'?':Number(x).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+function totals(){const h=+el('horizon').value;el('counts').innerHTML=bank.summary.filter(r=>r.horizon===h).map(r=>'<tr><td>+'+r.level+'</td>'+['long','short','none','unknown','both'].map(k=>'<td>'+fmt(100*r[k]/r.n)+'</td>').join('')+'</tr>').join('')}
+function level(p){return p?fmt(p.price,2)+' · '+p.scales+' шк. в окне ±1 USD/oz':'нет опубликованного уровня'}
+function delay(row,side,target){const n=row[side+'_hit'+target+'_ns'];if(n<0)return row[side+'_state'+target+'_30']==='MISS'?'нет до 30 мин':'неизвестно';const ms=(n-row.entry_ns)/1e6;return ms<1000?fmt(ms,1)+' мс':fmt(ms/1000)+' с'}
+function details(rows){return rows.map(([label,value])=>'<dt>'+label+'</dt><dd>'+value+'</dd>').join('')}
+function show(i){const b=bank.blind[i],r=bank.reveal[i],g=b.prior_reversal;
+  [...el('pick').children].forEach((k,j)=>k.setAttribute('aria-pressed',i===j));
+  el('prelink').href=el('pre').src=b.plot;el('postlink').href=el('post').src=r.outcome;
+  el('facts').innerHTML=[b.symbol,b.family,'Re '+b.scale,'механика '+b.side,'bid '+fmt(b.seen_bid,2),'ask '+fmt(b.seen_ask,2)].map(s=>'<span>'+s+'</span>').join('');
+  el('details').innerHTML=details([['Ближайший ниже',level(b.nearest_below)],['Ближайший выше',level(b.nearest_above)],['Предыдущий ход Re '+b.scale,g?fmt(g.prior_net)+' USD/oz · '+g.prior_bricks+' кирп. за '+fmt(g.prior_seconds)+' с':'ещё не подтверждён'],
+    ...(g?[['До последней публикации',fmt(g.net_before_last_print)+' USD/oz; последняя добавила '+fmt(g.last_print_net)+' за '+fmt(g.last_print_seconds)+' с'],
+           ['Подтверждение', (g.direction===1?'вверх':'вниз')+' · '+g.confirm_batch+' кирп. на публикации · '+fmt(g.confirm_net)+' USD/oz за '+fmt(g.confirm_seconds)+' с']]:[])]);
+  el('hits').innerHTML=[4,8,12].map(v=>'<tr><td>+'+v+'</td><td>'+delay(r,'long',v)+'</td><td>'+delay(r,'short',v)+'</td></tr>').join('');
+  const c=bank.clocks[b.case_id];el('renko').classList.toggle('hide',!c);
+  if(c)el('bricks').innerHTML=[1,2,5,10].map(step=>'<tr><td>Re '+step+'</td>'+['long','short'].map(side=>'<td>'+(c[side+step]?c[side+step].join(' / '):'—')+'</td>').join('')+'</tr>').join('');
+  el('risks').textContent='Неблагоприятный ход до первого +8, USD/oz: LONG '+fmt(r.long_mae8)+', SHORT '+fmt(r.short_mae8)+'.';
+  el('cash').textContent='Исполнение плана +8/−4, максимум 15 минут: LONG '+fmt(r.long_cash)+', SHORT '+fmt(r.short_cash)+' USD/oz. Оба пути на графике продолжаются и после выхода плана.';
+  el('origin').textContent='Отбор примера: '+r.selection+'. Вход bid '+fmt(r.entry_bid,2)+' / ask '+fmt(r.entry_ask,2)+'.';
+  el('future').classList.add('hide');el('ask').classList.remove('hide');el('toggle').textContent='Раскрыть путь обеих сторон';el('toggle').setAttribute('aria-expanded','false')}
+bank.blind.forEach((b,i)=>{const button=document.createElement('button');button.textContent=b.case_id;button.onclick=()=>show(i);el('pick').append(button)});
+el('horizon').onchange=totals;el('toggle').onclick=()=>{const hidden=el('future').classList.toggle('hide');el('ask').classList.toggle('hide',!hidden);el('toggle').setAttribute('aria-expanded',String(!hidden));el('toggle').textContent=hidden?'Раскрыть путь обеих сторон':'Скрыть исход'};totals();show(0);
+</script>
+</html>

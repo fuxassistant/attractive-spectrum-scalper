@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC · жизнь уровня между ориентирами</title>
+<style>
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:24px;background:#f7f7f3;color:#263941;font:16px/1.5 "Segoe UI",Arial,sans-serif}h1{line-height:1.16;font-size:32px}h2{font-size:22px;margin:.4em 0}section{background:white;padding:18px;border:1px solid #d7dfde;border-radius:6px;margin:16px 0}select{font:inherit;max-width:100%}nav{display:flex;flex-wrap:wrap;gap:18px}img{width:100%;height:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #dce4e1;padding:7px}small{color:#51666c}.scroll{overflow:auto}figure{margin:12px 0}a{color:#196570}@media(max-width:600px){body{padding:10px}section{padding:12px}h1{font-size:25px}th,td{font-size:13px;padding:4px}}
+</style>
+<h1>Жизнь уровня между ориентирами GC</h1>
+<section><h2>Откуда взялся уровень и когда за ним наблюдали</h2>
+<nav><label>Источник уровня<br><select id="src"></select></label><label>Ориентир начала наблюдения<br><select id="dst"></select></label><label>Когда отмечена цена<br><select id="age"><option value="all">Вся доступная история</option><option value="today">Раньше в тот же день</option><option value="week">Раньше на текущей неделе до сегодня</option><option value="prior">В предыдущей неделе</option><option value="both">Цена отмечена в обеих неделях</option></select></label></nav>
+<p id="size"></p><div id="metrics" class="scroll"></div>
+<small>Проверка 3 августа – 25 сентября 2026. Окно начинается через пять минут после выбранного ориентира и заканчивается у следующего регулярного ориентира. Используются ранее опубликованные цены того же контракта с начала прошлой недели. Разница с соседями дана на подмножестве с двумя сравнимыми обычными горизонталями. Малые выборки видны в знаменателях.</small></section>
+<section><h2>Две недели одного контракта</h2><figure><img src="weeks.png" alt="Ход GC и три горизонтальных уровня из предшествующей недели"><figcaption>Пунктир начинается с публикации уровня. Три уровня выбраны по расстоянию к цене на открытии Лондона 17 августа. Между днями на оси пропущены не показанные вечерние часы.</figcaption></figure></section>
+<section><h2>Два исхода первого отскока</h2><img src="episodes.png" alt="Два реальных участка движения GC на карте с касанием, отскоком и ретестом"><small>Эпизоды отобраны по различающимся исходам. Частоты для выбранного сочетания ориентиров приведены выше.</small></section>
+<section><h2>Как исполнялась сделка после смены роли</h2><img src="retest_trades.png" alt="Два исполнения ретеста со стартовой зоной, целью, стопом, ценой входа и выхода"><small>Показаны первые исполненные лонг и шорт проверочного периода, в которых исходная зона была известна с более ранней даты и от касания до ретеста прошло до 20 минут. Критерий отбора использует время и сторону.</small></section>
+<section><h2>Счёт стратегии ретеста</h2><img src="equity.png" alt="Накопленный результат на всём периоде и на поздней проверке с механической целью и зеркальной стороной"></section>
+<script>
+const rows=__ROWS__, names=__LABELS__, el=id=>document.getElementById(id);
+function options(id,keys){const s=el(id);for(const k of [...new Set(keys)].sort())s.add(new Option(names[k]||k,k))}
+options('src',rows.map(x=>x.source));options('dst',rows.map(x=>x.clock));el('src').value='SGE_open';el('dst').value='London';
+const pct=x=>x==null?'—':(100*x).toFixed(1)+'%', delta=x=>x==null?'—':(x>0?'+':'')+(100*x).toFixed(1)+' п.п.';
+function draw(){const r=rows.find(x=>x.source===el('src').value&&x.clock===el('dst').value&&x.age===el('age').value);
+if(!r){el('size').textContent='Сопоставимых наблюдений для этой пары нет.';el('metrics').innerHTML='';return}
+el('size').textContent=r.rows+' наблюдений уровней за '+r.days+' торговых дат. Одна цена и один интервал учитываются один раз для этой пары.';
+const stats=[['Возврат к зоне','hit'],['Первый выход на 2 USD в сторону подхода','bounce_rate'],['Удержание за уровнем 30 с после контакта','hold_rate'],['Повторное касание после удержания','retest_rate'],['Отскок на новую сторону при ретесте','role_rate']];
+el('metrics').innerHTML='<table><tr><th>Событие</th><th>Частота</th><th>Известных исходов</th><th>Разница с соседями</th><th>Сопоставлено</th></tr>'+stats.map(([label,key])=>'<tr><td>'+label+'</td><td>'+pct(r[key])+'</td><td>'+r[key+'_n']+'</td><td>'+delta(r[key+'_delta'])+'</td><td>'+(r[key+'_matched']??'—')+'</td></tr>').join('')+'</table>'}
+el('src').onchange=draw;el('dst').onchange=draw;el('age').onchange=draw;draw();
+</script></html>

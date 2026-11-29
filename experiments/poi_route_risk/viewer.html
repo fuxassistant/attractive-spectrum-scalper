@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC · карта переходов между POI</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7f6f2;color:#202b32;font:15px/1.5 Inter,"Segoe UI",sans-serif}
+main{max-width:1150px;margin:auto;padding:24px 28px 48px} h1{font-size:clamp(25px,4vw,40px);margin:0}
+h2{font-size:20px;margin:24px 0 8px} header p{margin:4px 0 20px;color:#52626a}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end} label{display:grid;gap:3px;font-size:13px}
+select,button{font:inherit;padding:7px 10px;border:1px solid #a7b5b6;background:white;border-radius:5px;color:inherit}
+button{background:#1f5555;color:white;cursor:pointer} canvas{display:block;width:100%;height:560px;background:white;border:1px solid #ccd3cf;border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:14px 0 4px}.legend span{border-left:5px solid;padding-left:5px}
+#route,#result{padding:9px 0;font-weight:600}.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.cell{border-top:1px solid #a9b5b2;padding:5px 0}.cell small{color:#536069;display:block}.cell strong{font-size:19px}
+.scroll{overflow-x:auto}table{width:100%;background:white;border-collapse:collapse;font-size:14px} th,td{padding:7px 9px;border-bottom:1px solid #dce1dc;text-align:left}
+th{font-weight:600;color:#394d52} .note{font-size:13px;color:#526268} [hidden]{display:none!important}
+@media(max-width:650px){main{padding:14px 10px 28px}canvas{height:485px}.controls{gap:7px}th,td{white-space:nowrap}}
+</style>
+<main>
+<header><h1>GC · от зоны к следующему POI</h1><p>Одновременная карта четырёх Renko и торговых VWAP. Время UTC, цены в USD/oz.</p></header>
+<div class="controls">
+<label>Дата<select id="day"></select></label><label>Момент решения<select id="slot"></select></label>
+<label>Маршрут<select id="side"></select></label><label>История<select id="window"><option value="90">90 минут</option><option value="day">С открытия Лондона</option></select></label>
+<button type="button" id="reveal">Открыть следующий час</button></div>
+<div id="route"></div>
+<div class="legend"><span style="border-color:#354551">Mid</span><span style="border-color:#719f91">VWAP 1 мин</span>
+<span style="border-color:#2175a3">5 мин</span><span style="border-color:#b37818">30 мин</span><span style="border-color:#923a62">С открытия Лондона</span>
+<span style="border-color:#d2aa4c">Исходная зона</span><span style="border-color:#62a893">Цель</span></div>
+<canvas id="chart" aria-label="Цена, VWAP и четыре масштаба Renko"></canvas>
+<div id="result" hidden></div><h2>Риск и ход на час</h2><div id="risk" class="panel"></div>
+<h2>История двух зон к моменту решения</h2><div class="scroll"><table><thead><tr><th>Зона</th><th>Реакция</th><th>Всего</th><th>Давность</th><th>За край, $</th><th>До возврата¹</th><th>Новых POI</th><th>Повторных</th><th>На ≥2 масштабах</th><th>Макс. Re</th></tr></thead><tbody id="life"></tbody></table></div>
+<p id="newpoi" class="note"></p>
+<p class="note">Пробой и отбой требуют наблюдаемого входа в полосу и 30 секунд снаружи. Для проверки новизны учитываются текущая и предыдущая смежная будняя дата того же контракта при наличии данных. Полоса на графике начинается с первой известной публикации уровня. Торговая цель фиксируется в выбранный момент.</p>
+<p id="tape" class="note"></p>
+<h2>Открытия и предыдущий день</h2><div id="opening" class="panel"></div>
+</main>
+<script>
+"use strict";
+const days = /*EMBEDDED_DAYS*/{};
+const $ = id => document.getElementById(id);
+let revealed = false;
+function fmt(x, digits=2){return Number.isFinite(x)?x.toFixed(digits).replace(".",","):"—"}
+function hhmm(s){
+  const hours=String(Math.floor(s/3600)).padStart(2,"0");
+  const minutes=String(Math.floor(s/60)%60).padStart(2,"0");
+  return hours+":"+minutes;
+}
+function options(node,pairs){node.replaceChildren(...pairs.map(([value,label])=>new Option(label,String(value))))}
+function currentDay(){return days[$("day").value]}
+function currentRow(){
+  return currentDay().rows.find(r=>r.sec===Number($("slot").value)&&r.side===Number($("side").value));
+}
+function changeDay(){
+  const aim=Number($("slot").value)||13.5*3600;
+  const slots=[...new Set(currentDay().rows.map(r=>r.sec))].sort((a,b)=>a-b);
+  options($("slot"),slots.map(s=>[s,hhmm(s)]));
+  $("slot").value=String(slots.reduce((a,b)=>Math.abs(a-aim)<=Math.abs(b-aim)?a:b));
+  changeSlot();
+}
+function changeSlot(){
+  const preferred=Number($("side").value)||-1;
+  const sides=currentDay().rows.filter(r=>r.sec===Number($("slot").value)).map(r=>r.side);
+  options($("side"),sides.map(s=>[s,s===1?"LONG ↑":"SHORT ↓"]));
+  if(sides.includes(preferred)) $("side").value=String(preferred);
+  revealed=false; render();
+}
+function chart(d,r){
+  const canvas=$("chart"), box=canvas.getBoundingClientRect(), scale=window.devicePixelRatio||1;
+  canvas.width=Math.round(box.width*scale); canvas.height=Math.round(box.height*scale);
+  const ctx=canvas.getContext("2d");ctx.scale(scale,scale);
+  const width=box.width,height=box.height,left=52,right=width-12;
+  const start=$("window").value==="day"?Math.min(d.london,r.sec-1800):r.sec-5400;
+  const end=revealed?r.sec+3600:r.sec;
+  const a=Math.max(0,Math.ceil((start-d.start)/d.step));
+  const b=Math.min(d.series.mid.length-1,Math.floor((end-d.start)/d.step));
+  const x=s=>left+(s-start)*(right-left)/(end-start);
+  const names=["mid","vw60","vw300","vw1800","vwlon"];
+  const colors=["#354551","#719f91","#2175a3","#b37818","#923a62"];
+  const panels=[["VWAP",names,colors],...[[50,"#177569"],[100,"#205993"],[200,"#966326"],[500,"#853c61"]].map(
+    ([n,color])=>["Re"+n,["mid","re"+n],["#c1c9ca",color]])];
+  const topHeight=height*.45, small=(height-topHeight-23)/4;
+  for(let pi=0;pi<panels.length;pi++){
+    const [label,channels,palette]=panels[pi];
+    const y0=pi===0?1:topHeight+(pi-1)*small, h=pi===0?topHeight:small;
+    let min=Infinity,max=-Infinity;
+    for(const key of channels){
+      for(let i=a;i<=b;i++){const v=d.series[key][i];if(v!==null){min=Math.min(min,v);max=Math.max(max,v)}}
+    }
+    if(pi===0){min=Math.min(min,r.zone-.5,r.target_zone-.5);max=Math.max(max,r.zone+.5,r.target_zone+.5)}
+    if(!Number.isFinite(min))continue;
+    const pad=Math.max(.4,(max-min)*.08); min-=pad;max+=pad;
+    const y=v=>y0+4+(max-v)/(max-min)*(h-9);
+    ctx.font="11px Segoe UI,sans-serif";ctx.fillStyle="#56626c";
+    ctx.fillText(label,3,y0+13);ctx.fillText(fmt(max,0),3,y0+28);ctx.fillText(fmt(min,0),3,y0+h-5);
+    ctx.fillStyle="#e4e7e4";ctx.fillRect(left,y0+h-1,right-left,1);
+    if(pi===0){
+      for(const [level,age,color] of [[r.zone,r.src_age,"#eedfb6"],[r.target_zone,r.dst_age,"#d1e9de"]]){
+        const begin=x(Math.max(start,r.sec-age));ctx.fillStyle=color;
+        ctx.fillRect(begin,y(level+.5),right-begin,y(level-.5)-y(level+.5));
+      }
+    }
+    channels.forEach((key,ch)=>{
+      const arr=d.series[key];ctx.beginPath();ctx.strokeStyle=palette[ch];ctx.lineWidth=pi===0||ch===1?1.35:.65;
+      let pen=false,previous=0;
+      for(let i=a;i<=b;i++){
+        const v=arr[i];if(v===null){pen=false;continue}
+        const xx=x(d.start+i*d.step),yy=y(v);
+        if(!pen){ctx.moveTo(xx,yy);pen=true}else{if(key.startsWith("re"))ctx.lineTo(xx,previous);ctx.lineTo(xx,yy)}
+        previous=yy;
+      }
+      ctx.stroke();
+    });
+    if(pi===0&&revealed){
+      ctx.setLineDash([4,3]);
+      for(const [price,color] of [[r.take,"#15734c"],[r.stop,"#ba494e"],[r.wide_stop,"#965775"]]){
+        if(price<min||price>max)continue;
+        ctx.beginPath();ctx.strokeStyle=color;ctx.moveTo(x(r.sec),y(price));ctx.lineTo(right,y(price));ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle="#67777d";ctx.fillRect(x(r.sec)-1,y0,1,h);
+  }
+  ctx.fillStyle="#45565e";ctx.font="12px Segoe UI,sans-serif";
+  for(let k=0;k<=4;k++){
+    const s=start+(end-start)*k/4;
+    ctx.fillText(hhmm(s),Math.max(left-10,Math.min(right-32,x(s)-14)),height-5);
+  }
+}
+function render(){
+  const d=currentDay(),r=currentRow(); if(!r)return;
+  $("route").textContent="Зона "+fmt(r.zone-.5)+"–"+fmt(r.zone+.5)+"   ·   цель "+fmt(r.take)+
+    "   ·   обычный стоп "+fmt(r.stop)+"   ·   широкий "+fmt(r.wide_stop)+"   ·   bid / ask "+fmt(r.bid)+" / "+fmt(r.ask);
+  const pairs=[["Риск по обычному стопу",r.g_risk],["Расстояние до цели от исполнимой стороны",r.g_reward],
+    ["Прогноз просадки до цели или таймера, Q80",r.pre_mae80],["Прогноз благоприятного хода за час, медиана",r.mfe50],
+    ["Прогноз просадки при достижении цели, Q80",r.win80],["Проверенный допуск при минимуме 2:1",r.budget]];
+  $("risk").replaceChildren(...pairs.map(([label,v])=>{
+    const c=document.createElement("div");c.className="cell";
+    const small=document.createElement("small");small.textContent=label;
+    const strong=document.createElement("strong");strong.textContent=fmt(v);c.append(small,strong);return c;
+  }));
+  const lines=[];
+  for(const [prefix,area] of [["src","Исходная"],["dst","Целевая"]]){
+    for(const [event,label] of [["break","Пробой"],["reject","Отбой"]]){
+      const k=prefix+"_"+event+"_", age=r[k+"age"];
+      const vals=[area,label,r[k+"n"]??0,age==null?"—":fmt(age/60,1)+" мин",fmt(r[k+"extent"]),
+        age==null?"—":fmt(r[k+"held_s"],0)+" с",
+        r[k+"child_new_levels"],r[k+"child_reconfirmed"],r[k+"child_confluent"],r[k+"child_max_scale"]];
+      const tr=document.createElement("tr");vals.forEach(v=>{const td=tr.insertCell();td.textContent=v??"—"});lines.push(tr);
+    }
+  }
+  $("life").replaceChildren(...lines);
+  const qualities=[];
+  for(const [prefix,place] of [["src","исходная"],["dst","целевая"]]){
+    for(const [type,event] of [["break","пробой"],["reject","отбой"]]){
+      const k=prefix+"_"+type+"_child_";
+      if(r[k+"new_levels"]>0){
+        qualities.push(place+", "+event+" · старший Re"+r[k+"newq_max_scale"]+
+          ", начала импульсов "+r[k+"newq_origins"]+", остановки "+r[k+"newq_stops"]+
+          ", подтверждённый последующий отбой у "+r[k+"newq_held"]+", пробой у "+r[k+"newq_broken"]);
+      }
+    }
+  }
+  $("newpoi").textContent=qualities.length?"Только вновь возникшие POI. "+qualities.join(" / "):
+    "После показанных реакций на наблюдаемом участке новых ценовых координат POI не зарегистрировано.";
+  $("tape").textContent="¹ Наблюдение после подтверждения ограничено возвратом, 15 минутами, потерей данных или моментом решения. За 5 минут в исходной полосе прошло "+fmt(r.volume300,0)+" контрактов. Дисбаланс агрессоров в сторону маршрута "+
+    fmt(r.aggressor300)+" по шкале от −1 до +1. Сдвиг между первой и последней сделкой в полосе "+fmt(r.progress300)+" USD/oz.";
+  const edge=s=>s===1?"верх":s===-1?"низ":"—";
+  const events={expand:"расширение",reject:"отбой",unresolved:"без решения",no_contest:"без теста",
+    censored:"потеря данных",unsupported:"нет опоры",narrow:"узкий диапазон"};
+  $("opening").replaceChildren(...d.opening.map(o=>{
+    const cell=document.createElement("div");cell.className="cell";
+    const head=document.createElement("small");head.textContent=o.venue==="London"?"Лондон":"Нью-Йорк";
+    const live=o.decision_ns!==null&&o.decision_ns<=r.sec;
+    let today=r.sec<o.bell?"до открытия":"ожидание теста";
+    if(live)today=edge(o.side)+(o.mature_ns!==null&&o.mature_ns<=r.sec?" · "+events[o.outcome]:" · исход пока не показан");
+    else if(r.sec>=o.bell+900&&o.decision_ns===null)today=events[o.outcome]||"нет данных";
+    const prev=o.prior_outcome?edge(o.prior_side)+" · "+events[o.prior_outcome]:"нет смежного сопоставимого дня";
+    const a=document.createElement("div");a.textContent="Сегодня · "+today;
+    const b=document.createElement("div");b.textContent="Ранее · "+prev;
+    cell.append(head,a,b);return cell;
+  }));
+  $("reveal").textContent=revealed?"Скрыть будущий час":"Открыть следующий час";
+  $("result").hidden=!revealed;
+  const names={stop:"стоп",target:"цель",timer:"таймер",unknown:"неизвестно"};
+  $("result").textContent="Итог на единицу · обычный "+names[r.base_kind]+" "+fmt(r.base_cash)+
+    "   ·   широкий "+names[r.wide_kind]+" "+fmt(r.wide_cash)+
+    "   ·   просадка до цели или таймера "+fmt(r.pre_mae)+"   ·   благоприятный ход за весь час "+fmt(r.mfe);
+  chart(d,r);
+}
+options($("day"),Object.keys(days).map(d=>[d,d]));
+$("day").onchange=changeDay;$("slot").onchange=changeSlot;
+$("side").onchange=()=>{revealed=false;render()};$("window").onchange=render;
+$("reveal").onclick=()=>{revealed=!revealed;render()};
+window.addEventListener("resize",render);changeDay();
+</script></html>
